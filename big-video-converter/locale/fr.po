@@ -5545,3 +5545,47 @@ msgstr "Les segments à supprimer couvrent toute la vidéo : il ne resterait rie
 
 msgid "Or remove the selected parts and keep the rest of the video in one file."
 msgstr "Ou supprimez les parties sélectionnées et gardez le reste de la vidéo dans un seul fichier."
+
+msgid "NVIDIA moved this card's driver to its legacy branch"
+msgstr "NVIDIA a déplacé le pilote de cette carte vers sa branche legacy"
+
+#, python-brace-format
+msgid "With driver {version}, the FFmpeg installed here cannot encode on the NVIDIA card (NVENC), so videos are encoded by another graphics card or by the processor. An FFmpeg that keeps support for the legacy driver brings NVENC back: {package}, from the AUR, usually does. Install it?"
+msgstr "Avec le pilote {version}, le FFmpeg installé ici ne peut pas encoder sur la carte NVIDIA (NVENC) ; les vidéos sont donc encodées par une autre carte graphique ou par le processeur. Un FFmpeg qui conserve la prise en charge du pilote legacy rétablit NVENC : c’est généralement le cas de {package}, disponible dans l’AUR. L’installer ?"
+
+msgid "Not Now"
+msgstr "Pas maintenant"
+
+msgid "Install…"
+msgstr "Installer…"
+
+msgid "The package manager could not be opened"
+msgstr "Impossible d’ouvrir le gestionnaire de paquets"
+
+#, python-brace-format
+msgid "Install {package} from the AUR with your package manager."
+msgstr "Installez {package} depuis l’AUR avec votre gestionnaire de paquets."
+
+msgid "Profile files (*.bvc.json)"
+msgstr "Fichiers de profil (*.bvc.json)"
+
+#, python-brace-format
+msgid "“{0}” already exists. Exported profiles end in .bvc.json: choose another name."
+msgstr "« {0} » existe déjà. Les profils exportés se terminent par .bvc.json : choisissez un autre nom."
+
+msgid "Preset files (*.bvc-preset.toml)"
+msgstr "Fichiers de préréglage (*.bvc-preset.toml)"
+
+#, python-brace-format
+msgid "“{0}” already exists. Exported presets end in .bvc-preset.toml: choose another name."
+msgstr "« {0} » existe déjà. Les préréglages exportés se terminent par .bvc-preset.toml : choisissez un autre nom."
+
+#, python-brace-format
+msgid "Could not open “{name}”"
+msgstr "Impossible d’ouvrir « {name} »"
+
+msgid "The desktop portal could not open it. Open it from your file manager instead."
+msgstr "Le portail de bureau n’a pas pu l’ouvrir. Ouvrez-le plutôt depuis votre gestionnaire de fichiers."
+
+msgid "Opening files needs the desktop portal (xdg-desktop-portal), which is not running. Open the file from your file manager instead."
+msgstr "L’ouverture de fichiers nécessite le portail de bureau (xdg-desktop-portal), qui n’est pas en cours d’exécution. Ouvrez plutôt le fichier depuis votre gestionnaire de fichiers."

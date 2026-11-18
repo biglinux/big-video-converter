@@ -5828,3 +5828,47 @@ msgstr "הקטעים להסרה מכסים את כל הסרטון: לא יישא
 
 msgid "Or remove the selected parts and keep the rest of the video in one file."
 msgstr "או להסיר את החלקים שנבחרו ולשמור את שאר הסרטון בקובץ אחד."
+
+msgid "NVIDIA moved this card's driver to its legacy branch"
+msgstr "NVIDIA העבירה את מנהל ההתקן של כרטיס זה לענף הישן (legacy)"
+
+#, python-brace-format
+msgid "With driver {version}, the FFmpeg installed here cannot encode on the NVIDIA card (NVENC), so videos are encoded by another graphics card or by the processor. An FFmpeg that keeps support for the legacy driver brings NVENC back: {package}, from the AUR, usually does. Install it?"
+msgstr "עם מנהל ההתקן {version}, ה־FFmpeg שמותקן כאן אינו יכול לקודד בכרטיס NVIDIA (NVENC), ולכן הסרטונים מקודדים על ידי כרטיס מסך אחר או על ידי המעבד. גרסת FFmpeg ששומרת על התמיכה במנהל ההתקן הישן (legacy) מחזירה את NVENC: בדרך כלל {package} מ־AUR עושה זאת. להתקין אותה?"
+
+msgid "Not Now"
+msgstr "לא עכשיו"
+
+msgid "Install…"
+msgstr "התקנה…"
+
+msgid "The package manager could not be opened"
+msgstr "לא ניתן לפתוח את מנהל החבילות"
+
+#, python-brace-format
+msgid "Install {package} from the AUR with your package manager."
+msgstr "יש להתקין את {package} מ־AUR באמצעות מנהל החבילות."
+
+msgid "Profile files (*.bvc.json)"
+msgstr "קבצי פרופיל (*.bvc.json)"
+
+#, python-brace-format
+msgid "“{0}” already exists. Exported profiles end in .bvc.json: choose another name."
+msgstr "״{0}״ כבר קיים. שמות של פרופילים מיוצאים מסתיימים בסיומת .bvc.json: יש לבחור שם אחר."
+
+msgid "Preset files (*.bvc-preset.toml)"
+msgstr "קובצי תבנית (*.bvc-preset.toml)"
+
+#, python-brace-format
+msgid "“{0}” already exists. Exported presets end in .bvc-preset.toml: choose another name."
+msgstr "״{0}״ כבר קיים. שמות של תבניות מיוצאות מסתיימים בסיומת .bvc-preset.toml: יש לבחור שם אחר."
+
+#, python-brace-format
+msgid "Could not open “{name}”"
+msgstr "לא ניתן לפתוח את ״{name}״"
+
+msgid "The desktop portal could not open it. Open it from your file manager instead."
+msgstr "פורטל שולחן העבודה לא הצליח לפתוח אותו. במקום זאת, יש לפתוח אותו ממנהל הקבצים."
+
+msgid "Opening files needs the desktop portal (xdg-desktop-portal), which is not running. Open the file from your file manager instead."
+msgstr "פתיחת קבצים דורשת את פורטל שולחן העבודה (xdg-desktop-portal), שאינו פועל. במקום זאת, יש לפתוח את הקובץ ממנהל הקבצים."

@@ -5851,3 +5851,47 @@ msgstr "Poistettavat segmentit kattavat koko videon: mitään ei jäisi jäljell
 
 msgid "Or remove the selected parts and keep the rest of the video in one file."
 msgstr "Tai poista valitut osat ja säilytä loput videosta yhdessä tiedostossa."
+
+msgid "NVIDIA moved this card's driver to its legacy branch"
+msgstr "NVIDIA siirsi tämän näytönohjaimen ajurin legacy-haaraansa"
+
+#, python-brace-format
+msgid "With driver {version}, the FFmpeg installed here cannot encode on the NVIDIA card (NVENC), so videos are encoded by another graphics card or by the processor. An FFmpeg that keeps support for the legacy driver brings NVENC back: {package}, from the AUR, usually does. Install it?"
+msgstr "Ajurilla {version} tähän koneeseen asennettu FFmpeg ei voi koodata NVIDIA-näytönohjaimella (NVENC), joten videot koodataan toisella näytönohjaimella tai suorittimella. FFmpeg, joka säilyttää legacy-ajurin tuen, palauttaa NVENCin: yleensä AURista saatava {package} tekee sen. Asennetaanko se?"
+
+msgid "Not Now"
+msgstr "Ei nyt"
+
+msgid "Install…"
+msgstr "Asenna…"
+
+msgid "The package manager could not be opened"
+msgstr "Paketinhallintaa ei voitu avata"
+
+#, python-brace-format
+msgid "Install {package} from the AUR with your package manager."
+msgstr "Asenna {package} AURista paketinhallinnalla."
+
+msgid "Profile files (*.bvc.json)"
+msgstr "Profiilitiedostot (*.bvc.json)"
+
+#, python-brace-format
+msgid "“{0}” already exists. Exported profiles end in .bvc.json: choose another name."
+msgstr "”{0}” on jo olemassa. Vietyjen profiilien pääte on .bvc.json: valitse toinen nimi."
+
+msgid "Preset files (*.bvc-preset.toml)"
+msgstr "Esiasetustiedostot (*.bvc-preset.toml)"
+
+#, python-brace-format
+msgid "“{0}” already exists. Exported presets end in .bvc-preset.toml: choose another name."
+msgstr "”{0}” on jo olemassa. Vietyjen esiasetusten pääte on .bvc-preset.toml: valitse toinen nimi."
+
+#, python-brace-format
+msgid "Could not open “{name}”"
+msgstr "Kohdetta ”{name}” ei voitu avata"
+
+msgid "The desktop portal could not open it. Open it from your file manager instead."
+msgstr "Työpöytäportaali ei voinut avata sitä. Avaa se sen sijaan tiedostonhallinnasta."
+
+msgid "Opening files needs the desktop portal (xdg-desktop-portal), which is not running. Open the file from your file manager instead."
+msgstr "Tiedostojen avaaminen vaatii työpöytäportaalin (xdg-desktop-portal), joka ei ole käynnissä. Avaa tiedosto sen sijaan tiedostonhallinnasta."

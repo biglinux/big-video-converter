@@ -5601,3 +5601,47 @@ msgstr "Segmenty k odstranění pokrývají celé video: nic by nezbylo."
 
 msgid "Or remove the selected parts and keep the rest of the video in one file."
 msgstr "Nebo vybrané části odstraňte a zbytek videa ponechte v jednom souboru."
+
+msgid "NVIDIA moved this card's driver to its legacy branch"
+msgstr "NVIDIA přesunula ovladač této karty do své větve legacy"
+
+#, python-brace-format
+msgid "With driver {version}, the FFmpeg installed here cannot encode on the NVIDIA card (NVENC), so videos are encoded by another graphics card or by the processor. An FFmpeg that keeps support for the legacy driver brings NVENC back: {package}, from the AUR, usually does. Install it?"
+msgstr "S ovladačem {version} nedokáže zde nainstalovaný FFmpeg kódovat na kartě NVIDIA (NVENC), takže videa kóduje jiná grafická karta nebo procesor. FFmpeg, který zachovává podporu ovladače legacy, vrátí NVENC: obvykle to zvládne {package} z AUR. Chcete jej nainstalovat?"
+
+msgid "Not Now"
+msgstr "Teď ne"
+
+msgid "Install…"
+msgstr "Nainstalovat…"
+
+msgid "The package manager could not be opened"
+msgstr "Správce balíčků nelze otevřít"
+
+#, python-brace-format
+msgid "Install {package} from the AUR with your package manager."
+msgstr "Nainstalujte {package} z AUR pomocí správce balíčků."
+
+msgid "Profile files (*.bvc.json)"
+msgstr "Soubory profilů (*.bvc.json)"
+
+#, python-brace-format
+msgid "“{0}” already exists. Exported profiles end in .bvc.json: choose another name."
+msgstr "„{0}“ již existuje. Exportované profily končí na .bvc.json: zvolte jiný název."
+
+msgid "Preset files (*.bvc-preset.toml)"
+msgstr "Soubory předvoleb (*.bvc-preset.toml)"
+
+#, python-brace-format
+msgid "“{0}” already exists. Exported presets end in .bvc-preset.toml: choose another name."
+msgstr "„{0}“ již existuje. Exportované předvolby končí na .bvc-preset.toml: zvolte jiný název."
+
+#, python-brace-format
+msgid "Could not open “{name}”"
+msgstr "Nelze otevřít „{name}“"
+
+msgid "The desktop portal could not open it. Open it from your file manager instead."
+msgstr "Portál pracovního prostředí jej nedokázal otevřít. Otevřete jej místo toho ze správce souborů."
+
+msgid "Opening files needs the desktop portal (xdg-desktop-portal), which is not running. Open the file from your file manager instead."
+msgstr "Otevírání souborů vyžaduje portál pracovního prostředí (xdg-desktop-portal), který neběží. Otevřete soubor místo toho ze správce souborů."

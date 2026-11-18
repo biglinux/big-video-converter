@@ -7089,3 +7089,47 @@ msgstr "Bútarnir sem á að fjarlægja ná yfir allt myndskeiðið: ekkert yrð
 
 msgid "Or remove the selected parts and keep the rest of the video in one file."
 msgstr "Eða fjarlægðu valda hluta og haltu restinni af myndskeiðinu í einni skrá."
+
+msgid "NVIDIA moved this card's driver to its legacy branch"
+msgstr "NVIDIA hefur fært rekil þessa korts í eldri grein (legacy)"
+
+#, python-brace-format
+msgid "With driver {version}, the FFmpeg installed here cannot encode on the NVIDIA card (NVENC), so videos are encoded by another graphics card or by the processor. An FFmpeg that keeps support for the legacy driver brings NVENC back: {package}, from the AUR, usually does. Install it?"
+msgstr "Með rekli {version} getur FFmpeg sem er uppsett hér ekki kóðað á NVIDIA-kortinu (NVENC), svo myndskeið eru kóðuð af öðru skjákorti eða örgjörvanum. FFmpeg sem viðheldur stuðningi við eldri rekilinn endurheimtir NVENC: {package} úr AUR gerir það yfirleitt. Setja það upp?"
+
+msgid "Not Now"
+msgstr "Ekki núna"
+
+msgid "Install…"
+msgstr "Setja upp…"
+
+msgid "The package manager could not be opened"
+msgstr "Ekki tókst að opna pakkastjórann"
+
+#, python-brace-format
+msgid "Install {package} from the AUR with your package manager."
+msgstr "Settu upp {package} úr AUR með pakkastjóranum þínum."
+
+msgid "Profile files (*.bvc.json)"
+msgstr "Sniðskrár (*.bvc.json)"
+
+#, python-brace-format
+msgid "“{0}” already exists. Exported profiles end in .bvc.json: choose another name."
+msgstr "„{0}“ er þegar til. Útflutt snið enda á .bvc.json: veldu annað heiti."
+
+msgid "Preset files (*.bvc-preset.toml)"
+msgstr "Forstillingarskrár (*.bvc-preset.toml)"
+
+#, python-brace-format
+msgid "“{0}” already exists. Exported presets end in .bvc-preset.toml: choose another name."
+msgstr "„{0}“ er þegar til. Útfluttar forstillingar enda á .bvc-preset.toml: veldu annað heiti."
+
+#, python-brace-format
+msgid "Could not open “{name}”"
+msgstr "Ekki tókst að opna „{name}“"
+
+msgid "The desktop portal could not open it. Open it from your file manager instead."
+msgstr "Skjáborðsgáttin gat ekki opnað þetta. Opnaðu það frekar úr skráastjóranum."
+
+msgid "Opening files needs the desktop portal (xdg-desktop-portal), which is not running. Open the file from your file manager instead."
+msgstr "Til að opna skrár þarf skjáborðsgáttina (xdg-desktop-portal), sem er ekki í gangi. Opnaðu skrána frekar úr skráastjóranum."

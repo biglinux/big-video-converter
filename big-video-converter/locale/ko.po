@@ -4564,3 +4564,47 @@ msgstr "삭제할 구간이 동영상 전체를 덮어 남는 부분이 없습�
 
 msgid "Or remove the selected parts and keep the rest of the video in one file."
 msgstr "또는 선택한 부분을 삭제하고 나머지 동영상을 하나의 파일로 남길 수 있습니다."
+
+msgid "NVIDIA moved this card's driver to its legacy branch"
+msgstr "NVIDIA가 이 그래픽 카드의 드라이버를 레거시 브랜치로 옮겼습니다"
+
+#, python-brace-format
+msgid "With driver {version}, the FFmpeg installed here cannot encode on the NVIDIA card (NVENC), so videos are encoded by another graphics card or by the processor. An FFmpeg that keeps support for the legacy driver brings NVENC back: {package}, from the AUR, usually does. Install it?"
+msgstr "드라이버 {version}에서는 이 시스템에 설치된 FFmpeg가 NVIDIA 그래픽 카드(NVENC)로 인코딩할 수 없으므로, 동영상은 다른 그래픽 카드나 프로세서로 인코딩됩니다. 레거시 드라이버 지원을 유지하는 FFmpeg를 설치하면 NVENC를 다시 사용할 수 있으며, 보통 AUR의 {package}이(가) 이를 지원합니다. 설치할까요?"
+
+msgid "Not Now"
+msgstr "나중에"
+
+msgid "Install…"
+msgstr "설치…"
+
+msgid "The package manager could not be opened"
+msgstr "패키지 관리자를 열 수 없습니다"
+
+#, python-brace-format
+msgid "Install {package} from the AUR with your package manager."
+msgstr "패키지 관리자에서 AUR의 {package}을(를) 설치하세요."
+
+msgid "Profile files (*.bvc.json)"
+msgstr "프로필 파일 (*.bvc.json)"
+
+#, python-brace-format
+msgid "“{0}” already exists. Exported profiles end in .bvc.json: choose another name."
+msgstr "“{0}”이(가) 이미 있습니다. 내보낸 프로필은 .bvc.json으로 끝납니다. 다른 이름을 선택하세요."
+
+msgid "Preset files (*.bvc-preset.toml)"
+msgstr "프리셋 파일 (*.bvc-preset.toml)"
+
+#, python-brace-format
+msgid "“{0}” already exists. Exported presets end in .bvc-preset.toml: choose another name."
+msgstr "“{0}”이(가) 이미 있습니다. 내보낸 프리셋은 .bvc-preset.toml로 끝납니다. 다른 이름을 선택하세요."
+
+#, python-brace-format
+msgid "Could not open “{name}”"
+msgstr "“{name}” 파일을 열 수 없습니다"
+
+msgid "The desktop portal could not open it. Open it from your file manager instead."
+msgstr "데스크톱 포털이 파일을 열 수 없습니다. 대신 파일 관리자에서 여세요."
+
+msgid "Opening files needs the desktop portal (xdg-desktop-portal), which is not running. Open the file from your file manager instead."
+msgstr "파일을 열려면 데스크톱 포털(xdg-desktop-portal)이 필요하지만 실행 중이 아닙니다. 대신 파일 관리자에서 파일을 여세요."

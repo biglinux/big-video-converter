@@ -5529,3 +5529,47 @@ msgstr "De te verwijderen segmenten beslaan de hele video: er zou niets overblij
 
 msgid "Or remove the selected parts and keep the rest of the video in one file."
 msgstr "Of verwijder de geselecteerde delen en bewaar de rest van de video in één bestand."
+
+msgid "NVIDIA moved this card's driver to its legacy branch"
+msgstr "NVIDIA heeft het stuurprogramma van deze kaart naar de legacy-tak verplaatst"
+
+#, python-brace-format
+msgid "With driver {version}, the FFmpeg installed here cannot encode on the NVIDIA card (NVENC), so videos are encoded by another graphics card or by the processor. An FFmpeg that keeps support for the legacy driver brings NVENC back: {package}, from the AUR, usually does. Install it?"
+msgstr "Met stuurprogramma {version} kan de hier geïnstalleerde FFmpeg niet coderen op de NVIDIA-kaart (NVENC), dus worden video's gecodeerd door een andere grafische kaart of door de processor. Een FFmpeg die ondersteuning voor het legacy-stuurprogramma behoudt, brengt NVENC terug: {package} uit de AUR doet dat meestal. Installeren?"
+
+msgid "Not Now"
+msgstr "Niet nu"
+
+msgid "Install…"
+msgstr "Installeren…"
+
+msgid "The package manager could not be opened"
+msgstr "De pakketbeheerder kon niet worden geopend"
+
+#, python-brace-format
+msgid "Install {package} from the AUR with your package manager."
+msgstr "Installeer {package} uit de AUR met uw pakketbeheerder."
+
+msgid "Profile files (*.bvc.json)"
+msgstr "Profielbestanden (*.bvc.json)"
+
+#, python-brace-format
+msgid "“{0}” already exists. Exported profiles end in .bvc.json: choose another name."
+msgstr "“{0}” bestaat al. Geëxporteerde profielen eindigen op .bvc.json: kies een andere naam."
+
+msgid "Preset files (*.bvc-preset.toml)"
+msgstr "Voorinstellingsbestanden (*.bvc-preset.toml)"
+
+#, python-brace-format
+msgid "“{0}” already exists. Exported presets end in .bvc-preset.toml: choose another name."
+msgstr "“{0}” bestaat al. Geëxporteerde voorinstellingen eindigen op .bvc-preset.toml: kies een andere naam."
+
+#, python-brace-format
+msgid "Could not open “{name}”"
+msgstr "‘{name}’ kon niet worden geopend"
+
+msgid "The desktop portal could not open it. Open it from your file manager instead."
+msgstr "Het desktopportaal kon het niet openen. Open het in plaats daarvan vanuit uw bestandsbeheerder."
+
+msgid "Opening files needs the desktop portal (xdg-desktop-portal), which is not running. Open the file from your file manager instead."
+msgstr "Voor het openen van bestanden is het desktopportaal (xdg-desktop-portal) nodig, maar dat is niet actief. Open het bestand in plaats daarvan vanuit uw bestandsbeheerder."

@@ -5545,3 +5545,47 @@ msgstr "Eemaldatavad lõigud katavad kogu video: midagi ei jääks alles."
 
 msgid "Or remove the selected parts and keep the rest of the video in one file."
 msgstr "Või eemalda valitud osad ja säilita ülejäänud video ühes failis."
+
+msgid "NVIDIA moved this card's driver to its legacy branch"
+msgstr "NVIDIA viis selle kaardi draiveri oma legacy-harusse"
+
+#, python-brace-format
+msgid "With driver {version}, the FFmpeg installed here cannot encode on the NVIDIA card (NVENC), so videos are encoded by another graphics card or by the processor. An FFmpeg that keeps support for the legacy driver brings NVENC back: {package}, from the AUR, usually does. Install it?"
+msgstr "Draiveriga {version} ei saa siia paigaldatud FFmpeg NVIDIA kaardil (NVENC) kodeerida, seega kodeerib videod mõni teine graafikakaart või protsessor. FFmpeg, mis toetab endiselt legacy-draiverit, toob NVENC-i tagasi: tavaliselt teeb seda AUR-ist pärit {package}. Kas paigaldada see?"
+
+msgid "Not Now"
+msgstr "Mitte praegu"
+
+msgid "Install…"
+msgstr "Paigalda…"
+
+msgid "The package manager could not be opened"
+msgstr "Paketihaldurit ei saanud avada"
+
+#, python-brace-format
+msgid "Install {package} from the AUR with your package manager."
+msgstr "Paigalda {package} AUR-ist oma paketihalduriga."
+
+msgid "Profile files (*.bvc.json)"
+msgstr "Profiili failid (*.bvc.json)"
+
+#, python-brace-format
+msgid "“{0}” already exists. Exported profiles end in .bvc.json: choose another name."
+msgstr "„{0}“ on juba olemas. Eksporditud profiilide nimed lõpevad laiendiga .bvc.json: vali teine nimi."
+
+msgid "Preset files (*.bvc-preset.toml)"
+msgstr "Eelseadistusfailid (*.bvc-preset.toml)"
+
+#, python-brace-format
+msgid "“{0}” already exists. Exported presets end in .bvc-preset.toml: choose another name."
+msgstr "„{0}“ on juba olemas. Eksporditud eelseadistuste nimed lõpevad laiendiga .bvc-preset.toml: vali teine nimi."
+
+#, python-brace-format
+msgid "Could not open “{name}”"
+msgstr "„{name}“ avamine ebaõnnestus"
+
+msgid "The desktop portal could not open it. Open it from your file manager instead."
+msgstr "Töölauaportaal ei suutnud seda avada. Ava see hoopis failihalduris."
+
+msgid "Opening files needs the desktop portal (xdg-desktop-portal), which is not running. Open the file from your file manager instead."
+msgstr "Failide avamiseks on vaja töölauaportaali (xdg-desktop-portal), mis ei tööta. Ava fail hoopis failihalduris."

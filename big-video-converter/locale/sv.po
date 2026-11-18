@@ -4601,3 +4601,47 @@ msgstr "Segmenten som ska tas bort täcker hela videon: ingenting skulle bli kva
 
 msgid "Or remove the selected parts and keep the rest of the video in one file."
 msgstr "Eller ta bort de valda delarna och behåll resten av videon i en fil."
+
+msgid "NVIDIA moved this card's driver to its legacy branch"
+msgstr "NVIDIA har flyttat drivrutinen för det här kortet till legacy-grenen"
+
+#, python-brace-format
+msgid "With driver {version}, the FFmpeg installed here cannot encode on the NVIDIA card (NVENC), so videos are encoded by another graphics card or by the processor. An FFmpeg that keeps support for the legacy driver brings NVENC back: {package}, from the AUR, usually does. Install it?"
+msgstr "Med drivrutin {version} kan den FFmpeg som är installerad här inte koda på NVIDIA-kortet (NVENC), så videor kodas av ett annat grafikkort eller av processorn. En FFmpeg som behåller stödet för legacy-drivrutinen ger tillbaka NVENC: {package} från AUR brukar göra det. Vill du installera den?"
+
+msgid "Not Now"
+msgstr "Inte nu"
+
+msgid "Install…"
+msgstr "Installera…"
+
+msgid "The package manager could not be opened"
+msgstr "Paketförvaltaren kunde inte öppnas"
+
+#, python-brace-format
+msgid "Install {package} from the AUR with your package manager."
+msgstr "Installera {package} från AUR med din paketförvaltare."
+
+msgid "Profile files (*.bvc.json)"
+msgstr "Profilfiler (*.bvc.json)"
+
+#, python-brace-format
+msgid "“{0}” already exists. Exported profiles end in .bvc.json: choose another name."
+msgstr "”{0}” finns redan. Exporterade profiler slutar på .bvc.json: välj ett annat namn."
+
+msgid "Preset files (*.bvc-preset.toml)"
+msgstr "Förinställningsfiler (*.bvc-preset.toml)"
+
+#, python-brace-format
+msgid "“{0}” already exists. Exported presets end in .bvc-preset.toml: choose another name."
+msgstr "”{0}” finns redan. Exporterade förinställningar slutar på .bvc-preset.toml: välj ett annat namn."
+
+#, python-brace-format
+msgid "Could not open “{name}”"
+msgstr "Kunde inte öppna ”{name}”"
+
+msgid "The desktop portal could not open it. Open it from your file manager instead."
+msgstr "Skrivbordsportalen kunde inte öppna den. Öppna den från filhanteraren i stället."
+
+msgid "Opening files needs the desktop portal (xdg-desktop-portal), which is not running. Open the file from your file manager instead."
+msgstr "För att öppna filer behövs skrivbordsportalen (xdg-desktop-portal), som inte körs. Öppna filen från filhanteraren i stället."

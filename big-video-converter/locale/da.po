@@ -4598,3 +4598,47 @@ msgstr "Segmenterne, der skal fjernes, dækker hele videoen: der ville ikke vær
 
 msgid "Or remove the selected parts and keep the rest of the video in one file."
 msgstr "Eller fjern de valgte dele, og behold resten af videoen i én fil."
+
+msgid "NVIDIA moved this card's driver to its legacy branch"
+msgstr "NVIDIA har flyttet driveren til dette kort til sin legacy-gren"
+
+#, python-brace-format
+msgid "With driver {version}, the FFmpeg installed here cannot encode on the NVIDIA card (NVENC), so videos are encoded by another graphics card or by the processor. An FFmpeg that keeps support for the legacy driver brings NVENC back: {package}, from the AUR, usually does. Install it?"
+msgstr "Med driver {version} kan den FFmpeg, der er installeret her, ikke kode på NVIDIA-kortet (NVENC), så videoer kodes af et andet grafikkort eller af processoren. En FFmpeg, der bevarer understøttelsen af legacy-driveren, giver NVENC tilbage: {package} fra AUR gør det som regel. Vil du installere den?"
+
+msgid "Not Now"
+msgstr "Ikke nu"
+
+msgid "Install…"
+msgstr "Installer…"
+
+msgid "The package manager could not be opened"
+msgstr "Pakkehåndteringen kunne ikke åbnes"
+
+#, python-brace-format
+msgid "Install {package} from the AUR with your package manager."
+msgstr "Installer {package} fra AUR med din pakkehåndtering."
+
+msgid "Profile files (*.bvc.json)"
+msgstr "Profilfiler (*.bvc.json)"
+
+#, python-brace-format
+msgid "“{0}” already exists. Exported profiles end in .bvc.json: choose another name."
+msgstr "»{0}« findes allerede. Eksporterede profiler ender på .bvc.json: Vælg et andet navn."
+
+msgid "Preset files (*.bvc-preset.toml)"
+msgstr "Forudindstillingsfiler (*.bvc-preset.toml)"
+
+#, python-brace-format
+msgid "“{0}” already exists. Exported presets end in .bvc-preset.toml: choose another name."
+msgstr "»{0}« findes allerede. Eksporterede forudindstillinger ender på .bvc-preset.toml: Vælg et andet navn."
+
+#, python-brace-format
+msgid "Could not open “{name}”"
+msgstr "»{name}« kunne ikke åbnes"
+
+msgid "The desktop portal could not open it. Open it from your file manager instead."
+msgstr "Skrivebordsportalen kunne ikke åbne den. Åbn den i stedet fra din filhåndtering."
+
+msgid "Opening files needs the desktop portal (xdg-desktop-portal), which is not running. Open the file from your file manager instead."
+msgstr "Åbning af filer kræver skrivebordsportalen (xdg-desktop-portal), som ikke kører. Åbn i stedet filen fra din filhåndtering."

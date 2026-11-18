@@ -4539,3 +4539,47 @@ msgstr "Az eltávolítandó szakaszok a teljes videót lefedik: semmi sem maradn
 
 msgid "Or remove the selected parts and keep the rest of the video in one file."
 msgstr "Vagy távolítsa el a kijelölt részeket, és a videó többi részét tartsa meg egy fájlban."
+
+msgid "NVIDIA moved this card's driver to its legacy branch"
+msgstr "Az NVIDIA a kártya illesztőprogramját a legacy ágba helyezte át"
+
+#, python-brace-format
+msgid "With driver {version}, the FFmpeg installed here cannot encode on the NVIDIA card (NVENC), so videos are encoded by another graphics card or by the processor. An FFmpeg that keeps support for the legacy driver brings NVENC back: {package}, from the AUR, usually does. Install it?"
+msgstr "A(z) {version} illesztőprogrammal az itt telepített FFmpeg nem tud kódolni az NVIDIA kártyán (NVENC), ezért a videókat egy másik grafikus kártya vagy a processzor kódolja. Az NVENC-et egy olyan FFmpeg hozza vissza, amely megtartja a legacy illesztőprogram támogatását: általában az AUR-ból elérhető {package} ilyen. Telepíti?"
+
+msgid "Not Now"
+msgstr "Most nem"
+
+msgid "Install…"
+msgstr "Telepítés…"
+
+msgid "The package manager could not be opened"
+msgstr "Nem sikerült megnyitni a csomagkezelőt"
+
+#, python-brace-format
+msgid "Install {package} from the AUR with your package manager."
+msgstr "Telepítse a(z) {package} csomagot az AUR-ból a csomagkezelővel."
+
+msgid "Profile files (*.bvc.json)"
+msgstr "Profilfájlok (*.bvc.json)"
+
+#, python-brace-format
+msgid "“{0}” already exists. Exported profiles end in .bvc.json: choose another name."
+msgstr "A(z) „{0}” már létezik. Az exportált profilok neve .bvc.json végződésű: válasszon másik nevet."
+
+msgid "Preset files (*.bvc-preset.toml)"
+msgstr "Előbeállítás-fájlok (*.bvc-preset.toml)"
+
+#, python-brace-format
+msgid "“{0}” already exists. Exported presets end in .bvc-preset.toml: choose another name."
+msgstr "A(z) „{0}” már létezik. Az exportált előbeállítások neve .bvc-preset.toml végződésű: válasszon másik nevet."
+
+#, python-brace-format
+msgid "Could not open “{name}”"
+msgstr "Nem sikerült megnyitni a(z) „{name}” elemet"
+
+msgid "The desktop portal could not open it. Open it from your file manager instead."
+msgstr "Az asztali portál nem tudta megnyitni. Nyissa meg inkább a fájlkezelőből."
+
+msgid "Opening files needs the desktop portal (xdg-desktop-portal), which is not running. Open the file from your file manager instead."
+msgstr "A fájlok megnyitásához az asztali portál (xdg-desktop-portal) szükséges, amely nem fut. Nyissa meg inkább a fájlt a fájlkezelőből."

@@ -3428,3 +3428,47 @@ msgstr "Адрэзкі для выдалення займаюць усё від�
 
 msgid "Or remove the selected parts and keep the rest of the video in one file."
 msgstr "Або выдаліце выбраныя часткі і захавайце астатняе відэа ў адным файле."
+
+msgid "NVIDIA moved this card's driver to its legacy branch"
+msgstr "NVIDIA перанесла драйвер гэтай карты ў састарэлую галіну (legacy)"
+
+#, python-brace-format
+msgid "With driver {version}, the FFmpeg installed here cannot encode on the NVIDIA card (NVENC), so videos are encoded by another graphics card or by the processor. An FFmpeg that keeps support for the legacy driver brings NVENC back: {package}, from the AUR, usually does. Install it?"
+msgstr "З драйверам {version} усталяваны тут FFmpeg не можа кадаваць на карце NVIDIA (NVENC), таму відэа кадуюцца іншай відэакартай або працэсарам. FFmpeg, які захоўвае падтрымку састарэлага драйвера, вяртае NVENC: звычайна гэта робіць {package} з AUR. Усталяваць яго?"
+
+msgid "Not Now"
+msgstr "Не зараз"
+
+msgid "Install…"
+msgstr "Усталяваць…"
+
+msgid "The package manager could not be opened"
+msgstr "Не ўдалося адкрыць менеджар пакетаў"
+
+#, python-brace-format
+msgid "Install {package} from the AUR with your package manager."
+msgstr "Усталюйце {package} з AUR праз менеджар пакетаў."
+
+msgid "Profile files (*.bvc.json)"
+msgstr "Файлы профіляў (*.bvc.json)"
+
+#, python-brace-format
+msgid "“{0}” already exists. Exported profiles end in .bvc.json: choose another name."
+msgstr "«{0}» ужо існуе. Імёны экспартаваных профіляў заканчваюцца на .bvc.json: выберыце іншае імя."
+
+msgid "Preset files (*.bvc-preset.toml)"
+msgstr "Файлы набораў налад (*.bvc-preset.toml)"
+
+#, python-brace-format
+msgid "“{0}” already exists. Exported presets end in .bvc-preset.toml: choose another name."
+msgstr "«{0}» ужо існуе. Імёны экспартаваных набораў налад заканчваюцца на .bvc-preset.toml: выберыце іншае імя."
+
+#, python-brace-format
+msgid "Could not open “{name}”"
+msgstr "Не ўдалося адкрыць «{name}»"
+
+msgid "The desktop portal could not open it. Open it from your file manager instead."
+msgstr "Партал працоўнага асяроддзя не змог яго адкрыць. Адкрыйце яго праз файлавы менеджар."
+
+msgid "Opening files needs the desktop portal (xdg-desktop-portal), which is not running. Open the file from your file manager instead."
+msgstr "Каб адкрываць файлы, патрэбны партал працоўнага асяроддзя (xdg-desktop-portal), але ён не запушчаны. Адкрыйце файл праз файлавы менеджар."

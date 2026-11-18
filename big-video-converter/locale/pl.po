@@ -4635,3 +4635,47 @@ msgstr "Segmenty do usunięcia obejmują całe wideo: nic by nie zostało."
 
 msgid "Or remove the selected parts and keep the rest of the video in one file."
 msgstr "Możesz też usunąć zaznaczone części i zachować resztę wideo w jednym pliku."
+
+msgid "NVIDIA moved this card's driver to its legacy branch"
+msgstr "NVIDIA przeniosła sterownik tej karty do gałęzi legacy"
+
+#, python-brace-format
+msgid "With driver {version}, the FFmpeg installed here cannot encode on the NVIDIA card (NVENC), so videos are encoded by another graphics card or by the processor. An FFmpeg that keeps support for the legacy driver brings NVENC back: {package}, from the AUR, usually does. Install it?"
+msgstr "Ze sterownikiem {version} zainstalowany tutaj FFmpeg nie może kodować na karcie NVIDIA (NVENC), więc filmy są kodowane przez inną kartę graficzną lub przez procesor. FFmpeg, który zachowuje obsługę sterownika legacy, przywraca NVENC: zwykle robi to {package} z AUR. Zainstalować go?"
+
+msgid "Not Now"
+msgstr "Nie teraz"
+
+msgid "Install…"
+msgstr "Zainstaluj…"
+
+msgid "The package manager could not be opened"
+msgstr "Nie można otworzyć menedżera pakietów"
+
+#, python-brace-format
+msgid "Install {package} from the AUR with your package manager."
+msgstr "Zainstaluj {package} z AUR za pomocą menedżera pakietów."
+
+msgid "Profile files (*.bvc.json)"
+msgstr "Pliki profilu (*.bvc.json)"
+
+#, python-brace-format
+msgid "“{0}” already exists. Exported profiles end in .bvc.json: choose another name."
+msgstr "„{0}” już istnieje. Nazwy wyeksportowanych profili kończą się na .bvc.json: wybierz inną nazwę."
+
+msgid "Preset files (*.bvc-preset.toml)"
+msgstr "Pliki presetów (*.bvc-preset.toml)"
+
+#, python-brace-format
+msgid "“{0}” already exists. Exported presets end in .bvc-preset.toml: choose another name."
+msgstr "„{0}” już istnieje. Nazwy wyeksportowanych presetów kończą się na .bvc-preset.toml: wybierz inną nazwę."
+
+#, python-brace-format
+msgid "Could not open “{name}”"
+msgstr "Nie można otworzyć „{name}”"
+
+msgid "The desktop portal could not open it. Open it from your file manager instead."
+msgstr "Portal pulpitu nie mógł go otworzyć. Zamiast tego otwórz go w menedżerze plików."
+
+msgid "Opening files needs the desktop portal (xdg-desktop-portal), which is not running. Open the file from your file manager instead."
+msgstr "Otwieranie plików wymaga portalu pulpitu (xdg-desktop-portal), który nie jest uruchomiony. Zamiast tego otwórz plik w menedżerze plików."

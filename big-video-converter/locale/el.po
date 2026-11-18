@@ -5559,3 +5559,47 @@ msgstr "Τα τμήματα προς αφαίρεση καλύπτουν όλο 
 
 msgid "Or remove the selected parts and keep the rest of the video in one file."
 msgstr "Ή αφαιρέστε τα επιλεγμένα μέρη και κρατήστε το υπόλοιπο βίντεο σε ένα αρχείο."
+
+msgid "NVIDIA moved this card's driver to its legacy branch"
+msgstr "Η NVIDIA μετέφερε το πρόγραμμα οδήγησης αυτής της κάρτας στον κλάδο παλαιού τύπου (legacy)"
+
+#, python-brace-format
+msgid "With driver {version}, the FFmpeg installed here cannot encode on the NVIDIA card (NVENC), so videos are encoded by another graphics card or by the processor. An FFmpeg that keeps support for the legacy driver brings NVENC back: {package}, from the AUR, usually does. Install it?"
+msgstr "Με το πρόγραμμα οδήγησης {version}, το FFmpeg που είναι εγκατεστημένο εδώ δεν μπορεί να κωδικοποιήσει στην κάρτα NVIDIA (NVENC), οπότε τα βίντεο κωδικοποιούνται από άλλη κάρτα γραφικών ή από τον επεξεργαστή. Ένα FFmpeg που διατηρεί την υποστήριξη για το πρόγραμμα οδήγησης παλαιού τύπου επαναφέρει το NVENC: συνήθως το κάνει το {package} από το AUR. Να εγκατασταθεί;"
+
+msgid "Not Now"
+msgstr "Όχι τώρα"
+
+msgid "Install…"
+msgstr "Εγκατάσταση…"
+
+msgid "The package manager could not be opened"
+msgstr "Δεν ήταν δυνατό το άνοιγμα του διαχειριστή πακέτων"
+
+#, python-brace-format
+msgid "Install {package} from the AUR with your package manager."
+msgstr "Εγκαταστήστε το {package} από το AUR με τον διαχειριστή πακέτων σας."
+
+msgid "Profile files (*.bvc.json)"
+msgstr "Αρχεία προφίλ (*.bvc.json)"
+
+#, python-brace-format
+msgid "“{0}” already exists. Exported profiles end in .bvc.json: choose another name."
+msgstr "Το «{0}» υπάρχει ήδη. Τα εξαγόμενα προφίλ τελειώνουν σε .bvc.json: επιλέξτε άλλο όνομα."
+
+msgid "Preset files (*.bvc-preset.toml)"
+msgstr "Αρχεία προρυθμίσεων (*.bvc-preset.toml)"
+
+#, python-brace-format
+msgid "“{0}” already exists. Exported presets end in .bvc-preset.toml: choose another name."
+msgstr "Το «{0}» υπάρχει ήδη. Οι εξαγόμενες προρυθμίσεις τελειώνουν σε .bvc-preset.toml: επιλέξτε άλλο όνομα."
+
+#, python-brace-format
+msgid "Could not open “{name}”"
+msgstr "Δεν ήταν δυνατό το άνοιγμα του «{name}»"
+
+msgid "The desktop portal could not open it. Open it from your file manager instead."
+msgstr "Η πύλη επιφάνειας εργασίας δεν μπόρεσε να το ανοίξει. Ανοίξτε το από τον διαχειριστή αρχείων σας."
+
+msgid "Opening files needs the desktop portal (xdg-desktop-portal), which is not running. Open the file from your file manager instead."
+msgstr "Για το άνοιγμα αρχείων απαιτείται η πύλη επιφάνειας εργασίας (xdg-desktop-portal), η οποία δεν εκτελείται. Ανοίξτε το αρχείο από τον διαχειριστή αρχείων σας."

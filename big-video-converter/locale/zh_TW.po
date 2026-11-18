@@ -5621,3 +5621,47 @@ msgstr "要刪除的片段涵蓋整部影片：將不剩任何內容。"
 
 msgid "Or remove the selected parts and keep the rest of the video in one file."
 msgstr "也可以刪除所選部分，將影片的其餘部分保留為一個檔案。"
+
+msgid "NVIDIA moved this card's driver to its legacy branch"
+msgstr "NVIDIA 已將此顯示卡的驅動程式移至舊版分支"
+
+#, python-brace-format
+msgid "With driver {version}, the FFmpeg installed here cannot encode on the NVIDIA card (NVENC), so videos are encoded by another graphics card or by the processor. An FFmpeg that keeps support for the legacy driver brings NVENC back: {package}, from the AUR, usually does. Install it?"
+msgstr "使用驅動程式 {version} 時，目前安裝的 FFmpeg 無法在 NVIDIA 顯示卡上編碼（NVENC），因此影片會改由其他顯示卡或處理器編碼。保留舊版驅動程式支援的 FFmpeg 可以恢復 NVENC：AUR 中的 {package} 通常可以做到。要安裝嗎？"
+
+msgid "Not Now"
+msgstr "稍後再說"
+
+msgid "Install…"
+msgstr "安裝…"
+
+msgid "The package manager could not be opened"
+msgstr "無法開啟套件管理員"
+
+#, python-brace-format
+msgid "Install {package} from the AUR with your package manager."
+msgstr "請使用套件管理員從 AUR 安裝 {package}。"
+
+msgid "Profile files (*.bvc.json)"
+msgstr "設定檔 (*.bvc.json)"
+
+#, python-brace-format
+msgid "“{0}” already exists. Exported profiles end in .bvc.json: choose another name."
+msgstr "「{0}」已存在。匯出的設定檔名稱以 .bvc.json 結尾：請選擇其他名稱。"
+
+msgid "Preset files (*.bvc-preset.toml)"
+msgstr "設定集檔案 (*.bvc-preset.toml)"
+
+#, python-brace-format
+msgid "“{0}” already exists. Exported presets end in .bvc-preset.toml: choose another name."
+msgstr "「{0}」已存在。匯出的設定集名稱以 .bvc-preset.toml 結尾：請選擇其他名稱。"
+
+#, python-brace-format
+msgid "Could not open “{name}”"
+msgstr "無法開啟「{name}」"
+
+msgid "The desktop portal could not open it. Open it from your file manager instead."
+msgstr "桌面入口無法開啟它。請改用檔案管理器開啟。"
+
+msgid "Opening files needs the desktop portal (xdg-desktop-portal), which is not running. Open the file from your file manager instead."
+msgstr "開啟檔案需要桌面入口（xdg-desktop-portal），但它目前未執行。請改用檔案管理器開啟檔案。"
