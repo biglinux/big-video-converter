@@ -13,13 +13,15 @@ import logging
 import math
 import os
 import time
+import uuid
 
 import gi
 
 gi.require_version("Gtk", "4.0")
 gi.require_version("Adw", "1")
+gi.require_version("GdkWayland", "4.0")
 
-from gi.repository import Adw, Gdk, Gio, GLib, Gtk, Pango
+from gi.repository import Adw, Gdk, GdkWayland, Gio, GLib, Gtk, Pango
 
 logger = logging.getLogger(__name__)
 
@@ -172,20 +174,149 @@ class TimeLeft:
         return self.value
 
 
-def launch_file(app, widget, path: str, *, containing: bool = False) -> None:
-    """Open a file in its default application, or show it in its folder.
+_PORTAL = "org.freedesktop.portal.Desktop"
+_PORTAL_PATH = "/org/freedesktop/portal/desktop"
+_PORTAL_MISSING = (
+    Gio.DBusError.SERVICE_UNKNOWN,
+    Gio.DBusError.UNKNOWN_METHOD,
+    Gio.DBusError.UNKNOWN_INTERFACE,
+)
 
-    Opening goes straight to the default handler: Gtk.FileLauncher routes
-    through the OpenURI portal, which asks for an application first.
+
+def _with_window_handle(widget, use) -> None:
+    """Call ``use(handle, release)`` with the portal identifier of the widget's
+    window, "" when it has none; ``release`` ends a Wayland export."""
+    root = widget.get_root() if widget is not None else None
+    surface = root.get_surface() if isinstance(root, Gtk.Native) else None
+    if isinstance(surface, GdkWayland.WaylandToplevel):
+
+        def exported(toplevel, handle):
+            use(f"wayland:{handle}", lambda: toplevel.drop_exported_handle(handle))
+
+        if surface.export_handle(exported):
+            return
+    elif surface is not None:
+        # GTK may be built without X11.
+        try:
+            gi.require_version("GdkX11", "4.0")
+            from gi.repository import GdkX11
+        except (ImportError, ValueError):
+            GdkX11 = None
+        if GdkX11 is not None and isinstance(surface, GdkX11.X11Surface):
+            use(f"x11:{surface.get_xid():x}", lambda: None)
+            return
+    use("", lambda: None)
+
+
+def _open_with_portal(app, widget, path: str, name: str) -> None:
+    """Open a file or folder in its application through the OpenURI portal.
+
+    The portal starts the application outside this process and its AppArmor
+    profile; Gtk.FileLauncher.launch() calls the portal only inside a sandbox.
     """
+
+    def fail(detail):
+        logger.warning("Could not open %s: %s", path, detail)
+        if hasattr(app, "show_error_dialog"):
+            app.show_error_dialog(
+                _("Could not open “{name}”").format(name=name), detail
+            )
+
+    try:
+        bus = Gio.bus_get_sync(Gio.BusType.SESSION, None)
+        fd = os.open(path, os.O_PATH | os.O_CLOEXEC)
+    except GLib.Error as error:
+        fail(error.message)
+        return
+    except OSError as error:
+        fail(error.strerror)
+        return
+    fds = Gio.UnixFDList.new_from_array([fd])
+    token = f"bvc_{uuid.uuid4().hex}"
+    sender = bus.get_unique_name()[1:].replace(".", "_")
+    request = f"{_PORTAL_PATH}/request/{sender}/{token}"
+
+    def call(parent, release):
+        def finish():
+            bus.signal_unsubscribe(subscription)
+            release()
+
+        def responded(_bus, _sender, _path, _interface, _signal, parameters):
+            finish()
+            # 1 is an application chooser the person closed.
+            if parameters.unpack()[0] == 2:
+                fail(
+                    _(
+                        "The desktop portal could not open it. "
+                        "Open it from your file manager instead."
+                    )
+                )
+
+        # Subscribed before the call, so a quick response is not missed.
+        subscription = bus.signal_subscribe(
+            _PORTAL,
+            "org.freedesktop.portal.Request",
+            "Response",
+            request,
+            None,
+            Gio.DBusSignalFlags.NONE,
+            responded,
+        )
+
+        def done(source, result):
+            try:
+                source.call_with_unix_fd_list_finish(result)
+            except GLib.Error as error:
+                finish()
+                if any(
+                    error.matches(Gio.dbus_error_quark(), code)
+                    for code in _PORTAL_MISSING
+                ):
+                    fail(
+                        _(
+                            "Opening files needs the desktop portal "
+                            "(xdg-desktop-portal), which is not running. "
+                            "Open the file from your file manager instead."
+                        )
+                    )
+                else:
+                    fail(error.message)
+
+        options = {"handle_token": GLib.Variant("s", token)}
+        # The opened application takes the focus with this xdg-activation token.
+        display = (
+            widget.get_display() if widget is not None else Gdk.Display.get_default()
+        )
+        activation = display.get_app_launch_context().get_startup_notify_id(None, [])
+        if activation:
+            options["activation_token"] = GLib.Variant("s", activation)
+        bus.call_with_unix_fd_list(
+            _PORTAL,
+            _PORTAL_PATH,
+            "org.freedesktop.portal.OpenURI",
+            "OpenFile",
+            GLib.Variant("(sha{sv})", (parent, 0, options)),
+            GLib.VariantType("(o)"),
+            Gio.DBusCallFlags.NONE,
+            -1,
+            fds,
+            None,
+            done,
+        )
+
+    _with_window_handle(widget, call)
+
+
+def launch_file(app, widget, path: str, *, containing: bool = False) -> None:
+    """Open a file or folder in its default application, or show it in its folder."""
     name = os.path.basename(path.rstrip(os.sep)) or path
+    if not containing:
+        _open_with_portal(app, widget, path, name)
+        return
 
     def done(source, result):
         try:
-            if containing:
-                source.open_containing_folder_finish(result)
-            else:
-                Gio.AppInfo.launch_default_for_uri_finish(result)
+            source.open_containing_folder_finish(result)
         except GLib.Error as error:
             if error.matches(Gtk.dialog_error_quark(), Gtk.DialogError.DISMISSED):
                 return
@@ -197,17 +328,10 @@ def launch_file(app, widget, path: str, *, containing: bool = False) -> None:
                     )
                 )
 
-    file = Gio.File.new_for_path(path)
-    if containing:
-        parent = widget.get_root() if widget is not None else None
-        Gtk.FileLauncher.new(file).open_containing_folder(parent, None, done)
-    else:
-        display = (
-            widget.get_display() if widget is not None else Gdk.Display.get_default()
-        )
-        Gio.AppInfo.launch_default_for_uri_async(
-            file.get_uri(), display.get_app_launch_context(), None, done
-        )
+    parent = widget.get_root() if widget is not None else None
+    Gtk.FileLauncher.new(Gio.File.new_for_path(path)).open_containing_folder(
+        parent, None, done
+    )
 
 
 class ProgressPage:
