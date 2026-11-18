@@ -19,6 +19,7 @@ gi.require_version("Gtk", "4.0")
 gi.require_version("Adw", "1")
 from engine import presets as preset_store
 from engine.ffmpeg_path import get_ffmpeg_executable
+from engine.media_validation import with_required_suffix
 from engine.preset_prompt import build_ai_prompt
 from gi.repository import Adw, Gdk, Gio, GLib, Gtk, Pango
 
@@ -407,7 +408,15 @@ class PresetsDialog:
             return
         file_dialog = Gtk.FileDialog()
         file_dialog.set_title(_("Export Preset"))
-        file_dialog.set_initial_name(preset.id + ".toml")
+        # The AppArmor profile lets the converter write only this kind of
+        # .toml outside its own folders: other .toml files configure builds.
+        preset_filter = Gtk.FileFilter()
+        preset_filter.set_name(_("Preset files (*.bvc-preset.toml)"))
+        preset_filter.add_pattern("*.bvc-preset.toml")
+        filters = Gio.ListStore.new(Gtk.FileFilter)
+        filters.append(preset_filter)
+        file_dialog.set_filters(filters)
+        file_dialog.set_initial_name(preset.id + ".bvc-preset.toml")
 
         def done(dlg, result):
             try:
@@ -419,6 +428,16 @@ class PresetsDialog:
             path = gfile.get_path()
             if path is None:
                 self._toast(_("Choose a folder on this computer to export the preset."))
+                return
+            try:
+                path = with_required_suffix(path, ".bvc-preset.toml")
+            except FileExistsError as error:
+                self._toast(
+                    _(
+                        "“{0}” already exists. Exported presets end in "
+                        ".bvc-preset.toml: choose another name."
+                    ).format(os.path.basename(error.filename))
+                )
                 return
             try:
                 preset_store.export_preset(preset, path)

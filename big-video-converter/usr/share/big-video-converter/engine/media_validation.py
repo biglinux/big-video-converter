@@ -5,6 +5,7 @@ particular, deletion must never discover an output by guessing its filename.
 """
 
 import contextlib
+import errno
 import json
 import math
 import os
@@ -459,6 +460,22 @@ def new_file_mode() -> int:
     except (OSError, ValueError):
         pass
     return 0o644
+
+
+def with_required_suffix(path: str, suffix: str) -> str:
+    """``path`` ending in ``suffix``, which the AppArmor profile requires of
+    exported presets and settings: "a.json" becomes "a.bvc.json".
+
+    The save dialog confirmed replacing ``path`` only, so a name made here that
+    already exists raises FileExistsError instead of being replaced.
+    """
+    if path.endswith(suffix):
+        return path
+    plain = os.path.splitext(suffix)[1]
+    named = path.removesuffix(plain) + suffix
+    if os.path.lexists(named):
+        raise FileExistsError(errno.EEXIST, os.strerror(errno.EEXIST), named)
+    return named
 
 
 def publish_output(staged: str, destination: str) -> None:
