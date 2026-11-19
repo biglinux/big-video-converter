@@ -133,10 +133,10 @@ profile big-video-converter-gui @{exec_path} flags=(complain) {
   # profile can confine it: it runs unconfined, labelled for the logs. Only the
   # person's choices in pamac install anything.
   /usr/bin/pamac-manager Cx -> pamac,
-  # The package already depends on everything the dependency dialog installs,
-  # so pkexec is never needed here; AppArmor cannot see pkexec's argv, and any
-  # rule for it would grant root to whatever it runs.
-  deny /usr/bin/pkexec x,
+  # The dependency dialog installs FFmpeg and the preview's modules as root.
+  # AppArmor cannot see pkexec's argv: this child grants root, within its
+  # rules, to whatever pkexec runs once polkit authorizes it.
+  /usr/bin/pkexec Cx -> package_install,
 
   # Folder views list every folder; files are read by type.
   @{user_dirs} r,
@@ -262,6 +262,54 @@ profile big-video-converter-gui @{exec_path} flags=(complain) {
     deny network,
 
     include if exists <local/big-video-converter-gui.package_query>
+  }
+
+  # pkexec asks polkit, then runs pacman as root on the fixed package list of
+  # the dependency dialog. pacman downloads, verifies with gpg, writes the
+  # package trees and runs install scriptlets and hooks (in a chroot of /), all
+  # in this profile. It writes nothing in homes, /boot, /dev, /sys or /proc,
+  # loads no kernel module and mounts nothing.
+  profile package_install flags=(complain) {
+    include <abstractions/base>
+    include <abstractions/consoles>
+    include <abstractions/nameservice>
+    include <abstractions/authentication>
+    include <abstractions/dbus-strict>
+
+    capability audit_write,
+    capability chown,
+    capability dac_override,
+    capability dac_read_search,
+    capability fowner,
+    capability fsetid,
+    capability kill,
+    capability setgid,
+    capability setuid,
+    capability sys_chroot,
+    capability sys_resource,
+    network inet stream,
+    network inet6 stream,
+    network inet dgram,
+    network inet6 dgram,
+    network netlink raw,
+    dbus send bus=system path=/org/freedesktop/PolicyKit1/Authority interface=org.freedesktop.PolicyKit1.Authority,
+
+    /usr/bin/pkexec mr,
+    # Packages, scriptlets and hooks.
+    / r,
+    /usr/{,**} rwlk,
+    /usr/{bin,lib}/** ix,
+    /usr/share/libalpm/scripts/* ix,
+    /etc/{,**} rwlk,
+    /opt/{,**} rwlk,
+    /var/{,**} rwlk,
+    /tmp/{,**} rwlk,
+    # systemctl daemon-reload from a hook, as root.
+    /run/systemd/private rw,
+    @{PROC}/** r,
+    @{sys}/** r,
+
+    include if exists <local/big-video-converter-gui.package_install>
   }
 
   profile pamac flags=(unconfined) {
