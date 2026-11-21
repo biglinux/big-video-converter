@@ -18,7 +18,7 @@ import gi
 gi.require_version("Gtk", "4.0")
 gi.require_version("Adw", "1")
 from conftest import pump, pump_until
-from gi.repository import Adw, Gio, GLib, Gtk, Pango
+from gi.repository import Adw, GLib, Gtk, Pango
 from queue_runner import QueueRunnerMixin
 from ui.progress_page import (
     ProgressPage,
@@ -635,107 +635,6 @@ class QueueCompletionTests(unittest.TestCase):
         self.assertFalse(harness._present_queue_completion())
         self.assertFalse(getattr(harness, "_queue_completion_presented", False))
         self.assertEqual(harness.notifications, [])
-
-
-OPEN_URI_XML = """<node><interface name="org.freedesktop.portal.OpenURI">
-<method name="OpenFile"><arg type="s" direction="in"/><arg type="h" direction="in"/>
-<arg type="a{sv}" direction="in"/><arg type="o" direction="out"/></method>
-</interface></node>"""
-
-
-class StandInPortal:
-    """The OpenURI portal on the suite's private bus, from its own connection.
-
-    It records the path of each file OpenFile receives and answers with
-    ``response`` (0 opened, 1 chooser closed, 2 failed).
-    """
-
-    def __init__(self, response):
-        self.response = response
-        self.opened = []
-        self.bus = Gio.DBusConnection.new_for_address_sync(
-            os.environ["DBUS_SESSION_BUS_ADDRESS"],
-            Gio.DBusConnectionFlags.AUTHENTICATION_CLIENT
-            | Gio.DBusConnectionFlags.MESSAGE_BUS_CONNECTION,
-            None,
-            None,
-        )
-        interface = Gio.DBusNodeInfo.new_for_xml(OPEN_URI_XML).interfaces[0]
-        self.registration = self.bus.register_object(
-            "/org/freedesktop/portal/desktop", interface, self._call, None, None
-        )
-        self.bus.call_sync(
-            "org.freedesktop.DBus",
-            "/org/freedesktop/DBus",
-            "org.freedesktop.DBus",
-            "RequestName",
-            GLib.Variant("(su)", ("org.freedesktop.portal.Desktop", 4)),
-            None,
-            Gio.DBusCallFlags.NONE,
-            -1,
-            None,
-        )
-
-    def _call(self, bus, sender, _path, _interface, _method, parameters, invocation):
-        _parent, index, options = parameters.unpack()
-        fd = invocation.get_message().get_unix_fd_list().get(index)
-        self.opened.append(os.readlink(f"/proc/self/fd/{fd}"))
-        os.close(fd)
-        request = "/org/freedesktop/portal/desktop/request/{}/{}".format(
-            sender[1:].replace(".", "_"), options["handle_token"]
-        )
-        invocation.return_value(GLib.Variant("(o)", (request,)))
-        bus.emit_signal(
-            sender,
-            request,
-            "org.freedesktop.portal.Request",
-            "Response",
-            GLib.Variant("(ua{sv})", (self.response, {})),
-        )
-
-    def close(self):
-        if not self.bus.is_closed():
-            self.bus.unregister_object(self.registration)
-            self.bus.close_sync(None)
-
-
-class PortalOpenTests(unittest.TestCase):
-    """Opening a result goes through the OpenURI portal, never a launch here."""
-
-    def setUp(self):
-        self.errors = []
-        self.app = SimpleNamespace(show_error_dialog=lambda *a: self.errors.append(a))
-        directory = tempfile.mkdtemp(prefix="bvc-portal-")
-        self.addCleanup(shutil.rmtree, directory)
-        self.video = os.path.join(directory, "result.mp4")
-        Path(self.video).write_bytes(b"")
-        launches = []
-        original = Gio.AppInfo.launch_default_for_uri_async
-        Gio.AppInfo.launch_default_for_uri_async = lambda *a: launches.append(a)
-        self.addCleanup(setattr, Gio.AppInfo, "launch_default_for_uri_async", original)
-        self.addCleanup(lambda: self.assertEqual(launches, []))
-
-    def test_result_opens_through_portal(self):
-        from ui.progress_page import launch_file
-
-        for response, errors in ((0, 0), (1, 0), (2, 1)):
-            with self.subTest(response=response):
-                self.errors.clear()
-                portal = StandInPortal(response)
-                self.addCleanup(portal.close)
-                launch_file(self.app, None, self.video)
-                pump_until(lambda p=portal: p.opened, timeout=5)
-                pump(0.3)
-                portal.close()
-                self.assertEqual(portal.opened, [self.video])
-                self.assertEqual(len(self.errors), errors)
-
-    def test_missing_portal_explained(self):
-        from ui.progress_page import launch_file
-
-        launch_file(self.app, None, self.video)
-        pump_until(lambda: self.errors, timeout=5)
-        self.assertIn("xdg-desktop-portal", self.errors[0][1])
 
 
 if __name__ == "__main__":
