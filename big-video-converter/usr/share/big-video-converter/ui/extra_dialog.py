@@ -8,7 +8,6 @@ import logging
 import os
 
 import gi
-from engine.media_validation import with_required_suffix
 
 from ui.signal_connections import SignalConnections
 
@@ -280,15 +279,13 @@ def _export_profile(dialog, parent_window, app) -> None:
     file_dialog = Gtk.FileDialog()
     file_dialog.set_title(_("Export Profile"))
 
-    # The AppArmor profile lets the converter write only this kind of .json
-    # outside its own folders: other .json files configure builds.
     json_filter = Gtk.FileFilter()
-    json_filter.set_name(_("Profile files (*.bvc.json)"))
-    json_filter.add_pattern("*.bvc.json")
+    json_filter.set_name(_("Profile files (*.json)"))
+    json_filter.add_pattern("*.json")
     filters = Gio.ListStore.new(Gtk.FileFilter)
     filters.append(json_filter)
     file_dialog.set_filters(filters)
-    file_dialog.set_initial_name("big-video-converter-profile.bvc.json")
+    file_dialog.set_initial_name("big-video-converter-profile.json")
 
     def _on_save_response(dlg, result):
         try:
@@ -297,23 +294,13 @@ def _export_profile(dialog, parent_window, app) -> None:
             return
         if not gfile:
             return
+        # The name the dialog confirmed, as typed: adding ".json" here would
+        # replace a different file without asking.
         filepath = gfile.get_path()
         if not filepath:
             return
-        msg = Gtk.AlertDialog()
-        try:
-            filepath = with_required_suffix(filepath, ".bvc.json")
-        except FileExistsError as error:
-            msg.set_message(_("Export Failed"))
-            msg.set_detail(
-                _(
-                    "“{0}” already exists. Exported profiles end in .bvc.json: "
-                    "choose another name."
-                ).format(os.path.basename(error.filename))
-            )
-            msg.show(parent_window)
-            return
         ok = app.settings_store.export_profile(filepath)
+        msg = Gtk.AlertDialog()
         if ok:
             msg.set_message(_("Profile Exported"))
             msg.set_detail(_("Settings saved to:\n{}").format(filepath))

@@ -725,7 +725,7 @@ def _new_file_mode() -> int:
 
 def _atomic_write(path: str, text: str) -> None:
     directory = os.path.dirname(path)
-    fd, tmp = tempfile.mkstemp(prefix=".bvc-preset-", suffix=".tmp", dir=directory)
+    fd, tmp = tempfile.mkstemp(prefix=".preset-", suffix=".tmp", dir=directory)
     try:
         os.fchmod(fd, _new_file_mode())
         with os.fdopen(fd, "w", encoding="utf-8") as handle:

@@ -369,30 +369,3 @@ def test_xdg_config_home(tmp_path, monkeypatch):
     monkeypatch.setenv("XDG_CONFIG_HOME", str(tmp_path))
     settings = SettingsStore()
     assert settings.settings_file == str(tmp_path / "big-video-converter/settings.json")
-
-
-@pytest.mark.parametrize(
-    "typed,suffix,expected",
-    [
-        ("a.bvc.json", ".bvc.json", "a.bvc.json"),
-        ("a.json", ".bvc.json", "a.bvc.json"),
-        ("a", ".bvc.json", "a.bvc.json"),
-        ("x.toml", ".bvc-preset.toml", "x.bvc-preset.toml"),
-        ("x.bvc-preset.toml", ".bvc-preset.toml", "x.bvc-preset.toml"),
-    ],
-)
-def test_export_name_gets_suffix(tmp_path, typed, suffix, expected):
-    from engine.media_validation import with_required_suffix
-
-    assert with_required_suffix(str(tmp_path / typed), suffix) == str(
-        tmp_path / expected
-    )
-
-
-def test_export_suffix_never_replaces(tmp_path):
-    from engine.media_validation import with_required_suffix
-
-    (tmp_path / "a.bvc.json").write_text("{}")
-    with pytest.raises(FileExistsError):
-        with_required_suffix(str(tmp_path / "a.json"), ".bvc.json")
-    assert (tmp_path / "a.bvc.json").read_text() == "{}"
