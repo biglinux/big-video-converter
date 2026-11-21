@@ -4,9 +4,7 @@ pkgname=big-video-converter
 pkgdesc="Video converter and editor with GTK4 and FFmpeg"
 depends=('python>=3.11' 'python-gobject' 'gtk4' 'ffmpeg' 'python-cairo' 'python-mpv' 'libadwaita>=1.7' 'libva-utils' 'python-opengl' 'vte4')
 makedepends=('git' 'gettext' 'desktop-file-utils' 'appstream')
-checkdepends=('apparmor')
-optdepends=('apparmor: confine the converter to media files (complain mode: logs only)'
-            'deepfilternet3-native: light AI noise reduction for speech (DeepFilterNet3)'
+optdepends=('deepfilternet3-native: light AI noise reduction for speech (DeepFilterNet3)'
             'dpdfnet-native: higher-quality AI noise reduction and pause removal for speech (DPDFNet-2 48 kHz)'
             'pciutils: graphics card names in the GPU choice'
             'render-menu-options: the software rendering launcher action'
@@ -20,7 +18,6 @@ pkgver=${_stamp%-*}
 pkgrel=${_stamp#*-}
 arch=('any')
 license=('MIT')
-install=big-video-converter.install
 url="https://github.com/biglinux/$pkgname"
 # Inside a checkout this recipe builds its working tree, uncommitted changes
 # included. GitLab's chroot receives only this directory and fetches from
@@ -59,15 +56,12 @@ check() {
     cd "${srcdir}/${pkgname}"
     desktop-file-validate big-video-converter/usr/share/applications/*.desktop
     appstreamcli validate --no-net big-video-converter/usr/share/metainfo/*.xml
-    apparmor_parser -Q -K big-video-converter/etc/apparmor.d/big-video-converter-gui
 }
 
 package() {
     cd "${srcdir}/${pkgname}"
 
     cp -a big-video-converter/usr "${pkgdir}/"
-    install -Dm644 big-video-converter/etc/apparmor.d/big-video-converter-gui \
-        "${pkgdir}/etc/apparmor.d/big-video-converter-gui"
     install -Dm644 big-video-converter/usr/share/big-video-converter/big_gtk_kit/LICENSE \
         "${pkgdir}/usr/share/licenses/${pkgname}/LICENSE.big-gtk-kit"
     printf '%s\n' "${pkgver}-${pkgrel}" > "${pkgdir}/usr/share/big-video-converter/VERSION"
