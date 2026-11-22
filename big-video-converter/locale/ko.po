@@ -2661,15 +2661,17 @@ msgid "Uses a neural network to separate voice from noise. Strength controls how
 msgstr "음성과 잡음을 분리하기 위해 신경망을 사용합니다. 강도는 잡음이 제거되는 정도를 조절합니다."
 
 #: usr/share/big-video-converter/ui/noise_dialog.py
-msgid "Cleaning quality"
+msgctxt "noise filter quality"
+msgid "Quality"
 msgstr "품질"
 
 #: usr/share/big-video-converter/ui/noise_dialog.py
-msgid "Faster"
+msgctxt "noise filter quality"
+msgid "Light"
 msgstr "가벼움"
 
 #: usr/share/big-video-converter/ui/noise_dialog.py
-msgid "Better, slower"
+msgid "High quality"
 msgstr "고품질"
 
 #: usr/share/big-video-converter/ui/noise_dialog.py
@@ -2679,7 +2681,7 @@ msgid "Unavailable: install {package}"
 msgstr "사용 불가: {package} 설치 필요"
 
 #: usr/share/big-video-converter/ui/noise_dialog.py
-msgid "Audio only when a voice is detected"
+msgid "Only voices"
 msgstr "목소리만"
 
 #: usr/share/big-video-converter/ui/noise_dialog.py

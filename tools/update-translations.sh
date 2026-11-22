@@ -13,7 +13,7 @@ pot="$locale/big-video-converter.pot"
 # edit elsewhere in a file leaves every catalog untouched.
 cd "$app"
 mapfile -t sources < <(find usr/share -name '*.py' | sort)
-xgettext --from-code=UTF-8 --language=Python --keyword=_ --keyword=ngettext:1,2 --keyword=_count_text:1,2 --add-location=file --no-wrap \
+xgettext --from-code=UTF-8 --language=Python --keyword=_ --keyword=ngettext:1,2 --keyword=pgettext:1c,2 --keyword=_count_text:1,2 --add-location=file --no-wrap \
 	--package-name=big-video-converter --msgid-bugs-address='' \
 	--copyright-holder='BigLinux' -o "$pot" "${sources[@]}"
 sed -i '/^"POT-Creation-Date:/d' "$pot"

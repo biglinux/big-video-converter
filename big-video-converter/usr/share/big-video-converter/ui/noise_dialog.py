@@ -259,13 +259,20 @@ def show_noise_dialog(parent_window, app) -> bool:
         valign=Gtk.Align.CENTER,
     )
     settings.append(
-        Gtk.Label(label=_("Cleaning quality"), xalign=0, css_classes=["heading"])
+        Gtk.Label(
+            label=gettext.pgettext("noise filter quality", "Quality"),
+            xalign=0,
+            css_classes=["heading"],
+        )
     )
     # DeepFilterNet3 and DPDFNet-2, named by what the choice changes.
     model_group = Adw.ToggleGroup(homogeneous=True, hexpand=True)
-    for label in (_("Faster"), _("Better, slower")):
+    for label in (gettext.pgettext("noise filter quality", "Light"), _("High quality")):
         model_group.add(Adw.Toggle(label=label))
-    model_group.update_property([Gtk.AccessibleProperty.LABEL], [_("Cleaning quality")])
+    model_group.update_property(
+        [Gtk.AccessibleProperty.LABEL],
+        [gettext.pgettext("noise filter quality", "Quality")],
+    )
     model_group.set_active(app.noise_model_row.get_selected())
     settings.append(model_group)
 
@@ -303,7 +310,7 @@ def show_noise_dialog(parent_window, app) -> bool:
             page._apply_audio_filters()
 
     voice_label = Gtk.Label(
-        label=_("Audio only when a voice is detected"),
+        label=_("Only voices"),
         xalign=0,
         wrap=True,
         hexpand=True,

@@ -2675,15 +2675,17 @@ msgid "Uses a neural network to separate voice from noise. Strength controls how
 msgstr "Neurális hálózatot használ a hang és a zaj elkülönítésére. Az erősség szabályozza, hogy mennyire agresszíven távolítják el a zajt."
 
 #: usr/share/big-video-converter/ui/noise_dialog.py
-msgid "Cleaning quality"
+msgctxt "noise filter quality"
+msgid "Quality"
 msgstr "Minőség"
 
 #: usr/share/big-video-converter/ui/noise_dialog.py
-msgid "Faster"
+msgctxt "noise filter quality"
+msgid "Light"
 msgstr "Könnyű"
 
 #: usr/share/big-video-converter/ui/noise_dialog.py
-msgid "Better, slower"
+msgid "High quality"
 msgstr "Magas minőség"
 
 #: usr/share/big-video-converter/ui/noise_dialog.py
@@ -2693,7 +2695,7 @@ msgid "Unavailable: install {package}"
 msgstr "Nem elérhető: telepítse a(z) {package} csomagot"
 
 #: usr/share/big-video-converter/ui/noise_dialog.py
-msgid "Audio only when a voice is detected"
+msgid "Only voices"
 msgstr "Csak beszéd"
 
 #: usr/share/big-video-converter/ui/noise_dialog.py

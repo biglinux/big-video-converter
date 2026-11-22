@@ -527,8 +527,7 @@ def test_voice_only_saves_and_follows_cleaning(app, monkeypatch):
         label = next(
             w
             for w in widgets(dialog)
-            if isinstance(w, Gtk.Label)
-            and w.get_label() == "Audio only when a voice is detected"
+            if isinstance(w, Gtk.Label) and w.get_label() == "Only voices"
         )
         switch = label.get_next_sibling()
         scale = next(

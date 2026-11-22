@@ -2714,15 +2714,17 @@ msgid "Uses a neural network to separate voice from noise. Strength controls how
 msgstr "Використовує нейронну мережу для відокремлення голосу від шуму. Сила контролює, наскільки агресивно видаляється шум."
 
 #: usr/share/big-video-converter/ui/noise_dialog.py
-msgid "Cleaning quality"
+msgctxt "noise filter quality"
+msgid "Quality"
 msgstr "Якість"
 
 #: usr/share/big-video-converter/ui/noise_dialog.py
-msgid "Faster"
+msgctxt "noise filter quality"
+msgid "Light"
 msgstr "Легка"
 
 #: usr/share/big-video-converter/ui/noise_dialog.py
-msgid "Better, slower"
+msgid "High quality"
 msgstr "Висока якість"
 
 #: usr/share/big-video-converter/ui/noise_dialog.py
@@ -2732,7 +2734,7 @@ msgid "Unavailable: install {package}"
 msgstr "Недоступно: встановіть {package}"
 
 #: usr/share/big-video-converter/ui/noise_dialog.py
-msgid "Audio only when a voice is detected"
+msgid "Only voices"
 msgstr "Лише голоси"
 
 #: usr/share/big-video-converter/ui/noise_dialog.py
