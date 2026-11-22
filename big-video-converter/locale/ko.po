@@ -1737,7 +1737,7 @@ msgstr "노이즈 게이트"
 #: usr/share/big-video-converter/sidebar_builder.py
 #: usr/share/big-video-converter/ui/noise_dialog.py
 msgid "Intensity"
-msgstr "강도"
+msgstr "세기"
 
 #: usr/share/big-video-converter/sidebar_builder.py
 #: usr/share/big-video-converter/ui/noise_dialog.py
@@ -1776,23 +1776,23 @@ msgstr "기본 음성"
 
 #: usr/share/big-video-converter/sidebar_builder.py
 msgid "Natural (No Effects)"
-msgstr "자연스러운 (효과 없음)"
+msgstr "자연스러운 소리(효과 없음)"
 
 #: usr/share/big-video-converter/sidebar_builder.py
 msgid "Crystal Voice"
-msgstr "크리스탈 보이스"
+msgstr "맑고 선명한 음성"
 
 #: usr/share/big-video-converter/sidebar_builder.py
 msgid "Radio Host"
-msgstr "라디오 진행자"
+msgstr "라디오 진행자 음성"
 
 #: usr/share/big-video-converter/sidebar_builder.py
 msgid "Velvet Voice"
-msgstr "벨벳 보이스"
+msgstr "부드러운 음성"
 
 #: usr/share/big-video-converter/sidebar_builder.py
 msgid "Extra Brightness"
-msgstr "추가 밝기"
+msgstr "밝기 강조"
 
 #: usr/share/big-video-converter/sidebar_builder.py
 msgid "Soften 'S' (De-esser)"
@@ -1800,7 +1800,7 @@ msgstr "치찰음 완화 (디에서)"
 
 #: usr/share/big-video-converter/sidebar_builder.py
 msgid "Remove Rumble"
-msgstr "저주파 울림 제거"
+msgstr "저음의 울림 제거"
 
 #: usr/share/big-video-converter/sidebar_builder.py
 msgid "Present Voice"
@@ -2505,11 +2505,11 @@ msgstr "동영상 정보"
 #: usr/share/big-video-converter/ui/file_queue_row.py
 #: usr/share/big-video-converter/ui/video_info_dialog.py
 msgid "Open containing folder"
-msgstr "폴더 열기"
+msgstr "포함된 폴더 열기"
 
 #: usr/share/big-video-converter/ui/file_queue_row.py
 msgid "Remove from queue"
-msgstr "대기열에서 제거하기"
+msgstr "대기열에서 제거"
 
 #: usr/share/big-video-converter/ui/file_queue_row.py
 msgid "Delete from disk…"
@@ -2571,7 +2571,7 @@ msgstr "뒤로"
 
 #: usr/share/big-video-converter/ui/header_bar.py
 msgid "Clear queue"
-msgstr "대기열 지우기"
+msgstr "대기열 비우기"
 
 #: usr/share/big-video-converter/ui/header_bar.py
 msgid "Add Files"
@@ -2591,7 +2591,7 @@ msgstr "이 파일 변환"
 
 #: usr/share/big-video-converter/ui/header_bar.py
 msgid "Main menu"
-msgstr "메인 메뉴"
+msgstr "주 메뉴"
 
 #: usr/share/big-video-converter/ui/header_bar.py
 msgid "Welcome Screen"
@@ -2611,7 +2611,7 @@ msgstr "정보"
 
 #: usr/share/big-video-converter/ui/header_bar.py
 msgid "Quit"
-msgstr "종료"
+msgstr "끝내기"
 
 #: usr/share/big-video-converter/ui/header_bar.py
 #, python-brace-format
@@ -2678,7 +2678,7 @@ msgstr "고품질"
 #: usr/share/big-video-converter/ui/pause_panel.py
 #, python-brace-format
 msgid "Unavailable: install {package}"
-msgstr "사용 불가: {package} 설치 필요"
+msgstr "사용할 수 없음: {package}을(를) 설치하세요"
 
 #: usr/share/big-video-converter/ui/noise_dialog.py
 msgid "Only voices"
@@ -3314,7 +3314,7 @@ msgstr "변환에 실패했습니다. 자세한 내용은 “FFmpeg 출력”을
 #: usr/share/big-video-converter/ui/setting_cards.py
 #: usr/share/big-video-converter/ui/settings_page.py
 msgid "Reset"
-msgstr "재설정"
+msgstr "초기화"
 
 #: usr/share/big-video-converter/ui/setting_cards.py
 #: usr/share/big-video-converter/ui/video_edit_sidebar.py
@@ -3915,7 +3915,7 @@ msgstr "오른쪽에서 자르기"
 
 #: usr/share/big-video-converter/ui/video_edit_ui.py
 msgid "Top"
-msgstr "상단"
+msgstr "위"
 
 #: usr/share/big-video-converter/ui/video_edit_ui.py
 msgid "Crop from top"
@@ -3923,7 +3923,7 @@ msgstr "위에서 자르기"
 
 #: usr/share/big-video-converter/ui/video_edit_ui.py
 msgid "Bottom"
-msgstr "하단"
+msgstr "아래"
 
 #: usr/share/big-video-converter/ui/video_edit_ui.py
 msgid "Crop from bottom"
@@ -4000,7 +4000,7 @@ msgstr "원래 해상도를 초과하여 증가시키는 것은 품질을 향상
 #: usr/share/big-video-converter/ui/video_encoding_dialog.py
 #: usr/share/big-video-converter/ui/video_info_dialog.py
 msgid "Frame Rate"
-msgstr "프레임 레이트"
+msgstr "프레임 속도"
 
 #: usr/share/big-video-converter/ui/video_encoding_dialog.py
 msgid "Fewer frames per second make a smaller file. More frames are blended from their neighbors: smoother, with a faint trail on fast movement."
@@ -4096,7 +4096,7 @@ msgstr "형식 복사"
 
 #: usr/share/big-video-converter/ui/video_info_dialog.py
 msgid "Bitrate"
-msgstr "비트 전송률"
+msgstr "비트레이트"
 
 #: usr/share/big-video-converter/ui/video_info_dialog.py
 msgid "Copy bitrate"
@@ -4146,7 +4146,7 @@ msgstr "자막 {number}"
 
 #: usr/share/big-video-converter/ui/video_info_dialog.py
 msgid "Sample Rate"
-msgstr "샘플링 주파수"
+msgstr "샘플 레이트"
 
 #: usr/share/big-video-converter/ui/video_info_dialog.py
 msgid "Copy sample rate"

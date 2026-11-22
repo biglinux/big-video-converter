@@ -1635,7 +1635,7 @@ msgstr "Szerkesztés"
 
 #: usr/share/big-video-converter/sidebar_builder.py
 msgid "Resize sidebar"
-msgstr "Oldalsáv szélességének módosítása"
+msgstr "Oldalsáv átméretezése"
 
 #: usr/share/big-video-converter/sidebar_builder.py
 #: usr/share/big-video-converter/ui/video_encoding_dialog.py
@@ -1785,27 +1785,27 @@ msgstr "Hangszínszabályzó engedélyezése"
 
 #: usr/share/big-video-converter/sidebar_builder.py
 msgid "Default Voice"
-msgstr "Alapértelmezett hang"
+msgstr "Alapértelmezett beszédhang"
 
 #: usr/share/big-video-converter/sidebar_builder.py
 msgid "Natural (No Effects)"
-msgstr "Természetes (Nincsenek Effektek)"
+msgstr "Természetes (effektek nélkül)"
 
 #: usr/share/big-video-converter/sidebar_builder.py
 msgid "Crystal Voice"
-msgstr "Kristályhang"
+msgstr "Kristálytiszta beszédhang"
 
 #: usr/share/big-video-converter/sidebar_builder.py
 msgid "Radio Host"
-msgstr "Rádiós műsorvezető"
+msgstr "Rádiós beszédhang"
 
 #: usr/share/big-video-converter/sidebar_builder.py
 msgid "Velvet Voice"
-msgstr "Bársonyos Hang"
+msgstr "Bársonyos beszédhang"
 
 #: usr/share/big-video-converter/sidebar_builder.py
 msgid "Extra Brightness"
-msgstr "Kiemelt magas hangok"
+msgstr "Több fényesség"
 
 #: usr/share/big-video-converter/sidebar_builder.py
 msgid "Soften 'S' (De-esser)"
@@ -1813,11 +1813,11 @@ msgstr "Lágyítsa az 'S'-t (De-esser)"
 
 #: usr/share/big-video-converter/sidebar_builder.py
 msgid "Remove Rumble"
-msgstr "Mély dübörgés eltávolítása"
+msgstr "Mély morajlás eltávolítása"
 
 #: usr/share/big-video-converter/sidebar_builder.py
 msgid "Present Voice"
-msgstr "Kiemelt beszédhang"
+msgstr "Jelenlétkiemelt beszédhang"
 
 #: usr/share/big-video-converter/sidebar_builder.py
 #: usr/share/big-video-converter/ui/noise_dialog.py
@@ -2070,7 +2070,7 @@ msgstr "Mappa kiválasztása"
 
 #: usr/share/big-video-converter/ui/conversion_page.py
 msgid "Choose output folder"
-msgstr "Válassza ki a kimeneti mappát"
+msgstr "Kimeneti mappa kiválasztása"
 
 #: usr/share/big-video-converter/ui/conversion_page.py
 msgid "Delete original files"
@@ -2518,11 +2518,11 @@ msgstr "Videóinformációk"
 #: usr/share/big-video-converter/ui/file_queue_row.py
 #: usr/share/big-video-converter/ui/video_info_dialog.py
 msgid "Open containing folder"
-msgstr "Mappa megnyitása"
+msgstr "Tartalmazó mappa megnyitása"
 
 #: usr/share/big-video-converter/ui/file_queue_row.py
 msgid "Remove from queue"
-msgstr "Eltávolítás a várólistáról"
+msgstr "Eltávolítás a sorból"
 
 #: usr/share/big-video-converter/ui/file_queue_row.py
 msgid "Delete from disk…"
@@ -2584,7 +2584,7 @@ msgstr "Vissza"
 
 #: usr/share/big-video-converter/ui/header_bar.py
 msgid "Clear queue"
-msgstr "Várólista ürítése"
+msgstr "Sor ürítése"
 
 #: usr/share/big-video-converter/ui/header_bar.py
 msgid "Add Files"
@@ -2692,7 +2692,7 @@ msgstr "Magas minőség"
 #: usr/share/big-video-converter/ui/pause_panel.py
 #, python-brace-format
 msgid "Unavailable: install {package}"
-msgstr "Nem elérhető: telepítse a(z) {package} csomagot"
+msgstr "Nem érhető el: telepítse a következőt: {package}"
 
 #: usr/share/big-video-converter/ui/noise_dialog.py
 msgid "Only voices"
@@ -2726,7 +2726,7 @@ msgstr "Nagyon szigorú"
 #: usr/share/big-video-converter/ui/noise_dialog.py
 #: usr/share/big-video-converter/ui/pause_panel.py
 msgid "Voice detection"
-msgstr "Beszédészlelés"
+msgstr "Hangérzékelés"
 
 #: usr/share/big-video-converter/ui/noise_dialog.py
 msgid "Silence Low Sounds"
@@ -3682,7 +3682,7 @@ msgstr "Telítettség"
 
 #: usr/share/big-video-converter/ui/video_edit_sidebar.py
 msgid "Hue"
-msgstr "Színárnyalat"
+msgstr "Árnyalat"
 
 #: usr/share/big-video-converter/ui/video_edit_sidebar.py
 msgid "Source colors"
@@ -3774,7 +3774,7 @@ msgstr "Válassza ki a megjelölt szakaszok mentési módját"
 
 #: usr/share/big-video-converter/ui/video_edit_sidebar.py
 msgid "Effects"
-msgstr "Effektusok"
+msgstr "Effektek"
 
 #: usr/share/big-video-converter/ui/video_edit_sidebar.py
 msgid "Light"
@@ -3830,7 +3830,7 @@ msgstr "Szegmensek időpontjainak szerkesztése"
 
 #: usr/share/big-video-converter/ui/video_edit_sidebar.py
 msgid "Remove segment"
-msgstr "Szegmens eltávolítása"
+msgstr "Szakasz eltávolítása"
 
 #: usr/share/big-video-converter/ui/video_edit_sidebar.py
 msgid "Go to segment start"
@@ -3946,7 +3946,7 @@ msgstr "Körülvágás jobbról"
 
 #: usr/share/big-video-converter/ui/video_edit_ui.py
 msgid "Top"
-msgstr "Fent"
+msgstr "Felül"
 
 #: usr/share/big-video-converter/ui/video_edit_ui.py
 msgid "Crop from top"
@@ -3954,7 +3954,7 @@ msgstr "Körülvágás felülről"
 
 #: usr/share/big-video-converter/ui/video_edit_ui.py
 msgid "Bottom"
-msgstr "Lent"
+msgstr "Alul"
 
 #: usr/share/big-video-converter/ui/video_edit_ui.py
 msgid "Crop from bottom"
@@ -3994,7 +3994,7 @@ msgstr "Időtartam:"
 
 #: usr/share/big-video-converter/ui/video_edit_ui.py
 msgid "Volume"
-msgstr "Hangerősség"
+msgstr "Hangerő"
 
 #: usr/share/big-video-converter/ui/video_encoding_dialog.py
 msgid "Video Encoding"
@@ -4067,7 +4067,7 @@ msgstr "Dekódolás CPU-n és csak kódolás GPU-n. Engedélyezze ezt, ha a GPU-
 
 #: usr/share/big-video-converter/ui/video_info_dialog.py
 msgid "File Information"
-msgstr "Fájl információ"
+msgstr "Fájlinformációk"
 
 #: usr/share/big-video-converter/ui/video_info_dialog.py
 msgid "Analyzing video file..."
@@ -4111,7 +4111,7 @@ msgstr "Fájlméret másolása"
 
 #: usr/share/big-video-converter/ui/video_info_dialog.py
 msgid "Duration"
-msgstr "Időtartam"
+msgstr "Hossz"
 
 #: usr/share/big-video-converter/ui/video_info_dialog.py
 msgid "Copy duration"
@@ -4151,7 +4151,7 @@ msgstr "Képkockasebesség másolása"
 
 #: usr/share/big-video-converter/ui/video_info_dialog.py
 msgid "Pixel Format"
-msgstr "Pixel formátum"
+msgstr "Képpontformátum"
 
 #: usr/share/big-video-converter/ui/video_info_dialog.py
 msgid "Copy pixel format"
@@ -4177,7 +4177,7 @@ msgstr "{number}. felirat"
 
 #: usr/share/big-video-converter/ui/video_info_dialog.py
 msgid "Sample Rate"
-msgstr "Mintavételezési frekvencia"
+msgstr "Mintavételi frekvencia"
 
 #: usr/share/big-video-converter/ui/video_info_dialog.py
 msgid "Copy sample rate"

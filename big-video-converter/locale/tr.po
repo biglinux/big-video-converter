@@ -1215,7 +1215,7 @@ msgstr "Port"
 
 #: usr/share/big-video-converter/file_intake.py
 msgid "Username"
-msgstr "Kullanıcı Adı"
+msgstr "Kullanıcı adı"
 
 #: usr/share/big-video-converter/file_intake.py
 msgid "Remote Path"
@@ -1593,7 +1593,7 @@ msgstr ""
 #: usr/share/big-video-converter/ui/settings_page.py
 #: usr/share/big-video-converter/ui/video_edit_segments.py
 msgid "Cancel"
-msgstr "İptal et"
+msgstr "İptal"
 
 #: usr/share/big-video-converter/queue_runner.py
 msgid "Continue"
@@ -1714,7 +1714,7 @@ msgstr "%100"
 #: usr/share/big-video-converter/ui/progress_page.py
 #, python-brace-format
 msgid "{percent}%"
-msgstr "{percent}%"
+msgstr "%{percent}"
 
 #: usr/share/big-video-converter/sidebar_builder.py
 msgid "Light — DeepFilterNet3"
@@ -1775,11 +1775,11 @@ msgstr "Varsayılan Ses"
 
 #: usr/share/big-video-converter/sidebar_builder.py
 msgid "Natural (No Effects)"
-msgstr "Doğal (Efekt Yok)"
+msgstr "Doğal (Efektsiz)"
 
 #: usr/share/big-video-converter/sidebar_builder.py
 msgid "Crystal Voice"
-msgstr "Kristal Ses"
+msgstr "Kristal Netliğinde Ses"
 
 #: usr/share/big-video-converter/sidebar_builder.py
 msgid "Radio Host"
@@ -1787,11 +1787,11 @@ msgstr "Radyo Sunucusu"
 
 #: usr/share/big-video-converter/sidebar_builder.py
 msgid "Velvet Voice"
-msgstr "Kadife Ses"
+msgstr "Kadifemsi Ses"
 
 #: usr/share/big-video-converter/sidebar_builder.py
 msgid "Extra Brightness"
-msgstr "Ekstra Parlaklık"
+msgstr "Ek Parlaklık"
 
 #: usr/share/big-video-converter/sidebar_builder.py
 msgid "Soften 'S' (De-esser)"
@@ -1799,11 +1799,11 @@ msgstr "'S' Yumuşatma (De-esser)"
 
 #: usr/share/big-video-converter/sidebar_builder.py
 msgid "Remove Rumble"
-msgstr "Uğultuyu gider"
+msgstr "Düşük Frekanslı Uğultuyu Gider"
 
 #: usr/share/big-video-converter/sidebar_builder.py
 msgid "Present Voice"
-msgstr "Belirgin ses"
+msgstr "Öne Çıkan Ses"
 
 #: usr/share/big-video-converter/sidebar_builder.py
 #: usr/share/big-video-converter/ui/noise_dialog.py
@@ -2056,7 +2056,7 @@ msgstr "Klasör seçin"
 
 #: usr/share/big-video-converter/ui/conversion_page.py
 msgid "Choose output folder"
-msgstr "Çıktı klasörünü seçin"
+msgstr "Çıktı klasörünü seç"
 
 #: usr/share/big-video-converter/ui/conversion_page.py
 msgid "Delete original files"
@@ -2566,7 +2566,7 @@ msgstr "Video Çöp Kutusuna taşınamadı: {}"
 
 #: usr/share/big-video-converter/ui/header_bar.py
 msgid "Back"
-msgstr "Geri dön"
+msgstr "Geri"
 
 #: usr/share/big-video-converter/ui/header_bar.py
 msgid "Clear queue"
@@ -2574,11 +2574,11 @@ msgstr "Kuyruğu temizle"
 
 #: usr/share/big-video-converter/ui/header_bar.py
 msgid "Add Files"
-msgstr "Dosya Ekle"
+msgstr "Dosya ekle"
 
 #: usr/share/big-video-converter/ui/header_bar.py
 msgid "Add Folder"
-msgstr "Klasör Ekle"
+msgstr "Klasör ekle"
 
 #: usr/share/big-video-converter/ui/header_bar.py
 msgid "Convert All"
@@ -2641,7 +2641,7 @@ msgstr "Düzenleme araçlarını göster ({shortcut})"
 #: usr/share/big-video-converter/ui/mpv_player.py
 #, python-brace-format
 msgid "Track {number}"
-msgstr "Parça {number}"
+msgstr "Ses izi {number}"
 
 #: usr/share/big-video-converter/ui/noise_dialog.py
 msgid "Improve your audio by removing noise, controlling volume and enhancing voice clarity."
@@ -2677,7 +2677,7 @@ msgstr "Yüksek kalite"
 #: usr/share/big-video-converter/ui/pause_panel.py
 #, python-brace-format
 msgid "Unavailable: install {package}"
-msgstr "Kullanılamıyor: {package} paketini yükleyin"
+msgstr "Kullanılamıyor: {package} paketini kurun"
 
 #: usr/share/big-video-converter/ui/noise_dialog.py
 msgid "Only voices"
@@ -2686,12 +2686,12 @@ msgstr "Yalnızca konuşma"
 #: usr/share/big-video-converter/ui/noise_dialog.py
 #: usr/share/big-video-converter/ui/pause_panel.py
 msgid "Very sensitive"
-msgstr "Çok hassas"
+msgstr "Çok duyarlı"
 
 #: usr/share/big-video-converter/ui/noise_dialog.py
 #: usr/share/big-video-converter/ui/pause_panel.py
 msgid "Sensitive"
-msgstr "Hassas"
+msgstr "Duyarlı"
 
 #: usr/share/big-video-converter/ui/noise_dialog.py
 #: usr/share/big-video-converter/ui/pause_panel.py
@@ -3642,7 +3642,7 @@ msgstr "Parlaklık"
 
 #: usr/share/big-video-converter/ui/video_edit_sidebar.py
 msgid "Contrast"
-msgstr "Kontrast"
+msgstr "Karşıtlık"
 
 #: usr/share/big-video-converter/ui/video_edit_sidebar.py
 msgid "Saturation"
@@ -3650,7 +3650,7 @@ msgstr "Doygunluk"
 
 #: usr/share/big-video-converter/ui/video_edit_sidebar.py
 msgid "Hue"
-msgstr "Renk tonu"
+msgstr "Ton"
 
 #: usr/share/big-video-converter/ui/video_edit_sidebar.py
 msgid "Source colors"
@@ -3890,7 +3890,7 @@ msgstr "Oynatma hızı: {speed}x"
 
 #: usr/share/big-video-converter/ui/video_edit_ui.py
 msgid "Audio Track"
-msgstr "Ses Parçası"
+msgstr "Ses izi"
 
 #: usr/share/big-video-converter/ui/video_edit_ui.py
 msgid "Toggle Fullscreen"
@@ -3962,7 +3962,7 @@ msgstr "Süre:"
 
 #: usr/share/big-video-converter/ui/video_edit_ui.py
 msgid "Volume"
-msgstr "Ses Seviyesi"
+msgstr "Ses"
 
 #: usr/share/big-video-converter/ui/video_encoding_dialog.py
 msgid "Video Encoding"
@@ -3999,7 +3999,7 @@ msgstr "Orijinal çözünürlüğün üzerine çıkmak kaliteyi artırmaz. Çöz
 #: usr/share/big-video-converter/ui/video_encoding_dialog.py
 #: usr/share/big-video-converter/ui/video_info_dialog.py
 msgid "Frame Rate"
-msgstr "Kare Hızı"
+msgstr "Kare hızı"
 
 #: usr/share/big-video-converter/ui/video_encoding_dialog.py
 msgid "Fewer frames per second make a smaller file. More frames are blended from their neighbors: smoother, with a faint trail on fast movement."
@@ -4035,7 +4035,7 @@ msgstr "CPU'da çözümleme yapın ve yalnızca GPU'da kodlayın. GPU çözümle
 
 #: usr/share/big-video-converter/ui/video_info_dialog.py
 msgid "File Information"
-msgstr "Dosya Bilgisi"
+msgstr "Dosya bilgisi"
 
 #: usr/share/big-video-converter/ui/video_info_dialog.py
 msgid "Analyzing video file..."
@@ -4071,7 +4071,7 @@ msgstr "Konum"
 
 #: usr/share/big-video-converter/ui/video_info_dialog.py
 msgid "File Size"
-msgstr "Dosya Boyutu"
+msgstr "Dosya boyutu"
 
 #: usr/share/big-video-converter/ui/video_info_dialog.py
 msgid "Copy file size"
@@ -4145,7 +4145,7 @@ msgstr "Altyazı {number}"
 
 #: usr/share/big-video-converter/ui/video_info_dialog.py
 msgid "Sample Rate"
-msgstr "Örnekleme Hızı"
+msgstr "Örnekleme hızı"
 
 #: usr/share/big-video-converter/ui/video_info_dialog.py
 msgid "Copy sample rate"
@@ -4201,7 +4201,7 @@ msgstr "Tespit Skoru"
 
 #: usr/share/big-video-converter/ui/video_info_dialog.py
 msgid "Metadata"
-msgstr "Meta veriler"
+msgstr "Üst veri"
 
 #: usr/share/big-video-converter/ui/video_info_dialog.py
 msgid "Error retrieving file information"
