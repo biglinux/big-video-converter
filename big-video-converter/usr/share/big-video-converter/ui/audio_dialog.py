@@ -111,7 +111,7 @@ class AudioDialog(Adw.Dialog):
         self.result_label.add_css_class("dim-label")
         content.append(self.result_label)
 
-        self.details_group = Adw.PreferencesGroup(title=_("Audio conversion"))
+        self.details_group = Adw.PreferencesGroup(title=_("Audio Conversion"))
         self.codec_row = self._combo(
             _("Audio Codec"), app.settings_page.audio_codec_combo
         )

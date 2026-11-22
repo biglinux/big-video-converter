@@ -130,14 +130,14 @@ def test_declined_close_keeps_the_running_job(app, monkeypatch):
     next(
         w
         for w in widgets(app._close_dialog)
-        if isinstance(w, Gtk.Button) and w.get_label() == "Keep converting"
+        if isinstance(w, Gtk.Button) and w.get_label() == "Keep Converting"
     ).emit("clicked")
     assert not stopped
     app._on_window_close_request(app.window)
     next(
         w
         for w in widgets(app._close_dialog)
-        if isinstance(w, Gtk.Button) and w.get_label() == "Stop and close"
+        if isinstance(w, Gtk.Button) and w.get_label() == "Stop and Close"
     ).emit("clicked")
     assert stopped == [True]
 
@@ -203,7 +203,7 @@ def test_individual_options_apply_and_restore_inheritance(app, media, monkeypatc
     next(
         w
         for w in widgets(dialog)
-        if isinstance(w, Gtk.Button) and w.get_label() == "Apply to this video"
+        if isinstance(w, Gtk.Button) and w.get_label() == "Apply to This Video"
     ).emit("clicked")
     pump(0.1)
     chosen = page.file_metadata[source]
@@ -226,7 +226,7 @@ def test_individual_options_apply_and_restore_inheritance(app, media, monkeypatc
     next(
         w
         for w in widgets(dialog)
-        if isinstance(w, Gtk.Button) and w.get_label() == "Apply to this video"
+        if isinstance(w, Gtk.Button) and w.get_label() == "Apply to This Video"
     ).emit("clicked")
     pump(0.1)
     chosen = page.file_metadata[source]
@@ -259,7 +259,7 @@ def test_removed_segments_convert_what_is_left(app, monkeypatch, media):
     # Removing the whole video is refused, not converted in full.
     removed["trim_segments"] = [{"start": 0.0, "end": 3.0}]
     assert page.force_start_conversion() is False
-    assert errors[-1][0] == "The segments cannot be removed"
+    assert errors[-1][0] == "The Segments Cannot Be Removed"
     assert len(contexts) == 1
 
 
@@ -527,7 +527,7 @@ def test_voice_only_saves_and_follows_cleaning(app, monkeypatch):
         label = next(
             w
             for w in widgets(dialog)
-            if isinstance(w, Gtk.Label) and w.get_label() == "Only voices"
+            if isinstance(w, Gtk.Label) and w.get_label() == "Only Voices"
         )
         switch = label.get_next_sibling()
         scale = next(

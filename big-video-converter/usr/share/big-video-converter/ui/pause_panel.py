@@ -47,7 +47,7 @@ class Undo(NamedTuple):
 
 
 class PausePanel(Adw.PreferencesGroup):
-    """The controls in the "Remove pauses" card; its row shows ``summary()``."""
+    """The controls in the "Remove Pauses" card; its row shows ``summary()``."""
 
     def __init__(self, page):
         super().__init__()

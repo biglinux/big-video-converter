@@ -233,7 +233,7 @@ class QueueItemRow(Gtk.ListBoxRow):
         )
         self.open_button.add_css_class("bvc-icon-button")
         self.open_button.add_css_class("bvc-quiet")
-        self.open_button.set_tooltip_text(_("Open video"))
+        self.open_button.set_tooltip_text(_("Open Video"))
         self.open_button.connect("clicked", lambda button: row._on_open_clicked(button))
         self.open_button.set_visible(False)
         self.actions.append(self.open_button)

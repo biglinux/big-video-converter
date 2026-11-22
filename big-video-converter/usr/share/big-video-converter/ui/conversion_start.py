@@ -253,7 +253,7 @@ class ConversionStartMixin:
                 trim_segments, output_mode = segments_to_convert(file_metadata)
             except ValueError as error:
                 self.app.show_error_dialog(
-                    _("The segments cannot be removed"),
+                    _("The Segments Cannot Be Removed"),
                     _("“{name}” was not converted: {reason}").format(
                         name=os.path.basename(input_file), reason=error
                     ),
@@ -307,7 +307,7 @@ class ConversionStartMixin:
                 # result, not a fallback.
                 logger.error("Crop not applicable: %s", error)
                 self.app.show_error_dialog(
-                    _("The crop cannot be applied"),
+                    _("The Crop Cannot Be Applied"),
                     _(
                         "“{name}” was not converted: its picture size could not be read, "
                         "or the crop removes the whole picture. Check the crop in the "
@@ -478,7 +478,7 @@ class ConversionStartMixin:
                         )
                         return
                     dialog = Adw.AlertDialog()
-                    dialog.set_heading(_("These tracks can't be copied into MP4"))
+                    dialog.set_heading(_("These Tracks Can't Be Copied Into MP4"))
                     dialog.set_body(
                         _(
                             "“Copy video without reencoding” keeps the original "
@@ -494,8 +494,8 @@ class ConversionStartMixin:
                         dialog.set_prefer_wide_layout(True)
 
                     dialog.add_response("cancel", _("Cancel"))
-                    dialog.add_response("reencode", _("Reencode (recommended)"))
-                    dialog.add_response("proceed", _("Copy anyway"))
+                    dialog.add_response("reencode", _("Reencode (Recommended)"))
+                    dialog.add_response("proceed", _("Copy Anyway"))
                     dialog.set_response_appearance(
                         "reencode", Adw.ResponseAppearance.SUGGESTED
                     )
@@ -570,7 +570,7 @@ class ConversionStartMixin:
         box.set_size_request(480, -1)
 
         group = Adw.PreferencesGroup()
-        group.set_title(_("Incompatible tracks"))
+        group.set_title(_("Incompatible Tracks"))
 
         for stream in streams:
             codec = (stream.get("codec_name") or "").upper()
@@ -652,7 +652,7 @@ class ConversionStartMixin:
 
         def fail(message):
             self.app.show_error_dialog(
-                _("This video cannot be made to fit the size"), message
+                _("This Video Cannot Be Made to Fit the Size"), message
             )
             self.app.conversion_completed(False, file_path=input_file, job_id=job_id)
             return GLib.SOURCE_REMOVE

@@ -293,7 +293,7 @@ class TestImportConfirmation:
         assert not list(user_presets.glob("*.toml"))
         dialog.import_text(RISKY)
         pump(0.3)
-        _answer(window, "Import anyway")
+        _answer(window, "Import Anyway")
         assert [p.name for p in user_presets.glob("*.toml")] == ["tiny-test.toml"]
         assert "tiny-test" in {p.id for p in dialog.presets}
 

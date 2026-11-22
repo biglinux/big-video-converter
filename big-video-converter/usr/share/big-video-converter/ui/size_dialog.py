@@ -79,7 +79,7 @@ def show_size_dialog(parent_window, app) -> None:
     dialog.set_child(toolbar)
 
     targets = Adw.PreferencesGroup(
-        title=_("Where the video is going"),
+        title=_("Where the Video Is Going"),
         description=_("Every converted video comes out no bigger than this."),
     )
     page.add(targets)
@@ -101,7 +101,7 @@ def show_size_dialog(parent_window, app) -> None:
     custom_row.add_suffix(custom)
     radios.get(current, none).set_active(True)
 
-    strategies = Adw.PreferencesGroup(title=_("How to fit it"))
+    strategies = Adw.PreferencesGroup(title=_("How to Fit It"))
     page.add(strategies)
     chosen = settings.load_setting("size-strategy", "auto")
     first = None

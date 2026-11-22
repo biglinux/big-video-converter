@@ -150,7 +150,7 @@ class VideoEditSidebarMixin:
         self.pause_panel = PausePanel(self.page)
         self.pause_row = SettingRow(
             "media-playback-pause-symbolic",
-            _("Remove pauses"),
+            _("Remove Pauses"),
             _(
                 "Made for speech: the pauses are found once the background noise is removed."
             ),
@@ -337,7 +337,7 @@ class VideoEditSidebarMixin:
         cards.add_row(listbox, self.stabilize_row)
 
         choose = Gtk.Button(
-            label=_("Choose a color look (.cube) or shader (.hook)"),
+            label=_("Choose a Color Look (.cube) or Shader (.hook)"),
             halign=Gtk.Align.START,
         )
         choose.get_child().set_wrap(True)

@@ -310,7 +310,7 @@ def show_noise_dialog(parent_window, app) -> bool:
             page._apply_audio_filters()
 
     voice_label = Gtk.Label(
-        label=_("Only voices"),
+        label=_("Only Voices"),
         xalign=0,
         wrap=True,
         hexpand=True,

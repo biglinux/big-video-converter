@@ -140,7 +140,7 @@ class WelcomeDialog:
         self.show_switch = Gtk.Switch()
         self.show_switch.set_valign(Gtk.Align.CENTER)
 
-        switch_label = Gtk.Label(label=_("Show dialog on startup"))
+        switch_label = Gtk.Label(label=_("Show Dialog on Startup"))
         switch_label.set_xalign(0)
         switch_label.set_hexpand(True)
 

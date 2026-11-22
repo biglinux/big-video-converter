@@ -131,7 +131,7 @@ class QueueRunnerMixin:
         free_gb = free / (1024**3)
         needed_gb = required / (1024**3)
         dialog = Adw.AlertDialog(
-            heading=_("Low disk space"),
+            heading=_("Low Disk Space"),
             body=_(
                 "The destination has {free:.1f} GB free but "
                 "approximately {needed:.1f} GB may be needed.\n\n"
@@ -189,7 +189,7 @@ class QueueRunnerMixin:
         if options_error:
             self._restore_queue_after_single_file(False)
             self.show_error_dialog(
-                _("The additional FFmpeg options cannot be used"), options_error
+                _("The Additional FFmpeg Options Cannot Be Used"), options_error
             )
             self.header_bar.set_buttons_sensitive(True)
             return

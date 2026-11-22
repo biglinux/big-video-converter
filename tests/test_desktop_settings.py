@@ -207,7 +207,7 @@ def test_exit_waits_for_conversion_cleanup(tmp_path, exit_action):
                         yield from buttons(child)
                         child = child.get_next_sibling()
                 next(button for button in buttons(app._close_dialog)
-                     if button.get_label() == 'Stop and close').emit('clicked')
+                     if button.get_label() == 'Stop and Close').emit('clicked')
                 return False
             GLib.timeout_add(50, leave)
         app.connect('activate', activate)

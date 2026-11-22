@@ -1165,7 +1165,7 @@ msgid "audio at {rate} kbit/s"
 msgstr "audio la {rate} kbit/s"
 
 #: usr/share/big-video-converter/file_intake.py
-msgid "Some folders were skipped"
+msgid "Some Folders Were Skipped"
 msgstr "Unele foldere au fost omise"
 
 #: usr/share/big-video-converter/file_intake.py
@@ -1279,7 +1279,7 @@ msgid "Select Network Video Files"
 msgstr "Selectați fișiere video de rețea"
 
 #: usr/share/big-video-converter/main.py
-msgid "NVIDIA moved this card's driver to its legacy branch"
+msgid "NVIDIA Moved This Card's Driver to its Legacy Branch"
 msgstr "NVIDIA a mutat driverul acestei plăci în ramura legacy"
 
 #: usr/share/big-video-converter/main.py
@@ -1296,7 +1296,7 @@ msgid "Install…"
 msgstr "Instalează…"
 
 #: usr/share/big-video-converter/main.py
-msgid "The package manager could not be opened"
+msgid "The Package Manager Could Not Be Opened"
 msgstr "Managerul de pachete nu a putut fi deschis"
 
 #: usr/share/big-video-converter/main.py
@@ -1322,11 +1322,11 @@ msgstr "Conversiile sunt încă în curs. Închiderea oprește lucrările neterm
 
 #: usr/share/big-video-converter/main.py
 #: usr/share/big-video-converter/ui/progress_page.py
-msgid "Keep converting"
+msgid "Keep Converting"
 msgstr "Continuați conversia"
 
 #: usr/share/big-video-converter/main.py
-msgid "Stop and close"
+msgid "Stop and Close"
 msgstr "Opriți și închideți"
 
 #: usr/share/big-video-converter/main.py
@@ -1352,7 +1352,7 @@ msgid "Could not load video file"
 msgstr "Nu s-a putut încărca fișierul video."
 
 #: usr/share/big-video-converter/main.py
-msgid "Conversion in progress"
+msgid "Conversion in Progress"
 msgstr "Conversie în curs"
 
 #: usr/share/big-video-converter/main.py
@@ -1385,7 +1385,7 @@ msgstr[2] ""
 "{files}"
 
 #: usr/share/big-video-converter/main.py
-msgid "The settings sent by the player could not be used"
+msgid "The Settings Sent by the Player Could Not Be Used"
 msgstr "Setările trimise de player nu au putut fi folosite"
 
 #: usr/share/big-video-converter/main.py
@@ -1599,7 +1599,7 @@ msgid "2160p"
 msgstr "2160p"
 
 #: usr/share/big-video-converter/queue_runner.py
-msgid "Low disk space"
+msgid "Low Disk Space"
 msgstr "Spațiu pe disc insuficient"
 
 #: usr/share/big-video-converter/queue_runner.py
@@ -1630,7 +1630,7 @@ msgid "Continue"
 msgstr "Continuă"
 
 #: usr/share/big-video-converter/queue_runner.py
-msgid "The additional FFmpeg options cannot be used"
+msgid "The Additional FFmpeg Options Cannot Be Used"
 msgstr "Opțiunile suplimentare FFmpeg nu pot fi folosite"
 
 #: usr/share/big-video-converter/queue_runner.py
@@ -1696,7 +1696,7 @@ msgid "Container format for output file"
 msgstr "Format de container pentru fișierul de ieșire"
 
 #: usr/share/big-video-converter/sidebar_builder.py
-msgid "Copy without re-encoding"
+msgid "Copy Without Re-Encoding"
 msgstr "Copiere fără recodificare"
 
 #: usr/share/big-video-converter/sidebar_builder.py
@@ -1907,7 +1907,7 @@ msgid "Presets"
 msgstr "Presetări"
 
 #: usr/share/big-video-converter/sidebar_builder.py
-msgid "Codec, bitrate and channels…"
+msgid "Codec, Bitrate and Channels…"
 msgstr "Codec, rată de biți și canale…"
 
 #: usr/share/big-video-converter/sidebar_builder.py
@@ -1927,6 +1927,7 @@ msgid "Audio Settings"
 msgstr "Setări audio"
 
 #: usr/share/big-video-converter/sidebar_builder.py
+#: usr/share/big-video-converter/ui/settings_page.py
 msgid "Only Extract Subtitles"
 msgstr "Extrageți doar subtitrările"
 
@@ -2011,7 +2012,7 @@ msgid "Audio operation"
 msgstr "Operație audio"
 
 #: usr/share/big-video-converter/ui/audio_dialog.py
-msgid "Audio conversion"
+msgid "Audio Conversion"
 msgstr "Conversie audio"
 
 #: usr/share/big-video-converter/ui/audio_dialog.py
@@ -2089,7 +2090,7 @@ msgid "Choose output folder"
 msgstr "Alege dosarul de ieșire"
 
 #: usr/share/big-video-converter/ui/conversion_page.py
-msgid "Delete original files"
+msgid "Delete Original Files"
 msgstr "Șterge fișierele originale"
 
 #: usr/share/big-video-converter/ui/conversion_page.py
@@ -2101,7 +2102,7 @@ msgid "Originals go to the Trash only after every converted result passes valida
 msgstr "Originalele ajung în coșul de gunoi doar după ce toate rezultatele conversiei trec verificarea"
 
 #: usr/share/big-video-converter/ui/conversion_page.py
-msgid "Select the output folder"
+msgid "Select the Output Folder"
 msgstr "Selectați folderul de ieșire"
 
 #: usr/share/big-video-converter/ui/conversion_page.py
@@ -2126,7 +2127,7 @@ msgid "{profile} · {resolution}"
 msgstr "{profile} · {resolution}"
 
 #: usr/share/big-video-converter/ui/conversion_page.py
-msgid "Options for this video"
+msgid "Options for This Video"
 msgstr "Opțiuni pentru acest videoclip"
 
 #: usr/share/big-video-converter/ui/conversion_page.py
@@ -2134,7 +2135,7 @@ msgid "Override the general recipe only when this video needs a different destin
 msgstr "Înlocuiți setările generale de conversie doar dacă acest videoclip necesită alt profil de destinație sau altă dimensiune."
 
 #: usr/share/big-video-converter/ui/conversion_page.py
-msgid "Effective result"
+msgid "Effective Result"
 msgstr "Rezultat efectiv"
 
 #: usr/share/big-video-converter/ui/conversion_page.py
@@ -2246,11 +2247,11 @@ msgid "Checking the video…"
 msgstr "Se verifică videoclipul…"
 
 #: usr/share/big-video-converter/ui/conversion_page.py
-msgid "Apply to this video"
+msgid "Apply to This Video"
 msgstr "Aplicați acestui videoclip"
 
 #: usr/share/big-video-converter/ui/conversion_start.py
-msgid "The segments cannot be removed"
+msgid "The Segments Cannot Be Removed"
 msgstr "Segmentele nu pot fi eliminate"
 
 #: usr/share/big-video-converter/ui/conversion_start.py
@@ -2259,7 +2260,7 @@ msgid "“{name}” was not converted: {reason}"
 msgstr "„{name}” nu a fost convertit: {reason}"
 
 #: usr/share/big-video-converter/ui/conversion_start.py
-msgid "The crop cannot be applied"
+msgid "The Crop Cannot Be Applied"
 msgstr "Decuparea nu poate fi aplicată"
 
 #: usr/share/big-video-converter/ui/conversion_start.py
@@ -2268,7 +2269,7 @@ msgid "“{name}” was not converted: its picture size could not be read, or th
 msgstr "„{name}” nu a fost convertit: dimensiunea imaginii nu a putut fi citită sau decuparea elimină întreaga imagine. Verificați decuparea în editor și încercați din nou."
 
 #: usr/share/big-video-converter/ui/conversion_start.py
-msgid "These tracks can't be copied into MP4"
+msgid "These Tracks Can't Be Copied Into MP4"
 msgstr "Aceste piste nu pot fi copiate în MP4"
 
 #: usr/share/big-video-converter/ui/conversion_start.py
@@ -2276,15 +2277,15 @@ msgid "“Copy video without reencoding” keeps the original streams as they ar
 msgstr "„Copiere video fără recodificare” păstrează stream-urile originale așa cum sunt, iar containerul MP4 nu acceptă cele listate mai jos."
 
 #: usr/share/big-video-converter/ui/conversion_start.py
-msgid "Reencode (recommended)"
+msgid "Reencode (Recommended)"
 msgstr "Recodificați (recomandat)"
 
 #: usr/share/big-video-converter/ui/conversion_start.py
-msgid "Copy anyway"
+msgid "Copy Anyway"
 msgstr "Copiază oricum"
 
 #: usr/share/big-video-converter/ui/conversion_start.py
-msgid "Incompatible tracks"
+msgid "Incompatible Tracks"
 msgstr "Piste incompatibile"
 
 #: usr/share/big-video-converter/ui/conversion_start.py
@@ -2310,7 +2311,7 @@ msgid "Reencode converts these tracks so the MP4 plays anywhere. Copying anyway 
 msgstr "Recodificarea convertește aceste piste, astfel încât MP4-ul să fie redat oriunde. Copierea oricum este mai rapidă, dar rezultatul poate să nu aibă sunet sau poate să nu fie redat deloc — alege MKV ca format de ieșire pentru a păstra pistele originale nemodificate."
 
 #: usr/share/big-video-converter/ui/conversion_start.py
-msgid "This video cannot be made to fit the size"
+msgid "This Video Cannot Be Made to Fit the Size"
 msgstr "Acest videoclip nu poate fi încadrat în dimensiune"
 
 #: usr/share/big-video-converter/ui/dependency_dialog.py
@@ -2524,24 +2525,24 @@ msgid "More actions for “{name}”"
 msgstr "Mai multe acțiuni pentru „{name}”"
 
 #: usr/share/big-video-converter/ui/file_queue_row.py
-msgid "Play video"
+msgid "Play Video"
 msgstr "Redați videoclipul"
 
 #: usr/share/big-video-converter/ui/file_queue_row.py
-msgid "Video information"
+msgid "Video Information"
 msgstr "Informații despre videoclip"
 
 #: usr/share/big-video-converter/ui/file_queue_row.py
 #: usr/share/big-video-converter/ui/video_info_dialog.py
-msgid "Open containing folder"
+msgid "Open Containing Folder"
 msgstr "Deschide dosarul care conține fișierul"
 
 #: usr/share/big-video-converter/ui/file_queue_row.py
-msgid "Remove from queue"
+msgid "Remove From Queue"
 msgstr "Elimină din coadă"
 
 #: usr/share/big-video-converter/ui/file_queue_row.py
-msgid "Delete from disk…"
+msgid "Delete From Disk…"
 msgstr "Ștergeți de pe disc…"
 
 #: usr/share/big-video-converter/ui/file_queue_row.py
@@ -2564,11 +2565,11 @@ msgid "“{}” will be removed from disk. This cannot be undone."
 msgstr "„{}” va fi șters de pe disc. Această acțiune nu poate fi anulată."
 
 #: usr/share/big-video-converter/ui/file_queue_row.py
-msgid "Keep video"
+msgid "Keep Video"
 msgstr "Păstrați videoclipul"
 
 #: usr/share/big-video-converter/ui/file_queue_row.py
-msgid "Delete permanently"
+msgid "Delete Permanently"
 msgstr "Șterge definitiv"
 
 #: usr/share/big-video-converter/ui/file_queue_row.py
@@ -2712,7 +2713,7 @@ msgid "Unavailable: install {package}"
 msgstr "Indisponibil: instalați {package}"
 
 #: usr/share/big-video-converter/ui/noise_dialog.py
-msgid "Only voices"
+msgid "Only Voices"
 msgstr "Doar voci"
 
 #: usr/share/big-video-converter/ui/noise_dialog.py
@@ -2903,7 +2904,7 @@ msgstr ""
 "Importați aceste setări doar dacă aveți încredere în sursa lor."
 
 #: usr/share/big-video-converter/ui/presets_dialog.py
-msgid "Import anyway"
+msgid "Import Anyway"
 msgstr "Importați oricum"
 
 #: usr/share/big-video-converter/ui/presets_dialog.py
@@ -2915,15 +2916,15 @@ msgid "Create with AI…"
 msgstr "Creare cu AI…"
 
 #: usr/share/big-video-converter/ui/presets_dialog.py
-msgid "Import file…"
+msgid "Import File…"
 msgstr "Import fișier…"
 
 #: usr/share/big-video-converter/ui/presets_dialog.py
-msgid "Paste from clipboard"
+msgid "Paste From Clipboard"
 msgstr "Lipire din clipboard"
 
 #: usr/share/big-video-converter/ui/presets_dialog.py
-msgid "Open presets folder"
+msgid "Open Presets Folder"
 msgstr "Deschide folderul de presetări"
 
 #: usr/share/big-video-converter/ui/presets_dialog.py
@@ -2935,7 +2936,7 @@ msgid "Search by name, tag or codec…"
 msgstr "Căutare după nume, etichetă sau codec…"
 
 #: usr/share/big-video-converter/ui/presets_dialog.py
-msgid "No presets"
+msgid "No Presets"
 msgstr "Nicio presetare"
 
 #: usr/share/big-video-converter/ui/presets_dialog.py
@@ -2962,7 +2963,7 @@ msgid "Preset “{0}” is now in use."
 msgstr "Presetarea „{0}” este acum în uz."
 
 #: usr/share/big-video-converter/ui/presets_dialog.py
-msgid "Duplicate for editing"
+msgid "Duplicate for Editing"
 msgstr "Duplicare pentru editare"
 
 #: usr/share/big-video-converter/ui/presets_dialog.py
@@ -2970,7 +2971,7 @@ msgid "Export…"
 msgstr "Export…"
 
 #: usr/share/big-video-converter/ui/presets_dialog.py
-msgid "Open in text editor"
+msgid "Open in Text Editor"
 msgstr "Deschide în editorul de text"
 
 #: usr/share/big-video-converter/ui/presets_dialog.py
@@ -3033,7 +3034,7 @@ msgid "Preset “{0}” imported."
 msgstr "Presetarea „{0}” a fost importată."
 
 #: usr/share/big-video-converter/ui/presets_dialog.py
-msgid "Invalid preset files"
+msgid "Invalid Preset Files"
 msgstr "Fișiere de presetare nevalide"
 
 #: usr/share/big-video-converter/ui/presets_dialog.py
@@ -3043,7 +3044,7 @@ msgid "OK"
 msgstr "OK"
 
 #: usr/share/big-video-converter/ui/presets_dialog.py
-msgid "Create a preset with AI"
+msgid "Create a Preset With AI"
 msgstr "Creați o presetare cu AI"
 
 #: usr/share/big-video-converter/ui/presets_dialog.py
@@ -3059,7 +3060,7 @@ msgid "Example: “Vertical videos for TikTok, under 50 MB per minute, loud clea
 msgstr "Exemplu: „Videoclipuri verticale pentru TikTok, sub 50 MB pe minut, voce tare și clară.”"
 
 #: usr/share/big-video-converter/ui/presets_dialog.py
-msgid "Copy prompt"
+msgid "Copy Prompt"
 msgstr "Copiere prompt"
 
 #: usr/share/big-video-converter/ui/presets_dialog.py
@@ -3067,11 +3068,11 @@ msgid "Then paste it into ChatGPT, Gemini, Claude, Copilot or any other assistan
 msgstr "Apoi lipiți-l în ChatGPT, Gemini, Claude, Copilot sau orice alt asistent."
 
 #: usr/share/big-video-converter/ui/presets_dialog.py
-msgid "2. Paste the assistant's answer"
+msgid "2. Paste the Assistant's Answer"
 msgstr "2. Lipiți răspunsul asistentului"
 
 #: usr/share/big-video-converter/ui/presets_dialog.py
-msgid "Save preset"
+msgid "Save Preset"
 msgstr "Salvare presetare"
 
 #: usr/share/big-video-converter/ui/presets_dialog.py
@@ -3137,11 +3138,11 @@ msgid "Back to the queue"
 msgstr "Înapoi la coadă"
 
 #: usr/share/big-video-converter/ui/progress_page.py
-msgid "Conversion progress"
+msgid "Conversion Progress"
 msgstr "Progresul conversiei"
 
 #: usr/share/big-video-converter/ui/progress_page.py
-msgid "Cancel all"
+msgid "Cancel All"
 msgstr "Anulați tot"
 
 #: usr/share/big-video-converter/ui/progress_page.py
@@ -3149,16 +3150,16 @@ msgid "Overall conversion progress"
 msgstr "Progresul total al conversiei"
 
 #: usr/share/big-video-converter/ui/progress_page.py
-msgid "Convert more videos"
+msgid "Convert More Videos"
 msgstr "Convertiți mai multe videoclipuri"
 
 #: usr/share/big-video-converter/ui/progress_page.py
 #: usr/share/big-video-converter/ui/queue_item_row.py
-msgid "Open video"
+msgid "Open Video"
 msgstr "Deschideți videoclipul"
 
 #: usr/share/big-video-converter/ui/progress_page.py
-msgid "Show in folder"
+msgid "Show in Folder"
 msgstr "Afișați în dosar"
 
 #: usr/share/big-video-converter/ui/progress_page.py
@@ -3254,11 +3255,11 @@ msgstr[1] "+{count} în plus"
 msgstr[2] "+{count} în plus"
 
 #: usr/share/big-video-converter/ui/progress_page.py
-msgid "Back to queue"
+msgid "Back to Queue"
 msgstr "Înapoi la coadă"
 
 #: usr/share/big-video-converter/ui/progress_page.py
-msgid "Open folder"
+msgid "Open Folder"
 msgstr "Deschideți dosarul"
 
 #: usr/share/big-video-converter/ui/progress_page.py
@@ -3401,7 +3402,7 @@ msgid "Encoding Settings"
 msgstr "Setări de codare"
 
 #: usr/share/big-video-converter/ui/settings_page.py
-msgid "GPU partial mode"
+msgid "GPU Partial Mode"
 msgstr "Modul parțial GPU"
 
 #: usr/share/big-video-converter/ui/settings_page.py
@@ -3410,7 +3411,7 @@ msgstr "Decodare folosind CPU, codificare folosind GPU"
 
 #: usr/share/big-video-converter/ui/settings_page.py
 #: usr/share/big-video-converter/ui/video_encoding_dialog.py
-msgid "Switch 4K H.264 output to H.265 automatically"
+msgid "Switch 4K H.264 Output to H.265 Automatically"
 msgstr "Schimbă automat ieșirea 4K în H.264 în H.265"
 
 #: usr/share/big-video-converter/ui/settings_page.py
@@ -3497,10 +3498,6 @@ msgstr "Opțiuni suplimentare FFmpeg"
 #: usr/share/big-video-converter/ui/settings_page.py
 msgid "Ex: -ss 60 -t 30"
 msgstr "-ss 60 -t 30"
-
-#: usr/share/big-video-converter/ui/settings_page.py
-msgid "Only extract subtitles"
-msgstr "Extrageți doar subtitrările."
 
 #: usr/share/big-video-converter/ui/settings_page.py
 msgid "Extract subtitles to .srt files"
@@ -3592,7 +3589,7 @@ msgid "Up to {size}"
 msgstr "Până la {size}"
 
 #: usr/share/big-video-converter/ui/size_dialog.py
-msgid "Where the video is going"
+msgid "Where the Video Is Going"
 msgstr "Unde merge videoclipul"
 
 #: usr/share/big-video-converter/ui/size_dialog.py
@@ -3608,7 +3605,7 @@ msgid "In megabytes"
 msgstr "În megaocteți"
 
 #: usr/share/big-video-converter/ui/size_dialog.py
-msgid "How to fit it"
+msgid "How to Fit It"
 msgstr "Cum se încadrează"
 
 #: usr/share/big-video-converter/ui/video_edit_page.py
@@ -3759,7 +3756,7 @@ msgid "Rotation"
 msgstr "Rotire"
 
 #: usr/share/big-video-converter/ui/video_edit_sidebar.py
-msgid "Remove pauses"
+msgid "Remove Pauses"
 msgstr "Elimină pauzele"
 
 #: usr/share/big-video-converter/ui/video_edit_sidebar.py
@@ -3835,7 +3832,7 @@ msgid "Applied when converting, not in the preview"
 msgstr "Se aplică la conversie, nu în previzualizare"
 
 #: usr/share/big-video-converter/ui/video_edit_sidebar.py
-msgid "Choose a color look (.cube) or shader (.hook)"
+msgid "Choose a Color Look (.cube) or Shader (.hook)"
 msgstr "Alegeți un aspect cromatic (.cube) sau un shader (.hook)"
 
 #: usr/share/big-video-converter/ui/video_edit_sidebar.py
@@ -4395,7 +4392,7 @@ msgstr ""
 "cu gestionarea cozii"
 
 #: usr/share/big-video-converter/ui/welcome_dialog.py
-msgid "Show dialog on startup"
+msgid "Show Dialog on Startup"
 msgstr "Afișați dialogul la pornire"
 
 #: usr/share/big-video-converter/ui/welcome_dialog.py

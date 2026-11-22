@@ -264,7 +264,7 @@ class VideoConverterApp(
 
     def _present_legacy_offer(self, version: str) -> bool:
         dialog = Adw.AlertDialog(
-            heading=_("NVIDIA moved this card's driver to its legacy branch"),
+            heading=_("NVIDIA Moved This Card's Driver to its Legacy Branch"),
             body=_(
                 "With driver {version}, the FFmpeg installed here cannot encode on the NVIDIA card (NVENC), so videos are encoded by another graphics card or by the processor. An FFmpeg that keeps support for the legacy driver brings NVENC back: {package}, from the AUR, usually does. Install it?"
             ).format(version=version, package=legacy_nvidia.PACKAGE),
@@ -287,7 +287,7 @@ class VideoConverterApp(
                 )
             except GLib.Error:
                 self.show_error_dialog(
-                    _("The package manager could not be opened"),
+                    _("The Package Manager Could Not Be Opened"),
                     _(
                         "Install {package} from the AUR with your package manager."
                     ).format(package=legacy_nvidia.PACKAGE),
@@ -426,8 +426,8 @@ class VideoConverterApp(
             ),
         )
         self._close_dialog = dialog
-        dialog.add_response("continue", _("Keep converting"))
-        dialog.add_response("close", _("Stop and close"))
+        dialog.add_response("continue", _("Keep Converting"))
+        dialog.add_response("close", _("Stop and Close"))
         dialog.set_response_appearance("close", Adw.ResponseAppearance.DESTRUCTIVE)
         dialog.set_default_response("continue")
         dialog.set_close_response("continue")
@@ -665,7 +665,7 @@ class VideoConverterApp(
         local = [file.get_path() for file in files if file.get_path()]
         if local and self.currently_converting:
             self.show_info_dialog(
-                _("Conversion in progress"),
+                _("Conversion in Progress"),
                 _("New videos can be added when the current conversions finish."),
             )
         elif local:
@@ -721,7 +721,7 @@ class VideoConverterApp(
             command_line.printerr(f"big-video-converter: {exc}\n")
             self.activate()
             self.show_error_dialog(
-                _("The settings sent by the player could not be used"), str(exc)
+                _("The Settings Sent by the Player Could Not Be Used"), str(exc)
             )
             return 2
 

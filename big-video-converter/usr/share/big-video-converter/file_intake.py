@@ -77,7 +77,7 @@ class FileIntakeMixin:
                 else:
                     if skipped:
                         self.show_info_dialog(
-                            _("Some folders were skipped"),
+                            _("Some Folders Were Skipped"),
                             ngettext(
                                 "{0} folder could not be read; its videos were not added.",
                                 "{0} folders could not be read; their videos were not added.",
