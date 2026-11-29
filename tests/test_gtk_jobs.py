@@ -617,3 +617,35 @@ def test_player_edits_reach_conversion_settings(app, media, monkeypatch):
     assert env["eq_bands"] == "3.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,-1.50"
     assert (env["eq_enabled"], env["eq_octaves"]) == ("1", "1")
     assert env["audio_delay"] == "-0.250000"
+
+
+def test_job_pauses_leave_the_kept_ranges(app, media, monkeypatch):
+    """Keep mode converts the ranges without the pauses the pre-flight found;
+    without a measure the job is refused, never converted with them."""
+    page = app.conversion_page
+    source = str(media["video"])
+    contexts, errors = [], []
+    monkeypatch.setattr(page, "current_file_path", source, raising=False)
+    monkeypatch.setattr(
+        page, "_continue_conversion", lambda context: contexts.append(context) or True
+    )
+    monkeypatch.setattr(app, "show_error_dialog", lambda *args: errors.append(args))
+    metadata = {
+        "trim_segments": [{"start": 0.5, "end": 2.5}],
+        "output_mode": "join",
+        "duration": 3.0,
+        "remove_pauses": {"min_pause": 1.0, "sensitivity": 3},
+    }
+    monkeypatch.setattr(page, "file_metadata", {source: metadata})
+    pauses = [{"start": 1.0, "stop": 2.0}]
+    assert page.force_start_conversion(probes={"audio": True, "pauses": pauses})
+    assert contexts[-1]["trim_segments"] == [
+        {"start": 0.5, "end": 1.0},
+        {"start": 2.0, "end": 2.5},
+    ]
+    assert contexts[-1]["output_mode"] == "join"
+    failed = {"audio": True, "pauses_error": "Update dpdfnet-native to find pauses."}
+    assert page.force_start_conversion(probes=failed) is False
+    assert errors[-1][0] == "The Pauses Cannot Be Removed"
+    assert "Update dpdfnet-native" in errors[-1][1]
+    assert len(contexts) == 1

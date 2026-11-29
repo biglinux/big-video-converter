@@ -251,6 +251,35 @@ def segments_to_convert(metadata: dict[str, Any]) -> tuple[list, str]:
     return kept, "join"
 
 
+def without_pauses(segments, duration, pauses) -> list[dict[str, float]]:
+    """The cuts to convert once ``pauses`` ({start, stop}) are taken out of
+    ``segments``, joined; no segments keep the whole ``duration``.
+
+    A piece shorter than MIN_KEPT_PART is a sliver between a cut's edge and a
+    pause, not speech. Raises ``ValueError`` when only pauses are left.
+    """
+    if not pauses:
+        return [dict(s) for s in segments]
+    if not segments and not _is_length(duration):
+        raise ValueError(
+            _("The length of the video is unknown, so its pauses cannot be removed.")
+        )
+    left = []
+    for part in segments or [{"start": 0.0, "end": duration}]:
+        cursor = part["start"]
+        for pause in pauses:
+            if pause["stop"] <= cursor or pause["start"] >= part["end"]:
+                continue
+            if pause["start"] - cursor >= MIN_KEPT_PART:
+                left.append({"start": cursor, "end": pause["start"]})
+            cursor = max(cursor, pause["stop"])
+        if part["end"] - cursor >= MIN_KEPT_PART:
+            left.append({"start": cursor, "end": part["end"]})
+    if not left:
+        raise ValueError(_("The parts to keep are all pauses: nothing would be left."))
+    return left
+
+
 def effective_resolution(metadata: dict[str, Any], global_value: str = "") -> str:
     metadata = normalize_metadata(metadata)
     mode = metadata["resolution_mode"]

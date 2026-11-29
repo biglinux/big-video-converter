@@ -8,9 +8,14 @@ import threading
 import uuid
 from collections import deque
 from copy import deepcopy
+from typing import TYPE_CHECKING
 
 from engine.job_options import DEFAULT_METADATA
 from gi.repository import Adw, GLib
+
+if TYPE_CHECKING:
+    from ui.conversion_page import ConversionPage
+    from ui.progress_page import ProgressPage
 
 _ = gettext.gettext
 logger = logging.getLogger(__name__)
@@ -41,6 +46,10 @@ def disk_shortage(files: list[str], output_folder: str):
 
 class QueueRunnerMixin:
     """Mixin providing conversion queue management and orchestration."""
+
+    # Pages of the application this is mixed into.
+    conversion_page: "ConversionPage"
+    progress_page: "ProgressPage"
 
     def add_files_to_queue(self, file_paths: list[str]) -> int:
         """Queue paths a worker thread found to be files.
@@ -452,12 +461,40 @@ class QueueRunnerMixin:
 
         gpus = getattr(self, "detected_gpus", [])
         codec = self.settings_store.load_setting("video-codec", "h264")
+        metadata = self.conversion_page.file_metadata.get(next_file, {})
+        remove_pauses = metadata.get("remove_pauses")
+        duration = metadata.get("duration") or 0
+
+        shown = [-1]
+
+        def note_progress(fraction) -> None:
+            percent = int(fraction * 100)
+            if percent != shown[0]:
+                shown[0] = percent
+                text = _("Finding pauses: {percent}%").format(percent=percent)
+                GLib.idle_add(self.progress_page.note_pending, next_file, text)
 
         def warm_then_launch() -> None:
             if not os.path.exists(next_file):
                 GLib.idle_add(launch)
                 return
             found.append(True)
+            if remove_pauses:
+                from engine.pauses import pauses_in
+
+                # A failure is the launch's to report: never convert with the
+                # pauses still in.
+                try:
+                    probes["pauses"] = pauses_in(
+                        next_file,
+                        remove_pauses["min_pause"],
+                        remove_pauses["sensitivity"],
+                        duration,
+                        conversion_info["cancel_event"],
+                        note_progress,
+                    )
+                except (OSError, ValueError) as error:
+                    probes["pauses_error"] = str(error)
             try:
                 from engine.file_info import launch_probes
                 from engine.gpu_selector import select_best_gpu

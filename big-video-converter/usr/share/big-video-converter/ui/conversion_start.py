@@ -17,7 +17,12 @@ import re
 from constants import CONVERT_SCRIPT_PATH
 from engine.conversion import run_with_progress_dialog
 from engine.ffmpeg_options import validate_additional_options
-from engine.job_options import freeze, segments_to_convert, snapshot_preset
+from engine.job_options import (
+    freeze,
+    segments_to_convert,
+    snapshot_preset,
+    without_pauses,
+)
 from engine.presets import PresetError, output_container
 from engine.segment_batch import start_segment_batch
 from engine.size_target import prepare_size_job, target_bytes
@@ -276,6 +281,28 @@ class ConversionStartMixin:
                     ),
                 )
                 return False
+
+            # A player's job removes the pauses the pre-flight found from
+            # what its ranges keep.
+            if file_metadata.get("remove_pauses"):
+                try:
+                    if "pauses" not in probes:
+                        raise ValueError(
+                            probes.get("pauses_error")
+                            or _("The pauses could not be measured.")
+                        )
+                    trim_segments = without_pauses(
+                        trim_segments, file_metadata.get("duration"), probes["pauses"]
+                    )
+                    output_mode = "join"
+                except ValueError as error:
+                    self.app.show_error_dialog(
+                        _("The Pauses Cannot Be Removed"),
+                        _("“{name}” was not converted: {reason}").format(
+                            name=os.path.basename(input_file), reason=error
+                        ),
+                    )
+                    return False
 
             # Get crop values from per-file metadata (not global settings)
             crop_left = file_metadata.get("crop_left", 0)

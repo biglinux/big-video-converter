@@ -15,7 +15,7 @@ from collections.abc import Collection
 
 from engine.job_options import MAX_SEGMENTS, parts_left
 from engine.media_validation import probe_media
-from engine.pauses import PAUSE_LENGTHS
+from engine.pauses import DENOISER, DENOISER_PACKAGE, PAUSE_LENGTHS
 from engine.settings_store import strict_json
 from engine.video_settings import PLAYER_EFFECT_LEVELS
 
@@ -25,8 +25,6 @@ MAX_JOB_BYTES = 1024 * 1024
 # Ten days: a longer recording is not something a player edits.
 MAX_DURATION = 864_000.0
 MAX_EFFECTS = 64
-DENOISER = "dpdfnet-enhance"
-DENOISER_PACKAGE = "dpdfnet-native"
 SOURCE_COLORS = ("pq", "hlg", "sdr")
 PICTURE_KEYS = ("brightness", "contrast", "saturation", "gamma", "hue")
 
