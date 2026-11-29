@@ -4,6 +4,7 @@ import os
 import subprocess
 import threading
 from copy import deepcopy
+from typing import TYPE_CHECKING
 
 import gi
 
@@ -23,6 +24,9 @@ from engine.size_target import prepare_size_job, target_bytes
 from engine.video_settings import CropError, SettingsOverride, get_ffmpeg_filter_string
 from gi.repository import Adw, GLib, Gtk
 
+if TYPE_CHECKING:
+    from main import VideoConverterApp
+
 logger = logging.getLogger(__name__)
 
 _ = gettext.gettext
@@ -30,10 +34,15 @@ _ = gettext.gettext
 # Settings the conversion script reads from its environment are all named so.
 _SCRIPT_SETTING = re.compile(r"[a-z_]+")
 _PROXY_VARIABLES = frozenset({"http_proxy", "https_proxy", "no_proxy", "all_proxy"})
+# The players' equalizer bands are an octave wide (big-multimedia's lavfi chain).
+PLAYER_EQ_OCTAVES = "1"
 
 
 class ConversionStartMixin:
     """Mixin turning the queued file and its settings into a running job."""
+
+    # The application of the page this is mixed into.
+    app: "VideoConverterApp"
 
     def _encoding_environment(self, gpu_override=None, settings=None):
         """Hardware and encoder settings for a job that re-encodes video.
@@ -226,12 +235,20 @@ class ConversionStartMixin:
                     sm.load_setting("compressor-intensity", 1.0)
                 )
 
-            # Equalizer
-            if sm.get_boolean("eq-enabled", False):
+            # Equalizer: a player's, on its file alone, or the general one.
+            if file_metadata.get("equalizer") is not None:
+                env_vars["eq_enabled"] = "1"
+                env_vars["eq_bands"] = ",".join(
+                    f"{gain:.2f}" for gain in file_metadata["equalizer"]
+                )
+                env_vars["eq_octaves"] = PLAYER_EQ_OCTAVES
+            elif sm.get_boolean("eq-enabled", False):
                 env_vars["eq_enabled"] = "1"
                 env_vars["eq_bands"] = str(
                     sm.load_setting("eq-bands", "0,0,0,0,0,0,0,0,0,0")
                 )
+            if file_metadata.get("audio_delay"):
+                env_vars["audio_delay"] = f"{file_metadata['audio_delay']:.6f}"
 
             # Loudness normalization
             if sm.get_boolean("normalize-enabled", False):
@@ -280,6 +297,9 @@ class ConversionStartMixin:
                     "preview-contrast": file_metadata.get("contrast", 0.0),
                     "preview-saturation": file_metadata.get("saturation", 1.0),
                     "preview-hue": file_metadata.get("hue", 0.0),
+                    "preview-gamma": file_metadata.get("gamma", 0.0),
+                    "preview-temperature": file_metadata.get("temperature"),
+                    "preview-effects": file_metadata.get("effects") or [],
                     "preview-rotation": file_metadata.get("rotation", 0),
                     "preview-flip-h": file_metadata.get("flip_h", False),
                     "preview-flip-v": file_metadata.get("flip_v", False),

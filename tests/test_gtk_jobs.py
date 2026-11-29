@@ -578,3 +578,42 @@ def test_bad_player_cuts_refused_with_dialog(app, monkeypatch):
     monkeypatch.setattr(app, "activate", lambda: None)
     assert app.do_command_line(line) == 2
     assert len(errors) == 1
+
+
+def test_player_edits_reach_conversion_settings(app, media, monkeypatch):
+    """A job's picture goes to the video filters in the player's order, and
+    its equalizer and delay to this file's sound alone."""
+    from engine.player_job import job_metadata
+
+    page = app.conversion_page
+    source = str(media["video"])
+    job = {
+        "source": {"path": source, "size": 1, "duration": 3.0},
+        "ranges": [],
+        "ranges_mode": "keep",
+        "adjust": {
+            "picture": {"gamma": 20},
+            "temperature": 4000.0,
+            "effects": [{"id": "vignette", "level": None}],
+            "equalizer": [3, 0, 0, 0, 0, 0, 0, 0, 0, -1.5],
+            "audio_delay": -0.25,
+        },
+    }
+    contexts = []
+    monkeypatch.setattr(page, "current_file_path", source, raising=False)
+    monkeypatch.setattr(
+        page, "_continue_conversion", lambda context: contexts.append(context) or True
+    )
+    monkeypatch.setattr(page, "file_metadata", {source: job_metadata(job)})
+    app.settings_store.save_setting("eq-enabled", True)
+    try:
+        assert page.force_start_conversion(probes={"audio": True})
+    finally:
+        app.settings_store.save_setting("eq-enabled", False)
+    env = contexts[-1]["env_vars"]
+    assert env["video_filter"].startswith(
+        "vignette,colortemperature=temperature=4000,format=gbrp16le,lutrgb="
+    )
+    assert env["eq_bands"] == "3.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,-1.50"
+    assert (env["eq_enabled"], env["eq_octaves"]) == ("1", "1")
+    assert env["audio_delay"] == "-0.250000"
