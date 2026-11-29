@@ -12,15 +12,18 @@ def checker(base):
 
 @pytest.mark.parametrize(
     ("base", "packages"),
-    [("arch", ["ffmpeg", "mpv"]), ("debian", ["ffmpeg", "libmpv2"]),
-     ("rpm", ["ffmpeg", "mpv-libs"])],
+    [
+        ("arch", ["ffmpeg", "mpv"]),
+        ("debian", ["ffmpeg", "libmpv2"]),
+        ("rpm", ["ffmpeg", "mpv-libs"]),
+    ],
 )
 def test_appimage_asks_only_for_ffmpeg_and_libmpv(monkeypatch, base, packages):
     # python-mpv and PyOpenGL travel inside the AppImage's own Python.
     monkeypatch.setenv("APPIMAGE", "/tmp/x.AppImage")
     info = checker(base).get_install_command()
     assert info["packages"] == packages
-    assert info["command"][-len(packages):] == packages
+    assert info["command"][-len(packages) :] == packages
 
 
 @pytest.mark.parametrize(
