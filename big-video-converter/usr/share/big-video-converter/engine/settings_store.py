@@ -14,6 +14,26 @@ from engine.media_validation import new_file_mode
 logger = logging.getLogger(__name__)
 
 
+def strict_json(text: str):
+    """JSON that refuses NaN, Infinity and a key given twice, which Python's
+    parser would take silently."""
+
+    def refuse_constant(value):
+        raise ValueError("Non-finite JSON number: " + value)
+
+    def unique_object(pairs):
+        data = {}
+        for key, value in pairs:
+            if key in data:
+                raise ValueError("Duplicate key: " + key)
+            data[key] = value
+        return data
+
+    return json.loads(
+        text, parse_constant=refuse_constant, object_pairs_hook=unique_object
+    )
+
+
 def config_dir() -> str:
     """The application's configuration directory; a relative XDG path is ignored."""
     home = os.environ.get("XDG_CONFIG_HOME", "")
@@ -125,11 +145,7 @@ class SettingsStore:
                 text = file.read(1024 * 1024 + 1)
             if len(text) > 1024 * 1024:
                 raise ValueError("Settings file is too large")
-            data = json.loads(
-                text,
-                parse_constant=self._reject_constant,
-                object_pairs_hook=self._unique_object,
-            )
+            data = strict_json(text)
             if not isinstance(data, dict):
                 raise ValueError("Settings must be a JSON object")  # noqa: TRY004 - invalid file content, reported with the other ValueErrors
             # There are two models (0 and 1); older builds imported 2.
@@ -393,19 +409,6 @@ class SettingsStore:
             if token == "-vsync" and mode in modes.values():
                 tokens[index : index + 2] = ["-fps_mode", mode]
         return shlex.join(tokens)
-
-    @staticmethod
-    def _reject_constant(value):
-        raise ValueError("Non-finite JSON number: " + value)
-
-    @staticmethod
-    def _unique_object(pairs):
-        data = {}
-        for key, value in pairs:
-            if key in data:
-                raise ValueError("Duplicate settings key: " + key)
-            data[key] = value
-        return data
 
     @staticmethod
     def _atomic_write(path: str, text: str) -> None:

@@ -968,3 +968,111 @@ def test_old_ffmpeg_sizes_h265_in_two_passes(media, tmp_path, run_cli):
     assert any(":pass=1:stats=" in line for line in commands), result.stdout
     assert any(":pass=2:stats=" in line for line in commands), result.stdout
     assert out.stat().st_size > 0
+
+
+def _flashes_and_beeps(path):
+    """Seconds where the white frames and the beeps of ``_sync_source`` start."""
+    picture = subprocess.run(
+        ["ffmpeg", "-hide_banner", "-nostats", "-i", path, "-an", "-vf"]
+        + ["blackdetect=d=0.01:pix_th=0.5", "-f", "null", "-"],
+        capture_output=True,
+        text=True,
+        check=True,
+        timeout=60,
+    ).stderr
+    sound = subprocess.run(
+        ["ffmpeg", "-hide_banner", "-nostats", "-i", path, "-vn", "-af"]
+        + ["silencedetect=n=-30dB:d=0.01", "-f", "null", "-"],
+        capture_output=True,
+        text=True,
+        check=True,
+        timeout=60,
+    ).stderr
+    flashes = [float(t) for t in re.findall(r"black_end:([0-9.]+)", picture)]
+    beeps = [float(t) for t in re.findall(r"silence_end: ([0-9.]+)", sound)]
+    return flashes, beeps
+
+
+def _sync_source(tmp_path):
+    """Six seconds of black with a white frame and a beep together at 1 s and
+    at 4 s."""
+    source = tmp_path / "sync.mkv"
+    on = "between(t,1,1.039)+between(t,4,4.039)"
+    media_command(
+        "-f",
+        "lavfi",
+        "-i",
+        f"color=black:s=96x64:r=25:d=6,drawbox=w=iw:h=ih:color=white:t=fill:enable='{on}'",
+        "-f",
+        "lavfi",
+        "-i",
+        f"sine=f=1000:sample_rate=48000:d=6,volume=0:enable='not({on})'",
+        "-c:v",
+        "libx264",
+        "-threads",
+        "1",
+        "-c:a",
+        "aac",
+        "-y",
+        source,
+    )
+    return source
+
+
+@pytest.mark.parametrize(
+    ("delay", "segments"),
+    [
+        ("0.500000", ""),
+        ("-0.300000", ""),
+        ("0.500000", "0.500000+1.500000,3.500000+1.500000"),
+        ("-0.300000", "0.500000+1.500000,3.500000+1.500000"),
+    ],
+)
+def test_audio_delay_moves_sound_per_cut(tmp_path, run_cli, delay, segments):
+    """A positive delay plays the sound later, as mpv's audio-delay does; in
+    joined cuts each cut moves its own sound and keeps its length."""
+    out = tmp_path / "delayed.mp4"
+    result = run_cli(
+        _sync_source(tmp_path),
+        out,
+        audio_handling="reencode",
+        subtitle_extract="none",
+        audio_delay=delay,
+        segments=segments,
+    )
+    assert result.returncode == 0, result.stdout + result.stderr
+    flashes, beeps = _flashes_and_beeps(str(out))
+    # Both events of the source, in each cut when cut; the final black_end
+    # and silence_end mark where the file ends.
+    for flash, beep in zip(flashes[:2], beeps[:2], strict=True):
+        assert beep - flash == pytest.approx(float(delay), abs=0.06)
+    if segments:
+        assert _audio_seconds(out) == pytest.approx(2.96, abs=0.05)
+
+
+def test_player_equalizer_band_width(media, tmp_path, run_cli):
+    result = run_cli(
+        media["video"],
+        tmp_path / "eq.mp4",
+        eq_enabled="1",
+        eq_bands="3,0,0,0,0,0,0,0,0,-2.5",
+        eq_octaves="1",
+    )
+    assert result.returncode == 0, result.stdout + result.stderr
+    assert "equalizer=f=31:width_type=o:w=1:g=3,equalizer=f=16000:" in result.stdout
+
+
+@pytest.mark.parametrize(
+    "setting",
+    [
+        {"audio_delay": "10.5"},
+        {"audio_delay": "-11"},
+        {"audio_delay": "0.5;id"},
+        {"eq_octaves": "0"},
+        {"eq_octaves": "1,anull"},
+    ],
+)
+def test_bad_delay_or_band_width_refused(media, tmp_path, run_cli, setting):
+    result = run_cli(media["video"], tmp_path / "out.mp4", **setting)
+    assert result.returncode == 2
+    assert not (tmp_path / "out.mp4").exists()

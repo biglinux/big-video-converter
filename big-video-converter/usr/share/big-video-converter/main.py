@@ -24,6 +24,7 @@ from constants import APP_ID
 from engine import legacy_nvidia
 from engine.dependency_checker import DependencyChecker
 from engine.job_options import SOURCE_HDR_MODES, parse_segments_arg
+from engine.player_job import JobError, load_job
 from engine.settings_store import SettingsStore
 from file_intake import FileIntakeMixin
 from gi.repository import Adw, Gdk, Gio, GLib, Gtk
@@ -81,10 +82,9 @@ class VideoConverterApp(
                     return True
                 if "close" in right:
                     return False
-            elif layout:
+            elif layout and "close" in layout:
                 # If no colon, treat as right side (default GNOME)
-                if "close" in layout:
-                    return False
+                return False
         except GLib.Error as error:
             # Called before self.logger exists, and in tests without an instance.
             logging.getLogger(__name__).debug(
@@ -108,6 +108,15 @@ class VideoConverterApp(
             GLib.OptionArg.STRING,
             "Cuts to keep, in seconds: START-END[,START-END...]",
             "RANGES",
+        )
+        # A video edited in a player, with every change: docs/player-job.md.
+        self.add_main_option(
+            "job",
+            0,
+            GLib.OptionFlags.NONE,
+            GLib.OptionArg.FILENAME,
+            "Queue the video and edits of a job file a player wrote, then delete the file",
+            "PATH",
         )
         # And how they read its colors, when the file does not say.
         self.add_main_option(
@@ -163,6 +172,8 @@ class VideoConverterApp(
         self.completed_conversions = []
 
         self.conversions_lock = threading.Lock()
+        # Command lines of jobs still being read, answered when they settle.
+        self._open_command_lines = set()
 
         self._setup_actions()
 
@@ -669,22 +680,10 @@ class VideoConverterApp(
                 _("New videos can be added when the current conversions finish."),
             )
         elif local:
-
-            def opened(added):
-                # The queue fills after a scan, so the edits wait for it.
-                for path in local if edits else ():
-                    metadata = self.conversion_page.file_metadata.get(path)
-                    if metadata is not None:
-                        metadata.update(deepcopy(edits))
-                if edits:
-                    self.conversion_page.update_queue_display()
-                if added:
-                    self.show_queue_view()
-                    # Files opened from another program bring the window up.
-                    if getattr(self, "window", None):
-                        self.window.present()
-
-            self.add_paths_to_queue(local, opened)
+            # The queue fills after a scan, so the edits wait for it.
+            self.add_paths_to_queue(
+                local, lambda added: self._give_edits(local, edits, added)
+            )
         if remote:
             self.show_error_dialog(
                 ngettext(
@@ -703,9 +702,103 @@ class VideoConverterApp(
                 ).format(files="\n".join(remote)),
             )
 
+    def _give_edits(self, paths, edits, added) -> None:
+        """Give queued ``paths`` the ``edits`` a player sent; bring up the queue
+        when something was ``added``."""
+        for path in paths if edits else ():
+            metadata = self.conversion_page.file_metadata.get(path)
+            if metadata is not None:
+                metadata.update(deepcopy(edits))
+        if edits:
+            self.conversion_page.update_queue_display()
+        if added:
+            # Also from the summary of a finished queue: nothing converts,
+            # or the files would not have been queued.
+            self.return_to_main_view()
+            # Files opened from another program bring the window up.
+            if getattr(self, "window", None):
+                self.window.present()
+
+    def _receive_job(self, command_line, job_path: str) -> None:
+        """Read the job off the main loop, then queue it or refuse it.
+
+        The command line stays open until then, so the player's process ends
+        with 0 for a queued job and 2 for a refused one.
+        """
+        self._open_command_lines.add(command_line)
+
+        def finish(status: int, message: str | None = None) -> bool:
+            if message:
+                command_line.printerr_literal(f"big-video-converter: {message}\n")
+                self.show_error_dialog(
+                    _("The Settings Sent by the Player Could Not Be Used"), message
+                )
+            command_line.set_exit_status(status)
+            command_line.done()
+            self._open_command_lines.discard(command_line)
+            return GLib.SOURCE_REMOVE
+
+        def queued(source: str, edits: dict) -> None:
+            if source not in self.conversion_queue:
+                finish(2, _("The video could not be added to the queue."))
+                return
+            self._give_edits([source], edits, True)
+            try:
+                os.unlink(job_path)
+            except OSError as error:
+                self.logger.warning("Could not delete the job file: %s", error)
+            finish(0)
+
+        def read() -> None:
+            try:
+                source, edits = load_job(job_path)
+            except JobError as error:
+                GLib.idle_add(finish, 2, str(error))
+                return
+            except Exception:  # an unforeseen failure must still answer the player
+                self.logger.exception("Could not read the job %s", job_path)
+                GLib.idle_add(finish, 2, _("The job file could not be read."))
+                return
+
+            def queue() -> bool:
+                if self.currently_converting:
+                    finish(
+                        2,
+                        _(
+                            "New videos can be added when the current conversions "
+                            "finish. Save the video in the player again then."
+                        ),
+                    )
+                else:
+                    self.add_paths_to_queue(
+                        [source],
+                        lambda _added: queued(source, edits),
+                        selected_files=True,
+                    )
+                return GLib.SOURCE_REMOVE
+
+            GLib.idle_add(queue)
+
+        threading.Thread(target=read, name="bvc-player-job", daemon=True).start()
+
     def do_command_line(self, command_line):
         args = command_line.get_arguments()
         options = command_line.get_options_dict().end().unpack()
+        if "job" in options:
+            self.activate()
+            if len(args) > 1 or "segments" in options or "source-hdr" in options:
+                message = _("A job file carries its video and edits alone.")
+                command_line.printerr_literal(f"big-video-converter: {message}\n")
+                self.show_error_dialog(
+                    _("The Settings Sent by the Player Could Not Be Used"), message
+                )
+                return 2
+            # A FILENAME option unpacks to the path's bytes and a final NUL.
+            job_path = os.fsdecode(bytes(options["job"]).rstrip(b"\0"))
+            if not os.path.isabs(job_path):
+                job_path = os.path.join(command_line.get_cwd() or "", job_path)
+            self._receive_job(command_line, job_path)
+            return 0
         segments = None
         source_hdr = options.get("source-hdr")
         try:
@@ -718,7 +811,7 @@ class VideoConverterApp(
         except ValueError as exc:
             # Refuse rather than queue the whole file as if no cuts were asked
             # for. Players start us detached, so stderr alone reaches nobody.
-            command_line.printerr(f"big-video-converter: {exc}\n")
+            command_line.printerr_literal(f"big-video-converter: {exc}\n")
             self.activate()
             self.show_error_dialog(
                 _("The Settings Sent by the Player Could Not Be Used"), str(exc)
@@ -802,4 +895,4 @@ def main():
 
 
 if __name__ == "__main__":
-    main()
+    sys.exit(main())

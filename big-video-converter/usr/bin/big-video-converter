@@ -74,7 +74,9 @@ Audio
   voice_only=1              with noise_reduction, audio only while a voice is heard;
                             voice_only_sensitivity 1 (keeps faint voices) to 5 (default 3)
   noise_gate=1              noise gate, gate_intensity 0..1 (default 0.5)
-  eq_enabled=1              equalizer, eq_bands = ten gains in dB, 31 Hz to 16 kHz
+  eq_enabled=1              equalizer, eq_bands = ten gains in dB, 31 Hz to 16 kHz,
+                            each band eq_octaves wide (default 1.5)
+  audio_delay=SECONDS       play the sound later, or earlier when negative, by up to 10 s
 
 Subtitles
   subtitle_extract=MODE     extract (default, .srt files beside the video), embedded, none
@@ -271,6 +273,14 @@ if [[ -n ${keyframe_interval:-} && ! $keyframe_interval =~ ^([1-9][0-9]?|0[.][1-
 fi
 if [[ -n $audio_channels && ! $audio_channels =~ ^([1-9]|[1-5][0-9]|6[0-4])$ ]]; then
 	echo "ERROR: Invalid audio channel count" >&2
+	exit 2
+fi
+if [[ -n ${eq_octaves:-} && ! $eq_octaves =~ ^([1-9]|0[.][0-9]*[1-9])([.][0-9]+)?$ ]]; then
+	echo "ERROR: Invalid equalizer band width (octaves): $eq_octaves" >&2
+	exit 2
+fi
+if [[ -n ${audio_delay:-} && ! $audio_delay =~ ^-?([0-9]([.][0-9]+)?|10([.]0+)?)$ ]]; then
+	echo "ERROR: Invalid audio delay (seconds from -10 to 10): $audio_delay" >&2
 	exit 2
 fi
 if [[ -n $eq_bands ]]; then
@@ -898,6 +908,20 @@ calc() {
 noise_audio_filter=""
 local_filters=()
 
+# audio_delay shifts the sound against the picture as a player's audio delay
+# does after a seek: the start of the sound becomes silence, or is skipped.
+# Joined cuts take it in each cut (set_video_filters), so each keeps its length.
+audio_delay_filter=""
+if [[ -n ${audio_delay:-} && ! $audio_delay =~ ^-?[0.]+$ ]]; then
+	if [[ $audio_delay == -* ]]; then
+		audio_delay_filter="atrim=start=${audio_delay#-},asetpts=PTS-STARTPTS"
+	else
+		audio_delay_filter="adelay=delays=$(calc "$audio_delay * 1000"):all=1"
+	fi
+	echo "Audio delay: ${audio_delay}s"
+	[[ ${#segment_inputs[@]} -gt 0 ]] || local_filters+=("$audio_delay_filter")
+fi
+
 if [[ $hpf_enabled == "1" ]]; then
 	: "${hpf_frequency:=80}"
 	local_filters+=("highpass=f=${hpf_frequency}:poles=2")
@@ -984,12 +1008,11 @@ if [[ $eq_enabled == "1" ]]; then
 	: "${eq_bands:=0,0,0,0,0,0,0,0,0,0}"
 	IFS=',' read -ra bands_arr <<<"$eq_bands"
 	eq_freqs=(31 63 125 250 500 1000 2000 4000 8000 16000)
-	eq_widths=(1.5 1.5 1.5 1.5 1.5 1.5 1.5 1.5 1.5 1.5)
 	eq_parts=()
 	for idx in "${!eq_freqs[@]}"; do
 		gain="${bands_arr[$idx]:-0}"
 		if [[ ! $gain =~ ^-?0*([.]0*)?$ ]]; then
-			eq_parts+=("equalizer=f=${eq_freqs[$idx]}:width_type=o:w=${eq_widths[$idx]}:g=${gain}")
+			eq_parts+=("equalizer=f=${eq_freqs[$idx]}:width_type=o:w=${eq_octaves:-1.5}:g=${gain}")
 		fi
 	done
 	if [[ ${#eq_parts[@]} -gt 0 ]]; then
@@ -1613,6 +1636,7 @@ set_video_filters() { # <video filter chain>
 		return
 	fi
 	local n i j k b blocks start end last length video="" audio="" video_in="" count=0
+	local cut_delay=${audio_delay_filter:+$audio_delay_filter,}
 	local -a cuts block audio_in=()
 	for n in "${!segment_cuts[@]}"; do
 		read -ra cuts <<<"${segment_cuts[$n]}"
@@ -1624,7 +1648,7 @@ set_video_filters() { # <video filter chain>
 			video_in+="[p$count][z$count]"
 			for j in "${!segment_audio[@]}"; do
 				i=${segment_audio[$j]}
-				audio+="[$n:$i]asetpts=PTS-STARTPTS,apad=whole_dur=${cuts[0]#*+}[q${count}_$i];"
+				audio+="[$n:$i]asetpts=PTS-STARTPTS,${cut_delay}apad=whole_dur=${cuts[0]#*+}${cut_delay:+,atrim=duration=${cuts[0]#*+}}[q${count}_$i];"
 				audio_in[j]+="[q${count}_$i]"
 			done
 			((count += 1))
@@ -1662,7 +1686,7 @@ set_video_filters() { # <video filter chain>
 				video_in+="[p$count][z$count]"
 				for j in "${!segment_audio[@]}"; do
 					i=${segment_audio[$j]}
-					audio+="[t${n}_${i}_${b}_$k]atrim=start=$start:duration=$length,asetpts=PTS-STARTPTS,apad=whole_dur=${length}[q${count}_$i];"
+					audio+="[t${n}_${i}_${b}_$k]atrim=start=$start:duration=$length,asetpts=PTS-STARTPTS,${cut_delay}apad=whole_dur=${length}${cut_delay:+,atrim=duration=$length}[q${count}_$i];"
 					audio_in[j]+="[q${count}_$i]"
 				done
 				((count += 1))

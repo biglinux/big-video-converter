@@ -21,10 +21,9 @@ import re
 import shlex
 import sys
 import tempfile
+import tomllib
 from dataclasses import dataclass, field
 from fractions import Fraction
-
-import tomllib
 
 _ = gettext.gettext
 

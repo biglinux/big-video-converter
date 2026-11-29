@@ -602,6 +602,13 @@ class ProgressPage:
         self._update_overall_progress()
         return row
 
+    def note_pending(self, file_path, text: str) -> bool:
+        """Say what a job does before its conversion starts."""
+        row = self.queue_items.get(file_path)
+        if row is not None and row.status == "pending":
+            row.status_label.set_text(text)
+        return GLib.SOURCE_REMOVE
+
     def finish_pending(
         self,
         file_path,

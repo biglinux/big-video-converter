@@ -15,12 +15,16 @@ import gettext
 import logging
 import math
 import os
+import shutil
 import signal
 import subprocess
 import threading
 from array import array
 from collections import OrderedDict, deque
+from io import BufferedReader
+from typing import cast
 
+from engine.ffmpeg_path import get_ffmpeg_executable
 from engine.media_validation import terminate_process_group
 
 _ = gettext.gettext
@@ -30,6 +34,8 @@ STEP = 0.01  # seconds per level: 480 samples at 48 kHz
 KEEP = 0.15  # seconds of each pause kept beside speech, so words do not collide
 PAUSE_LENGTHS = (0.5, 1.0, 2.0)
 DEFAULT_VOICE_SENSITIVITY = 3
+DENOISER = "dpdfnet-enhance"
+DENOISER_PACKAGE = "dpdfnet-native"
 
 LEVEL = b"lavfi.astats.Overall.Peak_level="
 # One peak level per 10 ms of the speech in mono audio, cleaned at the model's
@@ -102,6 +108,131 @@ def find_pauses(levels, min_pause):
     return pauses
 
 
+def measure_levels(
+    path,
+    audio_index,
+    sensitivity,
+    ffmpeg,
+    denoiser,
+    duration=0,
+    progress=None,
+    started=None,
+):
+    """The levels of audio track ``audio_index`` (0-based) of ``path``, heard at
+    voice ``sensitivity``.
+
+    ``progress`` takes the fraction of ``duration`` measured; ``started``
+    takes the process, whose group another thread may stop. Raises OSError
+    when the pipeline fails or is stopped.
+    """
+    decode = [
+        ffmpeg,
+        "-hide_banner",
+        "-nostdin",
+        "-v",
+        "error",
+        "-i",
+        path,
+        "-map",
+        f"0:a:{audio_index}",
+        "-vn",
+        "-sn",
+        "-dn",
+        "-ac",
+        "1",
+        "-ar",
+        "48000",
+        "-c:a",
+        "pcm_f32le",
+        "-f",
+        "f32le",
+        "pipe:1",
+    ]
+    env = os.environ | {
+        "DENOISER": denoiser,
+        "FFMPEG": ffmpeg,
+        "SENSITIVITY": str(sensitivity),
+    }
+    reader = LevelReader(duration, progress)
+    errors = deque(maxlen=16)  # the last 64 KiB of diagnostics
+    process = subprocess.Popen(
+        ["bash", "-o", "pipefail", "-c", PIPELINE, "bash", *decode],
+        stdin=subprocess.DEVNULL,
+        stdout=subprocess.PIPE,
+        stderr=subprocess.PIPE,
+        start_new_session=True,
+        env=env,
+    )
+    if started is not None:
+        started(process)
+    stdout = cast("BufferedReader", process.stdout)
+    stderr = cast("BufferedReader", process.stderr)
+    # The diagnostics are drained apart, so a chatty error cannot fill its
+    # pipe and stall the levels.
+    drain = threading.Thread(
+        target=lambda: errors.extend(iter(lambda: stderr.read1(4096), b""))
+    )
+    drain.start()
+    try:
+        for chunk in iter(lambda: stdout.read1(65536), b""):
+            reader.consume(chunk)
+        returncode = process.wait()
+    finally:
+        if process.poll() is None:
+            terminate_process_group(process, grace=1)
+        drain.join()
+        stdout.close()
+        stderr.close()
+    if returncode:
+        message = b"".join(errors)[-4096:].decode("utf-8", "replace").strip()
+        if any(text in message for text in OLD_DENOISER):
+            message = _("Update dpdfnet-native to find pauses.")
+        raise OSError(message or f"exit status {returncode}")
+    return reader.levels
+
+
+def pauses_in(path, min_pause, sensitivity, duration, cancel_event, progress):
+    """The pauses of the first audio track of ``path``, as Find Pauses finds
+    them at ``min_pause`` and ``sensitivity``; on a worker thread.
+
+    Setting ``cancel_event`` stops the measure, which then raises OSError.
+    """
+    denoiser = shutil.which(DENOISER)
+    if denoiser is None:
+        raise OSError(
+            _("Removing pauses needs the {package} package.").format(
+                package=DENOISER_PACKAGE
+            )
+        )
+    processes = []
+    measured = threading.Event()
+
+    def watch():
+        # A stalled pipeline reports no progress, so the cancel is watched apart.
+        while not measured.wait(0.2):
+            if cancel_event.is_set() and processes:
+                terminate_process_group(processes[0], grace=1)
+                return
+
+    watcher = threading.Thread(target=watch, name="video-pauses-cancel", daemon=True)
+    watcher.start()
+    try:
+        levels = measure_levels(
+            path,
+            0,
+            sensitivity,
+            get_ffmpeg_executable(),
+            denoiser,
+            duration,
+            progress,
+            processes.append,
+        )
+    finally:
+        measured.set()
+        watcher.join()
+    return find_pauses(levels, min_pause)
+
+
 class PauseFinder:
     """Measure one audio track at a time off the GTK thread; keep the last four.
 
@@ -159,94 +290,43 @@ class PauseFinder:
                 shown[0] = percent
                 self._deliver(generation, progress, fraction)
 
-        decode = [
-            ffmpeg,
-            "-hide_banner",
-            "-nostdin",
-            "-v",
-            "error",
-            "-i",
-            key[0],
-            "-map",
-            f"0:a:{key[-2]}",
-            "-vn",
-            "-sn",
-            "-dn",
-            "-ac",
-            "1",
-            "-ar",
-            "48000",
-            "-c:a",
-            "pcm_f32le",
-            "-f",
-            "f32le",
-            "pipe:1",
-        ]
-
-        env = os.environ | {
-            "DENOISER": denoiser,
-            "FFMPEG": ffmpeg,
-            "SENSITIVITY": str(key[-1]),
-        }
+        def started(process):
+            with self._lock:
+                if generation == self._generation:
+                    self._process = process
+                    return
+            terminate_process_group(process, grace=1)
 
         def work():
-            reader = LevelReader(duration, report)
-            errors = deque(maxlen=16)  # the last 64 KiB of diagnostics
             try:
-                with self._lock:
-                    if generation != self._generation:
-                        return
-                    process = self._process = subprocess.Popen(
-                        ["bash", "-o", "pipefail", "-c", PIPELINE, "bash", *decode],
-                        stdin=subprocess.DEVNULL,
-                        stdout=subprocess.PIPE,
-                        stderr=subprocess.PIPE,
-                        start_new_session=True,
-                        env=env,
-                    )
-                # The diagnostics are drained apart, so a chatty error cannot
-                # fill its pipe and stall the levels.
-                drain = threading.Thread(
-                    target=lambda: errors.extend(
-                        iter(lambda: process.stderr.read1(4096), b"")
-                    )
+                levels = measure_levels(
+                    key[0],
+                    key[-2],
+                    key[-1],
+                    ffmpeg,
+                    denoiser,
+                    duration,
+                    report,
+                    started,
                 )
-                drain.start()
-                try:
-                    for chunk in iter(lambda: process.stdout.read1(65536), b""):
-                        reader.consume(chunk)
-                    returncode = process.wait()
-                finally:
-                    if process.poll() is None:
-                        terminate_process_group(process, grace=1)
-                    drain.join()
-                    process.stdout.close()
-                    process.stderr.close()
-                with self._lock:
-                    current = generation == self._generation
-                    self._process = None
-                if not current:
-                    return
-                if returncode:
-                    message = (
-                        b"".join(errors)[-4096:].decode("utf-8", "replace").strip()
-                    )
-                    if any(text in message for text in OLD_DENOISER):
-                        message = _("Update dpdfnet-native to find pauses.")
-                    raise OSError(message or f"exit status {returncode}")
             except Exception as exc:  # any failure must end the busy state it reports
                 if not isinstance(exc, (OSError, ValueError)):
                     logger.exception("Pause analysis failed")
                 with self._lock:
-                    if self._process is not None and generation == self._generation:
+                    current = generation == self._generation
+                    if current:
                         self._process = None
-                self._deliver(generation, failed, str(exc))
+                if current:
+                    self._deliver(generation, failed, str(exc))
                 return
             with self._lock:
-                self._cache[key] = reader.levels
+                if generation != self._generation:
+                    return
+                self._process = None
+                self._cache[key] = levels
                 while len(self._cache) > self.CACHE_ENTRIES:
                     self._cache.popitem(last=False)
-            self._deliver(generation, done, key, reader.levels)
+            self._deliver(generation, done, key, levels)
 
         self._thread = threading.Thread(target=work, name="video-pauses", daemon=True)
         self._thread.start()
