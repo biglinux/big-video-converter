@@ -53,6 +53,16 @@ DEFAULT_METADATA = {
     # How to read the source's colors when its file does not say (see the
     # script's source_hdr): "auto" trusts the file.
     "source_hdr": "auto",
+    # Edits only a player's job makes (engine/player_job.py): mpv's gamma step
+    # over 100, a color temperature in Kelvin, named effects with their
+    # levels, ten equalizer gains in dB, the sound's delay in seconds and the
+    # pauses to find and remove.
+    "gamma": 0.0,
+    "temperature": None,
+    "effects": [],
+    "equalizer": None,
+    "audio_delay": 0.0,
+    "remove_pauses": None,
     # What the marked segments are: "join" and "split" keep them, "remove"
     # keeps the rest of the video, which needs its probed length.
     "output_mode": "join",

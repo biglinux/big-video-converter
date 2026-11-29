@@ -47,6 +47,21 @@ SHARPEN_FILTERS = {
     "medium": "cas=strength=0.6:planes=1",
     "strong": "cas=strength=0.9:planes=1",
 }
+# The effects a player's job names (docs/player-job.md), each with the range
+# of its level, or None for an effect without one.
+PLAYER_EFFECT_LEVELS = {
+    "monochrome": None,
+    "vignette": None,
+    "vintage": None,
+    "cross_process": None,
+    "color_negative": None,
+    "mosaic": (4, 64),
+    "blur": (1, 20),
+    "motion_trail": (0.80, 0.99),
+    "reduce_grain": (1, 8),
+    "sharpness": (10, 100),
+    "smooth_gradients": None,
+}
 LUT_SUFFIXES = (".cube", ".3dl")
 SHADER_SUFFIXES = (".hook", ".glsl")
 

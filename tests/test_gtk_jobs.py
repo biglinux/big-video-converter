@@ -497,3 +497,84 @@ def test_player_cuts_reach_a_new_file(app, media, monkeypatch, tmp_path):
     ]
     assert metadata["source_hdr"] == "pq"
     app.clear_queue()
+
+
+def _job_line(job_path):
+    from gi.repository import Gio
+
+    return Gio.ApplicationCommandLine(
+        arguments=GLib.Variant("aay", [b"big-video-converter\0"]),
+        options=GLib.Variant(
+            "a{sv}", {"job": GLib.Variant("ay", str(job_path).encode() + b"\0")}
+        ),
+    )
+
+
+def test_player_job_is_queued_then_deleted(app, media, monkeypatch, tmp_path):
+    import json
+    import shutil
+
+    video = tmp_path / "edited.mp4"
+    shutil.copyfile(media["video"], video)
+    job_path = tmp_path / "job.json"
+    job = {
+        "version": 1,
+        "source": {"path": str(video), "size": video.stat().st_size, "duration": 3.0},
+        "ranges": [{"start": 0.5, "end": 2.0}],
+        "ranges_mode": "keep",
+        "adjust": {"picture": {"brightness": 20, "hue": -50}, "rotation": 270},
+    }
+    job_path.write_text(json.dumps(job), encoding="utf-8")
+    monkeypatch.setattr(app, "activate", lambda: None)
+    app.clear_queue()
+    # The summary of a finished queue gives way to the queue with the job.
+    app.show_progress_page()
+    line = _job_line(job_path)
+    assert app.do_command_line(line) == 0
+    pump_until(lambda: not job_path.exists())
+    assert line.get_exit_status() == 0
+    assert list(app.conversion_queue) == [str(video)]
+    assert app.main_stack.get_visible_child_name() == "main_view"
+    metadata = app.conversion_page.file_metadata[str(video)]
+    assert metadata["trim_segments"] == [{"start": 0.5, "end": 2.0}]
+    assert (metadata["brightness"], metadata["hue"]) == (0.2, -0.5)
+    assert metadata["rotation"] == 270
+    app.clear_queue()
+
+
+def test_refused_job_answers_two_and_stays(app, media, monkeypatch, tmp_path):
+    import json
+
+    job_path = tmp_path / "job.json"
+    job = {
+        "version": 1,
+        "source": {"path": str(media["video"]), "size": 1, "duration": 3.0},
+        "ranges": [],
+        "ranges_mode": "keep",
+        "adjust": {},
+    }
+    job_path.write_text(json.dumps(job), encoding="utf-8")
+    errors = []
+    monkeypatch.setattr(app, "show_error_dialog", lambda *args: errors.append(args))
+    monkeypatch.setattr(app, "activate", lambda: None)
+    app.clear_queue()
+    line = _job_line(job_path)
+    assert app.do_command_line(line) == 0
+    pump_until(lambda: errors)
+    assert line.get_exit_status() == 2
+    assert "changed after the player saved" in errors[0][1]
+    assert job_path.exists() and not app.conversion_queue
+
+
+def test_bad_player_cuts_refused_with_dialog(app, monkeypatch):
+    from gi.repository import Gio
+
+    line = Gio.ApplicationCommandLine(
+        arguments=GLib.Variant("aay", [b"big-video-converter\0"]),
+        options=GLib.Variant("a{sv}", {"segments": GLib.Variant("s", "3-1")}),
+    )
+    errors = []
+    monkeypatch.setattr(app, "show_error_dialog", lambda *args: errors.append(args))
+    monkeypatch.setattr(app, "activate", lambda: None)
+    assert app.do_command_line(line) == 2
+    assert len(errors) == 1
