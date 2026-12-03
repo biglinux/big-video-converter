@@ -5,10 +5,11 @@ FFmpeg custom flags, preview rendering, profile export/import and reset.
 
 import gettext
 import logging
-import os
 
 import gi
 
+from ui.illustrated_card import card_box, illustrated_card, illustrated_row
+from ui.mirrored_controls import copy_choices, mirror_selected, mirror_text
 from ui.signal_connections import SignalConnections
 
 gi.require_version("Gtk", "4.0")
@@ -18,82 +19,6 @@ from gi.repository import Adw, Gio, GLib, Gtk
 logger = logging.getLogger(__name__)
 
 _ = gettext.gettext
-
-_ILLUSTRATIONS_DIR = os.path.join(
-    os.path.dirname(os.path.dirname(os.path.abspath(__file__))),
-    "icons",
-    "illustrations",
-)
-
-
-def _load_svg(filename: str, size: int = 92) -> Gtk.Picture:
-    path = os.path.join(_ILLUSTRATIONS_DIR, filename)
-    pic = Gtk.Picture.new_for_filename(path)
-    pic.set_size_request(size, int(size * 80 / 120))
-    pic.set_can_shrink(True)
-    pic.set_content_fit(Gtk.ContentFit.CONTAIN)
-    return pic
-
-
-def _make_card(svg: str, title: str, description: str, control: Gtk.Widget) -> Gtk.Box:
-    card = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=0)
-    card.add_css_class("card")
-    card.set_margin_bottom(12)
-
-    row = Gtk.Box(orientation=Gtk.Orientation.HORIZONTAL, spacing=16)
-    row.set_margin_top(16)
-    row.set_margin_bottom(16)
-    row.set_margin_start(16)
-    row.set_margin_end(16)
-
-    picture = _load_svg(svg)
-    picture.set_valign(Gtk.Align.CENTER)
-    row.append(picture)
-
-    text_box = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=4)
-    text_box.set_hexpand(True)
-    text_box.set_valign(Gtk.Align.CENTER)
-
-    lbl = Gtk.Label(label=title)
-    lbl.add_css_class("heading")
-    lbl.set_halign(Gtk.Align.START)
-    lbl.set_wrap(True)
-    text_box.append(lbl)
-
-    desc = Gtk.Label(label=description)
-    desc.set_wrap(True)
-    desc.set_xalign(0)
-    desc.add_css_class("dim-label")
-    text_box.append(desc)
-
-    row.append(text_box)
-
-    control.set_valign(Gtk.Align.CENTER)
-    row.append(control)
-
-    card.append(row)
-    return card
-
-
-def _make_combo_sync(source, dropdown, connections):
-    def _on_dropdown(dd, _p):
-        if source.get_selected() != dd.get_selected():
-            source.set_selected(dd.get_selected())
-
-    def _on_source(row, _p):
-        if dropdown.get_selected() != row.get_selected():
-            dropdown.set_selected(row.get_selected())
-
-    dropdown.connect("notify::selected", _on_dropdown)
-    connections.connect(source, "notify::selected", _on_source)
-
-
-def _clone_model(source_combo):
-    model = source_combo.get_model()
-    items = Gtk.StringList()
-    for i in range(model.get_n_items()):
-        items.append(model.get_string(i))
-    return items
 
 
 def show_extra_dialog(parent_window, app) -> None:
@@ -135,60 +60,23 @@ def show_extra_dialog(parent_window, app) -> None:
     ffmpeg_entry.set_text(app.settings_page.options_entry.get_text())
     ffmpeg_entry.set_placeholder_text(_("e.g.: -ss 60 -t 30"))
 
-    def _on_ffmpeg_changed(entry):
-        text = entry.get_text()
-        if app.settings_page.options_entry.get_text() != text:
-            app.settings_page.options_entry.set_text(text)
+    mirror_text(app.settings_page.options_entry, ffmpeg_entry, connections)
 
-    ffmpeg_entry.connect("changed", lambda e: _on_ffmpeg_changed(e))
-
-    # Sync back from settings_page entry
-    def _on_source_changed(row):
-        text = row.get_text()
-        if ffmpeg_entry.get_text() != text:
-            ffmpeg_entry.set_text(text)
-
-    connections.connect(
-        app.settings_page.options_entry, "changed", lambda w: _on_source_changed(w)
-    )
-
-    ffmpeg_card = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=0)
-    ffmpeg_card.add_css_class("card")
-    ffmpeg_card.set_margin_bottom(12)
-
-    ffmpeg_header = Gtk.Box(orientation=Gtk.Orientation.HORIZONTAL, spacing=16)
-    ffmpeg_header.set_margin_top(16)
-    ffmpeg_header.set_margin_start(16)
-    ffmpeg_header.set_margin_end(16)
-    ffmpeg_header.set_margin_bottom(8)
-
-    ffmpeg_pic = _load_svg("ffmpeg_flags.svg")
-    ffmpeg_pic.set_valign(Gtk.Align.CENTER)
-    ffmpeg_header.append(ffmpeg_pic)
-
-    ffmpeg_text = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=4)
-    ffmpeg_text.set_hexpand(True)
-    ffmpeg_text.set_valign(Gtk.Align.CENTER)
-
-    ffmpeg_lbl = Gtk.Label(label=_("Additional FFmpeg Options"))
-    ffmpeg_lbl.add_css_class("heading")
-    ffmpeg_lbl.set_halign(Gtk.Align.START)
-    ffmpeg_lbl.set_wrap(True)
-    ffmpeg_text.append(ffmpeg_lbl)
-
-    ffmpeg_desc = Gtk.Label(
-        label=_(
-            "Custom flags passed directly to FFmpeg. "
-            "Example: '-ss 60 -t 30' to convert only 30 seconds starting at 1 minute."
+    ffmpeg_title = _("Additional FFmpeg Options")
+    ffmpeg_entry.update_property([Gtk.AccessibleProperty.LABEL], [ffmpeg_title])
+    ffmpeg_card = card_box()
+    ffmpeg_card.append(
+        illustrated_row(
+            "ffmpeg_flags.svg",
+            ffmpeg_title,
+            _(
+                "Custom flags passed directly to FFmpeg. "
+                "Example: '-ss 60 -t 30' to convert only 30 seconds starting at 1 minute."
+            ),
+            None,
+            margin_bottom=8,
         )
     )
-    ffmpeg_desc.set_wrap(True)
-    ffmpeg_desc.set_xalign(0)
-    ffmpeg_desc.add_css_class("dim-label")
-    ffmpeg_text.append(ffmpeg_desc)
-
-    ffmpeg_header.append(ffmpeg_text)
-    ffmpeg_card.append(ffmpeg_header)
 
     ffmpeg_entry.set_margin_start(16)
     ffmpeg_entry.set_margin_end(16)
@@ -198,11 +86,11 @@ def show_extra_dialog(parent_window, app) -> None:
     content.append(ffmpeg_card)
 
     # Video Preview Rendering
-    render_dd = Gtk.DropDown(model=_clone_model(app.settings_page.render_mode_combo))
+    render_dd = Gtk.DropDown(model=copy_choices(app.settings_page.render_mode_combo))
     render_dd.set_selected(app.settings_page.render_mode_combo.get_selected())
-    _make_combo_sync(app.settings_page.render_mode_combo, render_dd, connections)
+    mirror_selected(app.settings_page.render_mode_combo, render_dd, connections)
     content.append(
-        _make_card(
+        illustrated_card(
             "render_mode.svg",
             _("Video Preview Rendering"),
             _(
@@ -239,7 +127,7 @@ def show_extra_dialog(parent_window, app) -> None:
     connections.connect(import_btn, "clicked", _on_import)
 
     content.append(
-        _make_card(
+        illustrated_card(
             "preset_speed.svg",
             _("Export / Import Profile"),
             _(
@@ -261,7 +149,7 @@ def show_extra_dialog(parent_window, app) -> None:
     reset_btn.connect("clicked", _on_reset)
 
     content.append(
-        _make_card(
+        illustrated_card(
             "reset_settings.svg",
             _("Reset All Settings"),
             _("Restore all options to their default values. This cannot be undone."),

@@ -10,6 +10,8 @@ import sys
 
 import gi
 
+from ui.illustrated_card import illustrated_card
+from ui.mirrored_controls import copy_choices, mirror_active, mirror_selected
 from ui.signal_connections import SignalConnections
 
 gi.require_version("Gtk", "4.0")
@@ -23,99 +25,6 @@ if _parent not in sys.path:
 import constants
 
 _ = gettext.gettext
-
-_ILLUSTRATIONS_DIR = os.path.join(
-    os.path.dirname(os.path.dirname(os.path.abspath(__file__))),
-    "icons",
-    "illustrations",
-)
-
-
-def _load_svg(filename: str, size: int = 92) -> Gtk.Picture:
-    path = os.path.join(_ILLUSTRATIONS_DIR, filename)
-    pic = Gtk.Picture.new_for_filename(path)
-    pic.set_size_request(size, int(size * 80 / 120))
-    pic.set_can_shrink(True)
-    pic.set_content_fit(Gtk.ContentFit.CONTAIN)
-    return pic
-
-
-def _make_card(svg: str, title: str, description: str, control: Gtk.Widget) -> Gtk.Box:
-    card = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=0)
-    card.add_css_class("card")
-    card.set_margin_bottom(12)
-
-    row = Gtk.Box(orientation=Gtk.Orientation.HORIZONTAL, spacing=16)
-    row.set_margin_top(16)
-    row.set_margin_bottom(16)
-    row.set_margin_start(16)
-    row.set_margin_end(16)
-
-    picture = _load_svg(svg)
-    picture.set_valign(Gtk.Align.CENTER)
-    row.append(picture)
-
-    text_box = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=4)
-    text_box.set_hexpand(True)
-    text_box.set_valign(Gtk.Align.CENTER)
-
-    lbl = Gtk.Label(label=title)
-    lbl.add_css_class("heading")
-    lbl.set_halign(Gtk.Align.START)
-    lbl.set_wrap(True)
-    text_box.append(lbl)
-
-    desc = Gtk.Label(label=description)
-    desc.set_wrap(True)
-    desc.set_xalign(0)
-    desc.add_css_class("dim-label")
-    text_box.append(desc)
-
-    row.append(text_box)
-
-    control.set_valign(Gtk.Align.CENTER)
-    row.append(control)
-
-    card.append(row)
-    return card
-
-
-def _make_combo_sync(source, dropdown, connections):
-    """Bidirectional sync between a ComboRow (data holder) and DropDown (dialog)."""
-
-    def _on_dropdown(dd, _p):
-        if source.get_selected() != dd.get_selected():
-            source.set_selected(dd.get_selected())
-
-    def _on_source(row, _p):
-        if dropdown.get_selected() != row.get_selected():
-            dropdown.set_selected(row.get_selected())
-
-    dropdown.connect("notify::selected", _on_dropdown)
-    connections.connect(source, "notify::selected", _on_source)
-
-
-def _make_switch_sync(source, toggle, connections):
-    """Bidirectional sync between a SwitchRow (data holder) and Switch (dialog)."""
-
-    def _on_toggle(sw, _p):
-        if source.get_active() != sw.get_active():
-            source.set_active(sw.get_active())
-
-    def _on_source(row, _p):
-        if toggle.get_active() != row.get_active():
-            toggle.set_active(row.get_active())
-
-    toggle.connect("notify::active", _on_toggle)
-    connections.connect(source, "notify::active", _on_source)
-
-
-def _clone_model(source_combo):
-    model = source_combo.get_model()
-    items = Gtk.StringList()
-    for i in range(model.get_n_items()):
-        items.append(model.get_string(i))
-    return items
 
 
 def show_video_encoding_dialog(parent_window, app) -> None:
@@ -152,11 +61,11 @@ def show_video_encoding_dialog(parent_window, app) -> None:
     content.append(intro)
 
     # Output Format
-    fmt_dd = Gtk.DropDown(model=_clone_model(app.output_format_combo))
+    fmt_dd = Gtk.DropDown(model=copy_choices(app.output_format_combo))
     fmt_dd.set_selected(app.output_format_combo.get_selected())
-    _make_combo_sync(app.output_format_combo, fmt_dd, connections)
+    mirror_selected(app.output_format_combo, fmt_dd, connections)
     content.append(
-        _make_card(
+        illustrated_card(
             "output_format.svg",
             _("Output Format"),
             _(
@@ -168,11 +77,11 @@ def show_video_encoding_dialog(parent_window, app) -> None:
     )
 
     # Video Codec
-    codec_dd = Gtk.DropDown(model=_clone_model(app.video_codec_combo))
+    codec_dd = Gtk.DropDown(model=copy_choices(app.video_codec_combo))
     codec_dd.set_selected(app.video_codec_combo.get_selected())
-    _make_combo_sync(app.video_codec_combo, codec_dd, connections)
+    mirror_selected(app.video_codec_combo, codec_dd, connections)
     content.append(
-        _make_card(
+        illustrated_card(
             "codec_h264.svg",
             _("Video Codec"),
             _(
@@ -186,9 +95,9 @@ def show_video_encoding_dialog(parent_window, app) -> None:
     # H.265 for 4K
     uhd_toggle = Gtk.Switch()
     uhd_toggle.set_active(app.settings_page.uhd_h265_check.get_active())
-    _make_switch_sync(app.settings_page.uhd_h265_check, uhd_toggle, connections)
+    mirror_active(app.settings_page.uhd_h265_check, uhd_toggle, connections)
     content.append(
-        _make_card(
+        illustrated_card(
             "codec_h264.svg",
             _("Switch 4K H.264 Output to H.265 Automatically"),
             _(
@@ -200,11 +109,11 @@ def show_video_encoding_dialog(parent_window, app) -> None:
     )
 
     # Image Quality
-    quality_dd = Gtk.DropDown(model=_clone_model(app.video_quality_combo))
+    quality_dd = Gtk.DropDown(model=copy_choices(app.video_quality_combo))
     quality_dd.set_selected(app.video_quality_combo.get_selected())
-    _make_combo_sync(app.video_quality_combo, quality_dd, connections)
+    mirror_selected(app.video_quality_combo, quality_dd, connections)
     content.append(
-        _make_card(
+        illustrated_card(
             "image_quality.svg",
             _("Image Quality"),
             _(
@@ -216,11 +125,11 @@ def show_video_encoding_dialog(parent_window, app) -> None:
     )
 
     # Output Resolution
-    res_dd = Gtk.DropDown(model=_clone_model(app.settings_page.video_resolution_combo))
+    res_dd = Gtk.DropDown(model=copy_choices(app.settings_page.video_resolution_combo))
     res_dd.set_selected(app.settings_page.video_resolution_combo.get_selected())
-    _make_combo_sync(app.settings_page.video_resolution_combo, res_dd, connections)
+    mirror_selected(app.settings_page.video_resolution_combo, res_dd, connections)
     content.append(
-        _make_card(
+        illustrated_card(
             "resolution.svg",
             _("Output Resolution"),
             _(
@@ -267,11 +176,11 @@ def show_video_encoding_dialog(parent_window, app) -> None:
     res_dd.connect("notify::selected", _on_res_changed)
 
     # Frame Rate
-    fps_dd = Gtk.DropDown(model=_clone_model(app.settings_page.video_fps_combo))
+    fps_dd = Gtk.DropDown(model=copy_choices(app.settings_page.video_fps_combo))
     fps_dd.set_selected(app.settings_page.video_fps_combo.get_selected())
-    _make_combo_sync(app.settings_page.video_fps_combo, fps_dd, connections)
+    mirror_selected(app.settings_page.video_fps_combo, fps_dd, connections)
     content.append(
-        _make_card(
+        illustrated_card(
             "frame_rate.svg",
             _("Frame Rate"),
             _(
@@ -284,11 +193,11 @@ def show_video_encoding_dialog(parent_window, app) -> None:
     )
 
     # Conversion Speed (Preset)
-    preset_dd = Gtk.DropDown(model=_clone_model(app.settings_page.preset_combo))
+    preset_dd = Gtk.DropDown(model=copy_choices(app.settings_page.preset_combo))
     preset_dd.set_selected(app.settings_page.preset_combo.get_selected())
-    _make_combo_sync(app.settings_page.preset_combo, preset_dd, connections)
+    mirror_selected(app.settings_page.preset_combo, preset_dd, connections)
     content.append(
-        _make_card(
+        illustrated_card(
             "preset_speed.svg",
             _("Conversion Speed"),
             _(
@@ -300,11 +209,11 @@ def show_video_encoding_dialog(parent_window, app) -> None:
     )
 
     # GPU Acceleration
-    gpu_dd = Gtk.DropDown(model=_clone_model(app.gpu_combo))
+    gpu_dd = Gtk.DropDown(model=copy_choices(app.gpu_combo))
     gpu_dd.set_selected(app.gpu_combo.get_selected())
-    _make_combo_sync(app.gpu_combo, gpu_dd, connections)
+    mirror_selected(app.gpu_combo, gpu_dd, connections)
     content.append(
-        _make_card(
+        illustrated_card(
             "gpu_accel.svg",
             _("GPU Acceleration"),
             _(
@@ -317,11 +226,11 @@ def show_video_encoding_dialog(parent_window, app) -> None:
 
     # GPU Device (only when multiple GPUs)
     if len(app.detected_gpus) > 1:
-        gpu_dev_dd = Gtk.DropDown(model=_clone_model(app.gpu_device_combo))
+        gpu_dev_dd = Gtk.DropDown(model=copy_choices(app.gpu_device_combo))
         gpu_dev_dd.set_selected(app.gpu_device_combo.get_selected())
-        _make_combo_sync(app.gpu_device_combo, gpu_dev_dd, connections)
+        mirror_selected(app.gpu_device_combo, gpu_dev_dd, connections)
         content.append(
-            _make_card(
+            illustrated_card(
                 "gpu_accel.svg",
                 _("GPU Device"),
                 _(
@@ -335,11 +244,9 @@ def show_video_encoding_dialog(parent_window, app) -> None:
     # Software Decode
     sw_decode_toggle = Gtk.Switch()
     sw_decode_toggle.set_active(app.settings_page.gpu_partial_check.get_active())
-    _make_switch_sync(
-        app.settings_page.gpu_partial_check, sw_decode_toggle, connections
-    )
+    mirror_active(app.settings_page.gpu_partial_check, sw_decode_toggle, connections)
     content.append(
-        _make_card(
+        illustrated_card(
             "sw_decode.svg",
             _("Decode Using Software"),
             _(
