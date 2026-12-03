@@ -40,7 +40,10 @@ def illustrated_row(
     row.set_margin_start(16)
     row.set_margin_end(16)
 
-    picture = Gtk.Picture.new_for_filename(os.path.join(_ILLUSTRATIONS_DIR, svg))
+    # Decorative: the title and description say what it shows. Given at
+    # construction, since set_accessible_role() would change every Gtk.Picture.
+    picture = Gtk.Picture(accessible_role=Gtk.AccessibleRole.PRESENTATION)
+    picture.set_filename(os.path.join(_ILLUSTRATIONS_DIR, svg))
     picture.set_size_request(92, 92 * 80 // 120)
     picture.set_can_shrink(True)
     picture.set_content_fit(Gtk.ContentFit.CONTAIN)
@@ -73,8 +76,19 @@ def illustrated_row(
             [Gtk.AccessibleRelation.LABELLED_BY],
             [Gtk.AccessibleList.new_from_list([title_label])],
         )
+        if isinstance(control, Gtk.DropDown):
+            # The relation replaced the one through which the dropdown read
+            # out its choice; the choice is its description now.
+            control.connect("notify::selected", _describe_choice)
+            _describe_choice(control)
         row.append(control)
     return row
+
+
+def _describe_choice(dropdown: Gtk.DropDown, _pspec=None) -> None:
+    item = dropdown.get_selected_item()
+    text = item.get_string() if isinstance(item, Gtk.StringObject) else ""
+    dropdown.update_property([Gtk.AccessibleProperty.DESCRIPTION], [text])
 
 
 def illustrated_card(
