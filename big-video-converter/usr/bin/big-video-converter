@@ -275,7 +275,7 @@ if [[ -n $audio_channels && ! $audio_channels =~ ^([1-9]|[1-5][0-9]|6[0-4])$ ]];
 	echo "ERROR: Invalid audio channel count" >&2
 	exit 2
 fi
-if [[ -n ${eq_octaves:-} && ! $eq_octaves =~ ^([1-9]|0[.][0-9]*[1-9])([.][0-9]+)?$ ]]; then
+if [[ -n ${eq_octaves:-} && ! $eq_octaves =~ ^([1-9]([.][0-9]+)?|0[.][0-9]*[1-9][0-9]*)$ ]]; then
 	echo "ERROR: Invalid equalizer band width (octaves): $eq_octaves" >&2
 	exit 2
 fi
@@ -917,6 +917,14 @@ if [[ -n ${audio_delay:-} && ! $audio_delay =~ ^-?[0.]+$ ]]; then
 		audio_delay_filter="atrim=start=${audio_delay#-},asetpts=PTS-STARTPTS"
 	else
 		audio_delay_filter="adelay=delays=$(calc "$audio_delay * 1000"):all=1"
+		# Over the whole file the added silence would make the sound outlast
+		# the picture; a cut is trimmed to its own length instead.
+		if [[ ${#segment_inputs[@]} -eq 0 ]]; then
+			seconds=$("$ffprobe_executable" -v error -show_entries format=duration -of csv=p=0 "$input_file" 2>/dev/null)
+			if [[ $seconds =~ ^[0-9]+([.][0-9]+)?$ ]]; then
+				audio_delay_filter+=",atrim=duration=$seconds"
+			fi
+		fi
 	fi
 	echo "Audio delay: ${audio_delay}s"
 	[[ ${#segment_inputs[@]} -gt 0 ]] || local_filters+=("$audio_delay_filter")

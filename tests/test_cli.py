@@ -1048,6 +1048,9 @@ def test_audio_delay_moves_sound_per_cut(tmp_path, run_cli, delay, segments):
         assert beep - flash == pytest.approx(float(delay), abs=0.06)
     if segments:
         assert _audio_seconds(out) == pytest.approx(2.96, abs=0.05)
+    elif float(delay) > 0:
+        # Moved later, the sound still ends with the source's six seconds.
+        assert _audio_seconds(out) == pytest.approx(6.0, abs=0.06)
 
 
 def test_player_equalizer_band_width(media, tmp_path, run_cli):
