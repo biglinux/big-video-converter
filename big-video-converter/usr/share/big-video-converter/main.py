@@ -174,6 +174,8 @@ class VideoConverterApp(
         self.conversions_lock = threading.Lock()
         # Command lines of jobs still being read, answered when they settle.
         self._open_command_lines = set()
+        # A job the first instance refused, for main() to exit with.
+        self.job_exit_status = 0
 
         self._setup_actions()
 
@@ -705,19 +707,20 @@ class VideoConverterApp(
     def _give_edits(self, paths, edits, added) -> None:
         """Give queued ``paths`` the ``edits`` a player sent; bring up the queue
         when something was ``added``."""
+        if added or edits:
+            # First: leaving the editor saves its own state for the file it
+            # shows, which would overwrite the edits. Also from the summary of
+            # a finished queue: nothing converts, or nothing would be queued.
+            self.return_to_main_view()
         for path in paths if edits else ():
             metadata = self.conversion_page.file_metadata.get(path)
             if metadata is not None:
                 metadata.update(deepcopy(edits))
         if edits:
             self.conversion_page.update_queue_display()
-        if added:
-            # Also from the summary of a finished queue: nothing converts,
-            # or the files would not have been queued.
-            self.return_to_main_view()
-            # Files opened from another program bring the window up.
-            if getattr(self, "window", None):
-                self.window.present()
+        # Files opened from another program bring the window up.
+        if added and getattr(self, "window", None):
+            self.window.present()
 
     def _receive_job(self, command_line, job_path: str) -> None:
         """Read the job off the main loop, then queue it or refuse it.
@@ -734,6 +737,10 @@ class VideoConverterApp(
                     _("The Settings Sent by the Player Could Not Be Used"), message
                 )
             command_line.set_exit_status(status)
+            # GLib exits 0 for a first instance whose window opened; main()
+            # returns this instead.
+            if status and not command_line.get_is_remote():
+                self.job_exit_status = status
             command_line.done()
             self._open_command_lines.discard(command_line)
             return GLib.SOURCE_REMOVE
@@ -774,6 +781,7 @@ class VideoConverterApp(
                         [source],
                         lambda _added: queued(source, edits),
                         selected_files=True,
+                        on_failure=lambda: finish(2),
                     )
                 return GLib.SOURCE_REMOVE
 
@@ -792,6 +800,8 @@ class VideoConverterApp(
                 self.show_error_dialog(
                     _("The Settings Sent by the Player Could Not Be Used"), message
                 )
+                if not command_line.get_is_remote():
+                    self.job_exit_status = 2
                 return 2
             # A FILENAME option unpacks to the path's bytes and a final NUL.
             job_path = os.fsdecode(bytes(options["job"]).rstrip(b"\0"))
@@ -891,7 +901,7 @@ def main():
     )
 
     app = VideoConverterApp()
-    return app.run(sys.argv)
+    return app.run(sys.argv) or app.job_exit_status
 
 
 if __name__ == "__main__":

@@ -58,9 +58,18 @@ class FileIntakeMixin:
         ext = os.path.splitext(file_path)[1].lower()
         return ext in VIDEO_FILE_EXTENSIONS
 
-    def add_paths_to_queue(self, paths, on_complete=None, *, selected_files=False):
-        """Enumerate storage off-thread, then publish one batch on the GTK thread."""
+    def add_paths_to_queue(
+        self, paths, on_complete=None, *, selected_files=False, on_failure=None
+    ):
+        """Enumerate storage off-thread, then publish one batch on the GTK thread.
+
+        ``on_failure`` runs instead of ``on_complete`` when nothing reaches the
+        queue: the app is quitting, or reading or saving failed, which the
+        error dialog already explains.
+        """
         if getattr(self, "_quitting", False):
+            if on_failure is not None:
+                on_failure()
             return
         self._pending_imports = getattr(self, "_pending_imports", 0) + 1
         self.header_bar.set_buttons_sensitive(False)
@@ -68,12 +77,16 @@ class FileIntakeMixin:
         def finish(files, error, skipped):
             self._pending_imports -= 1
             if getattr(self, "_quitting", False):
+                if on_failure is not None:
+                    on_failure()
                 return False
             try:
                 with self.settings_store.batch_update():
                     added = self.add_files_to_queue(files)
                 if error is not None:
                     self.show_error_dialog(str(error))
+                    if on_failure is not None:
+                        on_failure()
                 else:
                     if skipped:
                         self.show_info_dialog(
@@ -88,6 +101,8 @@ class FileIntakeMixin:
                         on_complete(added)
             except OSError as persistence_error:
                 self.show_error_dialog(str(persistence_error))
+                if on_failure is not None:
+                    on_failure()
             finally:
                 self.header_bar.set_buttons_sensitive(
                     not self._pending_imports and not self.active_conversions

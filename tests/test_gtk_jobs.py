@@ -564,6 +564,36 @@ def test_refused_job_answers_two_and_stays(app, media, monkeypatch, tmp_path):
     assert line.get_exit_status() == 2
     assert "changed after the player saved" in errors[0][1]
     assert job_path.exists() and not app.conversion_queue
+    # A first instance exits 0 once its window opened; main() returns this.
+    assert app.job_exit_status == 2
+    app.job_exit_status = 0
+
+
+def test_job_answers_when_nothing_is_queued(app, media, monkeypatch, tmp_path):
+    import json
+    import shutil
+
+    video = tmp_path / "late.mp4"
+    shutil.copyfile(media["video"], video)
+    job_path = tmp_path / "job.json"
+    job = {
+        "version": 1,
+        "source": {"path": str(video), "size": video.stat().st_size, "duration": 3.0},
+        "ranges": [],
+        "ranges_mode": "keep",
+        "adjust": {},
+    }
+    job_path.write_text(json.dumps(job), encoding="utf-8")
+    monkeypatch.setattr(app, "activate", lambda: None)
+    # The app is quitting by the time the job's video would be queued.
+    monkeypatch.setattr(app, "_quitting", True, raising=False)
+    app.clear_queue()
+    line = _job_line(job_path)
+    app.do_command_line(line)
+    pump_until(lambda: line not in app._open_command_lines)
+    assert line.get_exit_status() == 2
+    assert job_path.exists() and not app.conversion_queue
+    app.job_exit_status = 0
 
 
 def test_bad_player_cuts_refused_with_dialog(app, monkeypatch):
