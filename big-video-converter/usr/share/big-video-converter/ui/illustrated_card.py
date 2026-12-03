@@ -77,8 +77,8 @@ def illustrated_row(
             [Gtk.AccessibleList.new_from_list([title_label])],
         )
         if isinstance(control, Gtk.DropDown):
-            # The relation replaced the one through which the dropdown read
-            # out its choice; the choice is its description now.
+            # The title's relation hides the dropdown's own, which reads out
+            # the selected item, so the item is its description.
             control.connect("notify::selected", _describe_choice)
             _describe_choice(control)
         row.append(control)
