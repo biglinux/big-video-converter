@@ -826,9 +826,85 @@ msgstr "视频时长未知，因此无法删除片段。请在编辑器中打开
 msgid "The segments to remove cover the whole video: nothing would be left."
 msgstr "要删除的片段覆盖了整个视频：将不剩任何内容。"
 
+#: usr/share/big-video-converter/engine/job_options.py
+msgid "The length of the video is unknown, so its pauses cannot be removed."
+msgstr ""
+
+#: usr/share/big-video-converter/engine/job_options.py
+msgid "The parts to keep are all pauses: nothing would be left."
+msgstr ""
+
 #: usr/share/big-video-converter/engine/pauses.py
 msgid "Update dpdfnet-native to find pauses."
 msgstr "请更新 dpdfnet-native 以查找停顿。"
+
+#: usr/share/big-video-converter/engine/pauses.py
+#, python-brace-format
+msgid "Removing pauses needs the {package} package."
+msgstr ""
+
+#: usr/share/big-video-converter/engine/player_job.py
+#, python-brace-format
+msgid "The edits sent by the player could not be read: {detail}"
+msgstr ""
+
+#: usr/share/big-video-converter/engine/player_job.py
+#, python-brace-format
+msgid "The job file from the player could not be opened: {reason}"
+msgstr ""
+
+#: usr/share/big-video-converter/engine/player_job.py
+msgid "The player saved these edits in a newer format. Update Big Video Converter, then save the video in the player again."
+msgstr ""
+
+#: usr/share/big-video-converter/engine/player_job.py
+msgid "The parts to remove cover the whole video: nothing would be left."
+msgstr ""
+
+#: usr/share/big-video-converter/engine/player_job.py
+#, python-brace-format
+msgid "The video “{path}” could not be opened: {reason}"
+msgstr ""
+
+#: usr/share/big-video-converter/engine/player_job.py
+#, python-brace-format
+msgid "“{path}” is not a video file."
+msgstr ""
+
+#: usr/share/big-video-converter/engine/player_job.py
+#, python-brace-format
+msgid "The video “{path}” changed after the player saved the edits. Open it in the player and save it again."
+msgstr ""
+
+#: usr/share/big-video-converter/engine/player_job.py
+#, python-brace-format
+msgid "The video “{path}” could not be read."
+msgstr ""
+
+#: usr/share/big-video-converter/engine/player_job.py
+#, python-brace-format
+msgid "“{path}” has no picture."
+msgstr ""
+
+#: usr/share/big-video-converter/engine/player_job.py
+#, python-brace-format
+msgid "The picture size of “{path}” could not be read."
+msgstr ""
+
+#: usr/share/big-video-converter/engine/player_job.py
+#, python-brace-format
+msgid "The crop does not fit inside the picture of “{path}”. Open it in the player and save it again."
+msgstr ""
+
+#: usr/share/big-video-converter/engine/player_job.py
+#, python-brace-format
+msgid "“{path}” has no sound, so its pauses cannot be found."
+msgstr ""
+
+#: usr/share/big-video-converter/engine/player_job.py
+#, python-brace-format
+msgid "Removing pauses needs the {package} package. Install it, then save the video in the player again."
+msgstr ""
 
 #: usr/share/big-video-converter/engine/presets.py
 msgid "Copy video"
@@ -1360,6 +1436,22 @@ msgid "The Settings Sent by the Player Could Not Be Used"
 msgstr "无法使用播放器发送的设置"
 
 #: usr/share/big-video-converter/main.py
+msgid "The video could not be added to the queue."
+msgstr ""
+
+#: usr/share/big-video-converter/main.py
+msgid "The job file could not be read."
+msgstr ""
+
+#: usr/share/big-video-converter/main.py
+msgid "New videos can be added when the current conversions finish. Save the video in the player again then."
+msgstr ""
+
+#: usr/share/big-video-converter/main.py
+msgid "A job file carries its video and edits alone."
+msgstr ""
+
+#: usr/share/big-video-converter/main.py
 msgid "Dependencies Not Found"
 msgstr "未找到依赖项"
 
@@ -1611,6 +1703,12 @@ msgstr "批量转换完成"
 #: usr/share/big-video-converter/queue_runner.py
 msgid "All queued files have been processed."
 msgstr "所有排队的文件已处理完毕。"
+
+#: usr/share/big-video-converter/queue_runner.py
+#: usr/share/big-video-converter/ui/pause_panel.py
+#, python-brace-format
+msgid "Finding pauses: {percent}%"
+msgstr "正在查找停顿：{percent}%"
 
 #: usr/share/big-video-converter/sidebar_builder.py
 msgid "Conversion"
@@ -2231,6 +2329,15 @@ msgid "“{name}” was not converted: {reason}"
 msgstr "未转换“{name}”：{reason}"
 
 #: usr/share/big-video-converter/ui/conversion_start.py
+#: usr/share/big-video-converter/ui/pause_panel.py
+msgid "The pauses could not be measured."
+msgstr "无法测量停顿。"
+
+#: usr/share/big-video-converter/ui/conversion_start.py
+msgid "The Pauses Cannot Be Removed"
+msgstr ""
+
+#: usr/share/big-video-converter/ui/conversion_start.py
 msgid "The Crop Cannot Be Applied"
 msgstr "无法应用裁剪"
 
@@ -2821,15 +2928,6 @@ msgstr[0] "这将替换你之前的 {count} 个片段。"
 #: usr/share/big-video-converter/ui/pause_panel.py
 msgid "Nothing is deleted from the original file."
 msgstr "原始文件不会被删除。"
-
-#: usr/share/big-video-converter/ui/pause_panel.py
-#, python-brace-format
-msgid "Finding pauses: {percent}%"
-msgstr "正在查找停顿：{percent}%"
-
-#: usr/share/big-video-converter/ui/pause_panel.py
-msgid "The pauses could not be measured."
-msgstr "无法测量停顿。"
 
 #: usr/share/big-video-converter/ui/presets_dialog.py
 msgid "Copy"

@@ -826,9 +826,85 @@ msgstr "La durée de la vidéo est inconnue, les segments ne peuvent donc pas ê
 msgid "The segments to remove cover the whole video: nothing would be left."
 msgstr "Les segments à supprimer couvrent toute la vidéo : il ne resterait rien."
 
+#: usr/share/big-video-converter/engine/job_options.py
+msgid "The length of the video is unknown, so its pauses cannot be removed."
+msgstr ""
+
+#: usr/share/big-video-converter/engine/job_options.py
+msgid "The parts to keep are all pauses: nothing would be left."
+msgstr ""
+
 #: usr/share/big-video-converter/engine/pauses.py
 msgid "Update dpdfnet-native to find pauses."
 msgstr "Mettez à jour dpdfnet-native pour détecter les pauses."
+
+#: usr/share/big-video-converter/engine/pauses.py
+#, python-brace-format
+msgid "Removing pauses needs the {package} package."
+msgstr ""
+
+#: usr/share/big-video-converter/engine/player_job.py
+#, python-brace-format
+msgid "The edits sent by the player could not be read: {detail}"
+msgstr ""
+
+#: usr/share/big-video-converter/engine/player_job.py
+#, python-brace-format
+msgid "The job file from the player could not be opened: {reason}"
+msgstr ""
+
+#: usr/share/big-video-converter/engine/player_job.py
+msgid "The player saved these edits in a newer format. Update Big Video Converter, then save the video in the player again."
+msgstr ""
+
+#: usr/share/big-video-converter/engine/player_job.py
+msgid "The parts to remove cover the whole video: nothing would be left."
+msgstr ""
+
+#: usr/share/big-video-converter/engine/player_job.py
+#, python-brace-format
+msgid "The video “{path}” could not be opened: {reason}"
+msgstr ""
+
+#: usr/share/big-video-converter/engine/player_job.py
+#, python-brace-format
+msgid "“{path}” is not a video file."
+msgstr ""
+
+#: usr/share/big-video-converter/engine/player_job.py
+#, python-brace-format
+msgid "The video “{path}” changed after the player saved the edits. Open it in the player and save it again."
+msgstr ""
+
+#: usr/share/big-video-converter/engine/player_job.py
+#, python-brace-format
+msgid "The video “{path}” could not be read."
+msgstr ""
+
+#: usr/share/big-video-converter/engine/player_job.py
+#, python-brace-format
+msgid "“{path}” has no picture."
+msgstr ""
+
+#: usr/share/big-video-converter/engine/player_job.py
+#, python-brace-format
+msgid "The picture size of “{path}” could not be read."
+msgstr ""
+
+#: usr/share/big-video-converter/engine/player_job.py
+#, python-brace-format
+msgid "The crop does not fit inside the picture of “{path}”. Open it in the player and save it again."
+msgstr ""
+
+#: usr/share/big-video-converter/engine/player_job.py
+#, python-brace-format
+msgid "“{path}” has no sound, so its pauses cannot be found."
+msgstr ""
+
+#: usr/share/big-video-converter/engine/player_job.py
+#, python-brace-format
+msgid "Removing pauses needs the {package} package. Install it, then save the video in the player again."
+msgstr ""
 
 #: usr/share/big-video-converter/engine/presets.py
 msgid "Copy video"
@@ -1375,6 +1451,22 @@ msgid "The Settings Sent by the Player Could Not Be Used"
 msgstr "Les paramètres envoyés par le lecteur n’ont pas pu être utilisés"
 
 #: usr/share/big-video-converter/main.py
+msgid "The video could not be added to the queue."
+msgstr ""
+
+#: usr/share/big-video-converter/main.py
+msgid "The job file could not be read."
+msgstr ""
+
+#: usr/share/big-video-converter/main.py
+msgid "New videos can be added when the current conversions finish. Save the video in the player again then."
+msgstr ""
+
+#: usr/share/big-video-converter/main.py
+msgid "A job file carries its video and edits alone."
+msgstr ""
+
+#: usr/share/big-video-converter/main.py
 msgid "Dependencies Not Found"
 msgstr "Dépendances non trouvées"
 
@@ -1626,6 +1718,12 @@ msgstr "Conversion par lots terminée"
 #: usr/share/big-video-converter/queue_runner.py
 msgid "All queued files have been processed."
 msgstr "Tous les fichiers en attente ont été traités."
+
+#: usr/share/big-video-converter/queue_runner.py
+#: usr/share/big-video-converter/ui/pause_panel.py
+#, python-brace-format
+msgid "Finding pauses: {percent}%"
+msgstr "Recherche des pauses : {percent} %"
 
 #: usr/share/big-video-converter/sidebar_builder.py
 msgid "Conversion"
@@ -2246,6 +2344,15 @@ msgid "“{name}” was not converted: {reason}"
 msgstr "« {name} » n’a pas été convertie : {reason}"
 
 #: usr/share/big-video-converter/ui/conversion_start.py
+#: usr/share/big-video-converter/ui/pause_panel.py
+msgid "The pauses could not be measured."
+msgstr "Impossible de mesurer les pauses."
+
+#: usr/share/big-video-converter/ui/conversion_start.py
+msgid "The Pauses Cannot Be Removed"
+msgstr ""
+
+#: usr/share/big-video-converter/ui/conversion_start.py
 msgid "The Crop Cannot Be Applied"
 msgstr "Impossible d’appliquer le recadrage"
 
@@ -2840,15 +2947,6 @@ msgstr[1] "Ceci remplace les {count} segments que vous aviez."
 #: usr/share/big-video-converter/ui/pause_panel.py
 msgid "Nothing is deleted from the original file."
 msgstr "Rien n'est supprimé du fichier d'origine."
-
-#: usr/share/big-video-converter/ui/pause_panel.py
-#, python-brace-format
-msgid "Finding pauses: {percent}%"
-msgstr "Recherche des pauses : {percent} %"
-
-#: usr/share/big-video-converter/ui/pause_panel.py
-msgid "The pauses could not be measured."
-msgstr "Impossible de mesurer les pauses."
 
 #: usr/share/big-video-converter/ui/presets_dialog.py
 msgid "Copy"

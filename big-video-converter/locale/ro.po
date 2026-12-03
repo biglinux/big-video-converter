@@ -827,9 +827,85 @@ msgstr "Durata videoclipului este necunoscută, așa că segmentele nu pot fi el
 msgid "The segments to remove cover the whole video: nothing would be left."
 msgstr "Segmentele de eliminat acoperă întregul videoclip: nu ar rămâne nimic."
 
+#: usr/share/big-video-converter/engine/job_options.py
+msgid "The length of the video is unknown, so its pauses cannot be removed."
+msgstr ""
+
+#: usr/share/big-video-converter/engine/job_options.py
+msgid "The parts to keep are all pauses: nothing would be left."
+msgstr ""
+
 #: usr/share/big-video-converter/engine/pauses.py
 msgid "Update dpdfnet-native to find pauses."
 msgstr "Actualizează dpdfnet-native ca să găsești pauzele."
+
+#: usr/share/big-video-converter/engine/pauses.py
+#, python-brace-format
+msgid "Removing pauses needs the {package} package."
+msgstr ""
+
+#: usr/share/big-video-converter/engine/player_job.py
+#, python-brace-format
+msgid "The edits sent by the player could not be read: {detail}"
+msgstr ""
+
+#: usr/share/big-video-converter/engine/player_job.py
+#, python-brace-format
+msgid "The job file from the player could not be opened: {reason}"
+msgstr ""
+
+#: usr/share/big-video-converter/engine/player_job.py
+msgid "The player saved these edits in a newer format. Update Big Video Converter, then save the video in the player again."
+msgstr ""
+
+#: usr/share/big-video-converter/engine/player_job.py
+msgid "The parts to remove cover the whole video: nothing would be left."
+msgstr ""
+
+#: usr/share/big-video-converter/engine/player_job.py
+#, python-brace-format
+msgid "The video “{path}” could not be opened: {reason}"
+msgstr ""
+
+#: usr/share/big-video-converter/engine/player_job.py
+#, python-brace-format
+msgid "“{path}” is not a video file."
+msgstr ""
+
+#: usr/share/big-video-converter/engine/player_job.py
+#, python-brace-format
+msgid "The video “{path}” changed after the player saved the edits. Open it in the player and save it again."
+msgstr ""
+
+#: usr/share/big-video-converter/engine/player_job.py
+#, python-brace-format
+msgid "The video “{path}” could not be read."
+msgstr ""
+
+#: usr/share/big-video-converter/engine/player_job.py
+#, python-brace-format
+msgid "“{path}” has no picture."
+msgstr ""
+
+#: usr/share/big-video-converter/engine/player_job.py
+#, python-brace-format
+msgid "The picture size of “{path}” could not be read."
+msgstr ""
+
+#: usr/share/big-video-converter/engine/player_job.py
+#, python-brace-format
+msgid "The crop does not fit inside the picture of “{path}”. Open it in the player and save it again."
+msgstr ""
+
+#: usr/share/big-video-converter/engine/player_job.py
+#, python-brace-format
+msgid "“{path}” has no sound, so its pauses cannot be found."
+msgstr ""
+
+#: usr/share/big-video-converter/engine/player_job.py
+#, python-brace-format
+msgid "Removing pauses needs the {package} package. Install it, then save the video in the player again."
+msgstr ""
 
 #: usr/share/big-video-converter/engine/presets.py
 msgid "Copy video"
@@ -1389,6 +1465,22 @@ msgid "The Settings Sent by the Player Could Not Be Used"
 msgstr "Setările trimise de player nu au putut fi folosite"
 
 #: usr/share/big-video-converter/main.py
+msgid "The video could not be added to the queue."
+msgstr ""
+
+#: usr/share/big-video-converter/main.py
+msgid "The job file could not be read."
+msgstr ""
+
+#: usr/share/big-video-converter/main.py
+msgid "New videos can be added when the current conversions finish. Save the video in the player again then."
+msgstr ""
+
+#: usr/share/big-video-converter/main.py
+msgid "A job file carries its video and edits alone."
+msgstr ""
+
+#: usr/share/big-video-converter/main.py
 msgid "Dependencies Not Found"
 msgstr "Dependențe negăsite"
 
@@ -1640,6 +1732,12 @@ msgstr "Conversie în lot finalizată"
 #: usr/share/big-video-converter/queue_runner.py
 msgid "All queued files have been processed."
 msgstr "Toate fișierele în așteptare au fost procesate."
+
+#: usr/share/big-video-converter/queue_runner.py
+#: usr/share/big-video-converter/ui/pause_panel.py
+#, python-brace-format
+msgid "Finding pauses: {percent}%"
+msgstr "Se caută pauze: {percent}%"
 
 #: usr/share/big-video-converter/sidebar_builder.py
 msgid "Conversion"
@@ -2260,6 +2358,15 @@ msgid "“{name}” was not converted: {reason}"
 msgstr "„{name}” nu a fost convertit: {reason}"
 
 #: usr/share/big-video-converter/ui/conversion_start.py
+#: usr/share/big-video-converter/ui/pause_panel.py
+msgid "The pauses could not be measured."
+msgstr "Pauzele nu au putut fi măsurate."
+
+#: usr/share/big-video-converter/ui/conversion_start.py
+msgid "The Pauses Cannot Be Removed"
+msgstr ""
+
+#: usr/share/big-video-converter/ui/conversion_start.py
 msgid "The Crop Cannot Be Applied"
 msgstr "Decuparea nu poate fi aplicată"
 
@@ -2858,15 +2965,6 @@ msgstr[2] "Aceasta înlocuiește {count} de segmente pe care le aveai."
 #: usr/share/big-video-converter/ui/pause_panel.py
 msgid "Nothing is deleted from the original file."
 msgstr "Nimic nu este șters din fișierul original."
-
-#: usr/share/big-video-converter/ui/pause_panel.py
-#, python-brace-format
-msgid "Finding pauses: {percent}%"
-msgstr "Se caută pauze: {percent}%"
-
-#: usr/share/big-video-converter/ui/pause_panel.py
-msgid "The pauses could not be measured."
-msgstr "Pauzele nu au putut fi măsurate."
 
 #: usr/share/big-video-converter/ui/presets_dialog.py
 msgid "Copy"
