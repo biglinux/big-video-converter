@@ -569,6 +569,32 @@ def test_refused_job_answers_two_and_stays(app, media, monkeypatch, tmp_path):
     app.job_exit_status = 0
 
 
+def test_job_with_unencodable_key_is_refused(app, media, monkeypatch, tmp_path):
+    import json
+
+    job_path = tmp_path / "job.json"
+    job = {
+        "version": 1,
+        "source": {"path": str(media["video"]), "size": 1, "duration": 3.0},
+        "ranges": [],
+        "ranges_mode": "keep",
+        "adjust": {},
+    }
+    # Valid JSON, but UTF-8 cannot carry the lone surrogate and C ends at the NUL.
+    job_path.write_text(
+        json.dumps(job)[:-1] + ', "\\ud800\\u0000": 1}', encoding="utf-8"
+    )
+    errors = []
+    monkeypatch.setattr(app, "show_error_dialog", lambda *args: errors.append(args))
+    monkeypatch.setattr(app, "activate", lambda: None)
+    line = _job_line(job_path)
+    assert app.do_command_line(line) == 0
+    pump_until(lambda: line not in app._open_command_lines)
+    assert line.get_exit_status() == 2
+    assert len(errors) == 1 and "\\ud800\\x00" in errors[0][1]
+    app.job_exit_status = 0
+
+
 def test_job_answers_when_nothing_is_queued(app, media, monkeypatch, tmp_path):
     import json
     import shutil

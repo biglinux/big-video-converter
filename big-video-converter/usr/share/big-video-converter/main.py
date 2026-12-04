@@ -732,6 +732,12 @@ class VideoConverterApp(
 
         def finish(status: int, message: str | None = None) -> bool:
             if message:
+                # Text from the job can hold a lone surrogate, which UTF-8 cannot
+                # carry, or a NUL, which would end the line early.
+                message = "".join(
+                    c if c.isprintable() or c == "\n" else ascii(c)[1:-1]
+                    for c in message
+                )
                 command_line.printerr_literal(f"big-video-converter: {message}\n")
                 self.show_error_dialog(
                     _("The Settings Sent by the Player Could Not Be Used"), message
