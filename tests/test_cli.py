@@ -1053,6 +1053,27 @@ def test_audio_delay_moves_sound_per_cut(tmp_path, run_cli, delay, segments):
         assert _audio_seconds(out) == pytest.approx(6.0, abs=0.06)
 
 
+def test_delayed_sound_ends_with_picture_without_ffprobe(tmp_path, run_cli):
+    """ffprobe gives up on some files ffmpeg converts; the length then comes
+    from ffmpeg's own report, not from a name or tag that looks like it."""
+    source = tmp_path / "titled\n  Duration: 00:00:01.00, start: 0.0.mp4"
+    media_command(
+        "-i", _sync_source(tmp_path), "-c", "copy",
+        "-metadata", "title=Duration: 00:00:01.00", source,
+    )  # fmt: skip
+    out = tmp_path / "delayed.mp4"
+    result = run_cli(
+        source,
+        out,
+        ffprobe_executable="/usr/bin/false",
+        audio_handling="reencode",
+        subtitle_extract="none",
+        audio_delay="0.500000",
+    )
+    assert result.returncode == 0, result.stdout + result.stderr
+    assert _audio_seconds(out) == pytest.approx(6.0, abs=0.06)
+
+
 def test_player_equalizer_band_width(media, tmp_path, run_cli):
     result = run_cli(
         media["video"],
