@@ -59,8 +59,8 @@ def _number(value, name: str, low: float, high: float) -> float:
     if (
         isinstance(value, bool)
         or not isinstance(value, (int, float))
-        or not math.isfinite(value)
         or not low <= value <= high
+        or not math.isfinite(value)
     ):
         raise _invalid(f"{name} is not a number from {low:g} to {high:g}")
     return float(value)

@@ -163,6 +163,7 @@ INVALID = {
     "band too loud": lambda j: j["adjust"].update(equalizer=[0] * 9 + [12.5]),
     "band as text": lambda j: j["adjust"].update(equalizer=["0"] * 10),
     "delay too long": lambda j: j["adjust"].update(audio_delay=-10.5),
+    "temperature of 400 digits": lambda j: j["adjust"].update(temperature=10**400),
     "pause length unknown": lambda j: j["adjust"]["remove_pauses"].update(
         min_pause=1.5
     ),
