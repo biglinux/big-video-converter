@@ -7,9 +7,12 @@ player writes one job file and starts:
 big-video-converter-gui --job PATH
 ```
 
-A running converter receives the job through its primary instance. The command
-exits 0 once the job is queued and 2 when it is refused; a refusal also shows the
-converter's error dialog, since a player starts it detached.
+A running converter receives the job through its primary instance, and the
+command exits 0 once the job is queued and 2 when it is refused. With no
+converter running, the command becomes the converter: it stays open with its
+window and exits when that window closes, with 2 if the job was refused. Either
+way a refusal shows the converter's error dialog, the immediate signal, since a
+player starts it detached.
 
 The player writes the file under `$XDG_STATE_HOME/big-video-converter/jobs/`
 (`~/.local/state` without the variable), mode 0600, published by rename. The
