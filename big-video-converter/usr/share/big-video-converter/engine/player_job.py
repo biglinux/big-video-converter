@@ -33,6 +33,11 @@ class JobError(ValueError):
     """Why a job is refused, in words for the person who saved it."""
 
 
+def _clipped(text: str) -> str:
+    """``text`` cut short: names from the job file reach the dialog and stderr."""
+    return text if len(text) <= 200 else text[:199] + "…"
+
+
 def _invalid(detail: str) -> JobError:
     return JobError(
         _("The edits sent by the player could not be read: {detail}").format(
@@ -48,7 +53,9 @@ def _object(
         raise _invalid(f"{name} is not an object")
     unknown = set(value) - required - set(optional)
     if unknown:
-        raise _invalid(f"{name} has unknown keys: {', '.join(sorted(unknown))}")
+        raise _invalid(
+            f"{name} has unknown keys: {_clipped(', '.join(sorted(unknown)))}"
+        )
     missing = required - set(value)
     if missing:
         raise _invalid(f"{name} lacks {', '.join(sorted(missing))}")
@@ -104,7 +111,7 @@ def read_job(path: str) -> dict:
     try:
         return strict_json(data.decode("utf-8"))
     except (UnicodeError, ValueError, RecursionError) as error:
-        raise _invalid(str(error)) from error
+        raise _invalid(_clipped(str(error))) from error
 
 
 def _ranges(value, duration: float) -> list[dict]:

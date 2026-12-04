@@ -218,6 +218,17 @@ def test_hostile_file_refused(tmp_path, text):
         parse_job(read_job(str(write(tmp_path, text))))
 
 
+def test_refusal_names_stay_short(tmp_path):
+    """A name from the job is echoed cut short, not at the size of the file."""
+    key = "k" * 400_000
+    unknown = json.dumps({**valid_job(), key: 1})
+    duplicate = unknown[:-1] + f', "{key}": 2}}'
+    for text in (unknown, duplicate):
+        with pytest.raises(JobError) as refused:
+            parse_job(read_job(str(write(tmp_path, text))))
+        assert len(str(refused.value)) < 400
+
+
 def test_oversized_file_refused(tmp_path):
     padded = json.dumps(valid_job()) + " " * player_job.MAX_JOB_BYTES
     with pytest.raises(JobError, match="too large"):
