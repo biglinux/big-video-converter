@@ -151,6 +151,34 @@ def test_picture_matches_mpv_equalizer(steps):
     assert matched > unchanged + 10
 
 
+def test_gamma_returns_to_the_source_matrix():
+    """Gamma's RGB stage converts back to YUV with the BT.709 matrix it was
+    decoded with; FFmpeg's BT.601 default would be off by about nine steps."""
+    planes = source_planes()
+    result = subprocess.run(
+        ["ffmpeg", "-v", "error", "-f", "rawvideo", "-pix_fmt", "yuv444p"]
+        + ["-s", f"{W}x{H}", "-colorspace", "bt709", "-color_range", "tv"]
+        + ["-i", "-", "-vf", chain(**{"preview-gamma": 0.2})]
+        + ["-f", "rawvideo", "-pix_fmt", "yuv444p", "-"],
+        input=planes.tobytes(),
+        capture_output=True,
+        check=True,
+        timeout=30,
+    )
+    returned = np.frombuffer(result.stdout, np.uint8).reshape(3, H, W)
+    # BT.709 limited-range encoding of mpv's picture.
+    r, g, b = np.moveaxis(mpv_rgb(planes, gamma=20) / 255, -1, 0)
+    luma = 0.2126 * r + 0.7152 * g + 0.0722 * b
+    expected = np.stack(
+        [
+            16 + 219 * luma,
+            128 + 224 * (b - luma) / 1.8556,
+            128 + 224 * (r - luma) / 1.5748,
+        ]
+    )
+    assert np.abs(returned - expected).max() < 2
+
+
 def test_one_step_changes_the_picture():
     assert chain(**{"preview-brightness": 0.01}) == (
         "lutyuv=y=minval+1.0000*(val-minval)+0.0100*(maxval-minval)"
