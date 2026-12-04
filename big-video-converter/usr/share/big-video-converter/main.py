@@ -749,7 +749,18 @@ class VideoConverterApp(
             if source not in self.conversion_queue:
                 finish(2, _("The video could not be added to the queue."))
                 return
-            self._give_edits([source], edits, True)
+            metadata = self.conversion_page.file_metadata.get(source)
+            before = deepcopy(metadata)
+            try:
+                self._give_edits([source], edits, True)
+            except Exception:  # an unforeseen failure must still answer the player
+                self.logger.exception("Could not apply the job %s", job_path)
+                # A refused job leaves the video as it was queued.
+                if metadata is not None:
+                    metadata.clear()
+                    metadata.update(before)
+                finish(2, _("The edits sent by the player could not be applied."))
+                return
             try:
                 os.unlink(job_path)
             except OSError as error:

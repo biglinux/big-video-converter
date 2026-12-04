@@ -596,6 +596,44 @@ def test_job_answers_when_nothing_is_queued(app, media, monkeypatch, tmp_path):
     app.job_exit_status = 0
 
 
+def test_job_answers_when_its_edits_fail(app, media, monkeypatch, tmp_path):
+    import json
+    import shutil
+
+    video = tmp_path / "unapplied.mp4"
+    shutil.copyfile(media["video"], video)
+    job_path = tmp_path / "job.json"
+    job = {
+        "version": 1,
+        "source": {"path": str(video), "size": video.stat().st_size, "duration": 3.0},
+        "ranges": [],
+        "ranges_mode": "keep",
+        "adjust": {"rotation": 90},
+    }
+    job_path.write_text(json.dumps(job), encoding="utf-8")
+    errors = []
+    monkeypatch.setattr(app, "show_error_dialog", lambda *args: errors.append(args))
+    monkeypatch.setattr(app, "activate", lambda: None)
+
+    give_edits = app._give_edits
+
+    def fail(*args):
+        give_edits(*args)
+        raise RuntimeError("the queue display failed")
+
+    monkeypatch.setattr(app, "_give_edits", fail)
+    app.clear_queue()
+    line = _job_line(job_path)
+    assert app.do_command_line(line) == 0
+    pump_until(lambda: line not in app._open_command_lines)
+    assert line.get_exit_status() == 2
+    assert len(errors) == 1 and job_path.exists()
+    # The refused edits leave the queued video as it was.
+    assert app.conversion_page.file_metadata[str(video)].get("rotation", 0) == 0
+    app.clear_queue()
+    app.job_exit_status = 0
+
+
 def test_bad_player_cuts_refused_with_dialog(app, monkeypatch):
     from gi.repository import Gio
 
