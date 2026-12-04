@@ -257,7 +257,7 @@ class SidebarBuilderMixin:
         self.output_format_combo.set_model(format_model)
 
         # Hidden data-holder for force copy state (driven by codec combo index 0)
-        self.force_copy_video_check = Adw.SwitchRow(title=_("Copy without re-encoding"))
+        self.force_copy_video_check = Adw.SwitchRow(title=_("Copy Without Re-Encoding"))
 
         # Audio Handling
         audio_model = Gtk.StringList()
@@ -608,7 +608,7 @@ class SidebarBuilderMixin:
         self._radio_preset.connect("toggled", self._on_profile_toggled)
 
         self._audio_options_button = Gtk.Button(
-            label=_("Codec, bitrate and channels…"), halign=Gtk.Align.START
+            label=_("Codec, Bitrate and Channels…"), halign=Gtk.Align.START
         )
         self._audio_options_button.connect("clicked", self._on_audio_activated)
         self._audio_row = ChoiceRow(

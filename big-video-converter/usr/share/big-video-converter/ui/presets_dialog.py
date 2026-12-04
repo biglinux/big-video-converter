@@ -146,7 +146,7 @@ def confirm_file_access(parent, heading: str, settings: list[str], on_accept) ->
         ).format(settings="\n".join(settings))
     )
     alert.add_response("cancel", _("Cancel"))
-    alert.add_response("import", _("Import anyway"))
+    alert.add_response("import", _("Import Anyway"))
     alert.set_response_appearance("import", Adw.ResponseAppearance.DESTRUCTIVE)
     alert.set_default_response("cancel")
     alert.set_close_response("cancel")
@@ -205,9 +205,9 @@ class PresetsDialog:
         header.pack_start(ai_button)
 
         add_menu = Gio.Menu()
-        add_menu.append(_("Import file…"), "presets.import")
-        add_menu.append(_("Paste from clipboard"), "presets.paste")
-        add_menu.append(_("Open presets folder"), "presets.folder")
+        add_menu.append(_("Import File…"), "presets.import")
+        add_menu.append(_("Paste From Clipboard"), "presets.paste")
+        add_menu.append(_("Open Presets Folder"), "presets.folder")
         add_button = Gtk.MenuButton()
         add_button.set_icon_name("list-add-symbolic")
         add_button.set_tooltip_text(_("Add a preset"))
@@ -270,7 +270,7 @@ class PresetsDialog:
 
         self.empty = Adw.StatusPage()
         self.empty.set_icon_name("folder-videos-symbolic")
-        self.empty.set_title(_("No presets"))
+        self.empty.set_title(_("No Presets"))
         self.empty.set_description(
             _("Import a file, paste one from the clipboard or create one with AI.")
         )
@@ -329,10 +329,10 @@ class PresetsDialog:
 
     def _card_menu(self, preset):
         menu = Gio.Menu()
-        menu.append(_("Duplicate for editing"), f"card.duplicate::{preset.id}")
+        menu.append(_("Duplicate for Editing"), f"card.duplicate::{preset.id}")
         menu.append(_("Export…"), f"card.export::{preset.id}")
         if not preset.bundled:
-            menu.append(_("Open in text editor"), f"card.edit::{preset.id}")
+            menu.append(_("Open in Text Editor"), f"card.edit::{preset.id}")
             menu.append(_("Delete"), f"card.delete::{preset.id}")
         popover = Gtk.PopoverMenu.new_from_model(menu)
         group = Gio.SimpleActionGroup()
@@ -502,7 +502,7 @@ class PresetsDialog:
 
     def _show_broken(self, broken):
         alert = Adw.AlertDialog()
-        alert.set_heading(_("Invalid preset files"))
+        alert.set_heading(_("Invalid Preset Files"))
         alert.set_body("\n\n".join(f"{path}\n{reason}" for path, reason in broken))
         alert.add_response("ok", _("OK"))
         alert.present(self.dialog)
@@ -577,7 +577,7 @@ class AiPresetDialog:
         self.on_saved = on_saved
         self.dialog = Adw.Dialog()
         self.connections = SignalConnections(self.dialog)
-        self.dialog.set_title(_("Create a preset with AI"))
+        self.dialog.set_title(_("Create a Preset With AI"))
         self.dialog.set_content_width(720)
         self.dialog.set_content_height(700)
         self.dialog.set_presentation_mode(Adw.DialogPresentationMode.FLOATING)
@@ -629,7 +629,7 @@ class AiPresetDialog:
         content.append(hint)
 
         copy_row = Gtk.Box(orientation=Gtk.Orientation.HORIZONTAL, spacing=8)
-        self.copy_button = Gtk.Button(label=_("Copy prompt"))
+        self.copy_button = Gtk.Button(label=_("Copy Prompt"))
         self.copy_button.add_css_class("suggested-action")
         self.connections.connect(self.copy_button, "clicked", self._on_copy)
         copy_row.append(self.copy_button)
@@ -644,7 +644,7 @@ class AiPresetDialog:
         copy_row.append(copy_hint)
         content.append(copy_row)
 
-        step2 = Gtk.Label(label=_("2. Paste the assistant's answer"), xalign=0)
+        step2 = Gtk.Label(label=_("2. Paste the Assistant's Answer"), xalign=0)
         step2.add_css_class("heading")
         step2.set_margin_top(10)
         content.append(step2)
@@ -661,11 +661,11 @@ class AiPresetDialog:
         content.append(answer_frame)
 
         save_row = Gtk.Box(orientation=Gtk.Orientation.HORIZONTAL, spacing=8)
-        self.save_button = Gtk.Button(label=_("Save preset"))
+        self.save_button = Gtk.Button(label=_("Save Preset"))
         self.save_button.add_css_class("suggested-action")
         self.connections.connect(self.save_button, "clicked", self._on_save)
         save_row.append(self.save_button)
-        paste_button = Gtk.Button(label=_("Paste from clipboard"))
+        paste_button = Gtk.Button(label=_("Paste From Clipboard"))
         self.connections.connect(paste_button, "clicked", self._on_paste)
         save_row.append(paste_button)
         content.append(save_row)

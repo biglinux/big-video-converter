@@ -217,21 +217,21 @@ class FileQueueRow(Gtk.ListBoxRow):
         box.set_margin_end(8)
         box.append(
             self._menu_action(
-                _("Play video"),
+                _("Play Video"),
                 "media-playback-start-symbolic",
                 lambda _b: row.on_play_callback(row.file_path),
             )
         )
         box.append(
             self._menu_action(
-                _("Video information"),
+                _("Video Information"),
                 "dialog-information-symbolic",
                 lambda _b: row.on_info_callback(row.file_path),
             )
         )
         box.append(
             self._menu_action(
-                _("Open containing folder"),
+                _("Open Containing Folder"),
                 "folder-open-symbolic",
                 lambda _b: row._on_open_folder(),
             )
@@ -242,7 +242,7 @@ class FileQueueRow(Gtk.ListBoxRow):
         box.append(separator)
         box.append(
             self._menu_action(
-                _("Remove from queue"),
+                _("Remove From Queue"),
                 "list-remove-symbolic",
                 lambda _b: row.on_remove_callback(row.file_path),
                 destructive=True,
@@ -250,7 +250,7 @@ class FileQueueRow(Gtk.ListBoxRow):
         )
         box.append(
             self._menu_action(
-                _("Delete from disk…"),
+                _("Delete From Disk…"),
                 "user-trash-symbolic",
                 lambda _b: row._on_delete_from_disk(),
                 destructive=True,
@@ -340,8 +340,8 @@ class FileQueueRow(Gtk.ListBoxRow):
                 os.path.basename(self.file_path)
             )
         )
-        dialog.add_response("cancel", _("Keep video"))
-        dialog.add_response("delete", _("Delete permanently"))
+        dialog.add_response("cancel", _("Keep Video"))
+        dialog.add_response("delete", _("Delete Permanently"))
         dialog.set_response_appearance("delete", Adw.ResponseAppearance.DESTRUCTIVE)
         dialog.set_default_response("cancel")
         dialog.set_close_response("cancel")
@@ -368,7 +368,7 @@ class FileQueueRow(Gtk.ListBoxRow):
                 os.path.basename(self.file_path)
             )
         )
-        dialog.add_response("cancel", _("Keep video"))
+        dialog.add_response("cancel", _("Keep Video"))
         dialog.add_response("trash", _("Move to Trash"))
         dialog.set_response_appearance("trash", Adw.ResponseAppearance.DESTRUCTIVE)
         dialog.set_default_response("cancel")

@@ -13,16 +13,10 @@ gi.require_version("Adw", "1")
 from constants import AUDIO_VALUES
 from gi.repository import Adw, Gtk
 
+from ui.mirrored_controls import copy_choices, mirror_selected, mirror_text
 from ui.signal_connections import SignalConnections
 
 _ = gettext.gettext
-
-
-def _clone_model(source_combo):
-    model = source_combo.get_model()
-    return Gtk.StringList.new(
-        [model.get_string(index) for index in range(model.get_n_items())]
-    )
 
 
 def _operation_model():
@@ -34,38 +28,6 @@ def _operation_model():
             _("Remove audio"),
         ]
     )
-
-
-def _make_combo_sync(source, dropdown, connections):
-    """Keep both directions scoped to the dialog, including local widgets."""
-
-    def to_source(widget, _pspec):
-        selected = widget.get_selected()
-        if source.get_selected() != selected:
-            source.set_selected(selected)
-
-    def from_source(widget, _pspec):
-        selected = widget.get_selected()
-        if dropdown.get_selected() != selected:
-            dropdown.set_selected(selected)
-
-    connections.connect(dropdown, "notify::selected", to_source)
-    connections.connect(source, "notify::selected", from_source)
-
-
-def _make_entry_sync(source, entry, connections):
-    def to_source(widget):
-        text = widget.get_text()
-        if source.get_text() != text:
-            source.set_text(text)
-
-    def from_source(widget):
-        text = widget.get_text()
-        if entry.get_text() != text:
-            entry.set_text(text)
-
-    connections.connect(entry, "changed", to_source)
-    connections.connect(source, "changed", from_source)
 
 
 class AudioDialog(Adw.Dialog):
@@ -111,7 +73,7 @@ class AudioDialog(Adw.Dialog):
         self.result_label.add_css_class("dim-label")
         content.append(self.result_label)
 
-        self.details_group = Adw.PreferencesGroup(title=_("Audio conversion"))
+        self.details_group = Adw.PreferencesGroup(title=_("Audio Conversion"))
         self.codec_row = self._combo(
             _("Audio Codec"), app.settings_page.audio_codec_combo
         )
@@ -153,17 +115,17 @@ class AudioDialog(Adw.Dialog):
         self.set_child(toolbar)
 
     def _combo(self, title, source, model=None):
-        row_model = model if model is not None else _clone_model(source)
+        row_model = model if model is not None else copy_choices(source)
         row = Adw.ComboRow(title=title, model=row_model)
         row.set_selected(source.get_selected())
         row.set_title_lines(0)
-        _make_combo_sync(source, row, self.connections)
+        mirror_selected(source, row, self.connections)
         return row
 
     def _entry(self, title, source):
         row = Adw.EntryRow(title=title)
         row.set_text(source.get_text())
-        _make_entry_sync(source, row, self.connections)
+        mirror_text(source, row, self.connections)
         return row
 
     def _update_state(self, *_args):

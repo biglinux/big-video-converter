@@ -102,13 +102,13 @@ class SettingsPage:
         encoding_group = Adw.PreferencesGroup(title=_("Encoding Settings"))
 
         # Conversion mode switches
-        self.gpu_partial_check = Adw.SwitchRow(title=_("GPU partial mode"))
+        self.gpu_partial_check = Adw.SwitchRow(title=_("GPU Partial Mode"))
         self.gpu_partial_check.set_subtitle(_("Decode using CPU, encode using GPU"))
         encoding_group.add(self.gpu_partial_check)
         self.app.help_tooltips.add_tooltip(self.gpu_partial_check, "gpu_partial")
 
         self.uhd_h265_check = Adw.SwitchRow(
-            title=_("Switch 4K H.264 output to H.265 automatically")
+            title=_("Switch 4K H.264 Output to H.265 Automatically")
         )
         self.uhd_h265_check.set_subtitle(
             _(
@@ -264,7 +264,7 @@ class SettingsPage:
         self.app.help_tooltips.add_tooltip(self.options_entry, "additional_options")
 
         self.only_extract_subtitles_check = Adw.SwitchRow(
-            title=_("Only extract subtitles")
+            title=_("Only Extract Subtitles")
         )
         self.only_extract_subtitles_check.set_subtitle(
             _("Extract subtitles to .srt files")

@@ -11,15 +11,26 @@ optdepends=('deepfilternet3-native: light AI noise reduction for speech (DeepFil
             'nautilus-python: the Nautilus context menu extension')
 conflicts=('comm-video-converter')
 replaces=('comm-video-converter')
-pkgver=$(date +%y.%m.%d)
-pkgrel=$(date +%H%M)
+# Code outside the functions uses builtins only: namcap sources this file in
+# a restricted shell without PATH.
+printf -v _stamp '%(%y.%m.%d-%H%M)T' -1
+pkgver=${_stamp%-*}
+pkgrel=${_stamp#*-}
 arch=('any')
 license=('MIT')
 url="https://github.com/biglinux/$pkgname"
 # Inside a checkout this recipe builds its working tree, uncommitted changes
 # included. GitLab's chroot receives only this directory and fetches from
 # GitHub instead; keep that line literal, the builder appends #branch= to it.
-_recipe_dir=$(cd "$(dirname "${BASH_SOURCE[0]}")" 2>/dev/null && pwd -P)
+# makepkg sources this file by its absolute path, namcap by its bare name.
+_recipe_dir=${BASH_SOURCE[0]%/*}
+[[ ${_recipe_dir} == /* ]] || _recipe_dir=${PWD}
+# makepkg -p ./PKGBUILD sources .../pkgbuild/./PKGBUILD, and -p "$PWD//PKGBUILD"
+# leaves a slash behind.
+while [[ ${_recipe_dir} == */ || ${_recipe_dir} == */. ]]; do
+    _recipe_dir=${_recipe_dir%.}
+    _recipe_dir=${_recipe_dir%/}
+done
 _checkout=${_recipe_dir%/*}
 if [ -e "${_checkout}/.git" ] && [ -d "${_checkout}/${pkgname}/usr" ]; then
     source=()

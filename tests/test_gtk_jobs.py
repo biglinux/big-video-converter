@@ -497,3 +497,288 @@ def test_player_cuts_reach_a_new_file(app, media, monkeypatch, tmp_path):
     ]
     assert metadata["source_hdr"] == "pq"
     app.clear_queue()
+
+
+def _job_line(job_path):
+    from gi.repository import Gio
+
+    return Gio.ApplicationCommandLine(
+        arguments=GLib.Variant("aay", [b"big-video-converter\0"]),
+        options=GLib.Variant(
+            "a{sv}", {"job": GLib.Variant("ay", str(job_path).encode() + b"\0")}
+        ),
+    )
+
+
+def test_player_job_is_queued_then_deleted(app, media, monkeypatch, tmp_path):
+    import json
+    import shutil
+
+    video = tmp_path / "edited.mp4"
+    shutil.copyfile(media["video"], video)
+    job_path = tmp_path / "job.json"
+    job = {
+        "version": 1,
+        "source": {"path": str(video), "size": video.stat().st_size, "duration": 3.0},
+        "ranges": [{"start": 0.5, "end": 2.0}],
+        "ranges_mode": "keep",
+        "adjust": {"picture": {"brightness": 20, "hue": -50}, "rotation": 270},
+    }
+    job_path.write_text(json.dumps(job), encoding="utf-8")
+    monkeypatch.setattr(app, "activate", lambda: None)
+    app.clear_queue()
+    # The summary of a finished queue gives way to the queue with the job.
+    app.show_progress_page()
+    line = _job_line(job_path)
+    assert app.do_command_line(line) == 0
+    pump_until(lambda: not job_path.exists())
+    assert line.get_exit_status() == 0
+    assert list(app.conversion_queue) == [str(video)]
+    assert app.main_stack.get_visible_child_name() == "main_view"
+    metadata = app.conversion_page.file_metadata[str(video)]
+    assert metadata["trim_segments"] == [{"start": 0.5, "end": 2.0}]
+    assert (metadata["brightness"], metadata["hue"]) == (0.2, -0.5)
+    assert metadata["rotation"] == 270
+    app.clear_queue()
+
+
+def test_refused_job_answers_two_and_stays(app, media, monkeypatch, tmp_path):
+    import json
+
+    job_path = tmp_path / "job.json"
+    job = {
+        "version": 1,
+        "source": {"path": str(media["video"]), "size": 1, "duration": 3.0},
+        "ranges": [],
+        "ranges_mode": "keep",
+        "adjust": {},
+    }
+    job_path.write_text(json.dumps(job), encoding="utf-8")
+    errors = []
+    monkeypatch.setattr(app, "show_error_dialog", lambda *args: errors.append(args))
+    monkeypatch.setattr(app, "activate", lambda: None)
+    app.clear_queue()
+    line = _job_line(job_path)
+    assert app.do_command_line(line) == 0
+    pump_until(lambda: errors)
+    assert line.get_exit_status() == 2
+    assert "changed after the player saved" in errors[0][1]
+    assert job_path.exists() and not app.conversion_queue
+    # A first instance exits 0 once its window opened; main() returns this.
+    assert app.job_exit_status == 2
+    app.job_exit_status = 0
+
+
+def test_job_with_unencodable_key_is_refused(app, media, monkeypatch, tmp_path):
+    import json
+
+    job_path = tmp_path / "job.json"
+    job = {
+        "version": 1,
+        "source": {"path": str(media["video"]), "size": 1, "duration": 3.0},
+        "ranges": [],
+        "ranges_mode": "keep",
+        "adjust": {},
+    }
+    # Valid JSON, but UTF-8 cannot carry the lone surrogate and C ends at the NUL.
+    job_path.write_text(
+        json.dumps(job)[:-1] + ', "\\ud800\\u0000": 1}', encoding="utf-8"
+    )
+    errors = []
+    monkeypatch.setattr(app, "show_error_dialog", lambda *args: errors.append(args))
+    monkeypatch.setattr(app, "activate", lambda: None)
+    line = _job_line(job_path)
+    assert app.do_command_line(line) == 0
+    pump_until(lambda: line not in app._open_command_lines)
+    assert line.get_exit_status() == 2
+    assert len(errors) == 1 and "\\ud800\\x00" in errors[0][1]
+    app.job_exit_status = 0
+
+
+def test_job_answers_when_nothing_is_queued(app, media, monkeypatch, tmp_path):
+    import json
+    import shutil
+
+    video = tmp_path / "late.mp4"
+    shutil.copyfile(media["video"], video)
+    job_path = tmp_path / "job.json"
+    job = {
+        "version": 1,
+        "source": {"path": str(video), "size": video.stat().st_size, "duration": 3.0},
+        "ranges": [],
+        "ranges_mode": "keep",
+        "adjust": {},
+    }
+    job_path.write_text(json.dumps(job), encoding="utf-8")
+    monkeypatch.setattr(app, "activate", lambda: None)
+    # The app is quitting by the time the job's video would be queued.
+    monkeypatch.setattr(app, "_quitting", True, raising=False)
+    app.clear_queue()
+    line = _job_line(job_path)
+    app.do_command_line(line)
+    pump_until(lambda: line not in app._open_command_lines)
+    assert line.get_exit_status() == 2
+    assert job_path.exists() and not app.conversion_queue
+    app.job_exit_status = 0
+
+
+def test_job_answers_when_its_edits_fail(app, media, monkeypatch, tmp_path):
+    import json
+    import shutil
+
+    video = tmp_path / "unapplied.mp4"
+    shutil.copyfile(media["video"], video)
+    job_path = tmp_path / "job.json"
+    job = {
+        "version": 1,
+        "source": {"path": str(video), "size": video.stat().st_size, "duration": 3.0},
+        "ranges": [],
+        "ranges_mode": "keep",
+        "adjust": {"rotation": 90},
+    }
+    job_path.write_text(json.dumps(job), encoding="utf-8")
+    errors = []
+    monkeypatch.setattr(app, "show_error_dialog", lambda *args: errors.append(args))
+    monkeypatch.setattr(app, "activate", lambda: None)
+
+    give_edits = app._give_edits
+
+    def fail(*args):
+        give_edits(*args)
+        raise RuntimeError("the queue display failed")
+
+    monkeypatch.setattr(app, "_give_edits", fail)
+    app.clear_queue()
+    line = _job_line(job_path)
+    assert app.do_command_line(line) == 0
+    pump_until(lambda: line not in app._open_command_lines)
+    assert line.get_exit_status() == 2
+    assert len(errors) == 1 and job_path.exists()
+    # The refused edits leave the queued video as it was.
+    assert app.conversion_page.file_metadata[str(video)].get("rotation", 0) == 0
+    app.clear_queue()
+    app.job_exit_status = 0
+
+
+def test_closing_refuses_a_pending_job(media, monkeypatch, tmp_path, tmp_path_factory):
+    import json
+
+    import conftest
+    import main
+
+    # A converter of its own: closing ends the application.
+    monkeypatch.setattr(main, "APP_ID", "br.com.biglinux.converter.ClosingTests")
+    session = conftest.app.__wrapped__(tmp_path_factory)
+    closing = next(session)
+    job_path = tmp_path / "job.json"
+    job = {
+        "version": 1,
+        "source": {
+            "path": str(media["video"]),
+            "size": media["video"].stat().st_size,
+            "duration": 3.0,
+        },
+        "ranges": [],
+        "ranges_mode": "keep",
+        "adjust": {},
+    }
+    job_path.write_text(json.dumps(job), encoding="utf-8")
+    intake = []
+    monkeypatch.setattr(closing, "activate", lambda: None)
+    monkeypatch.setattr(
+        closing, "add_paths_to_queue", lambda *args, **kwargs: intake.append(args)
+    )
+    line = _job_line(job_path)
+    try:
+        closing.do_command_line(line)
+        pump_until(lambda: intake)
+        closing.quit()
+        assert line.get_exit_status() == 2 and closing.job_exit_status == 2
+        assert not closing._open_command_lines and job_path.exists()
+    finally:
+        next(session, None)
+
+
+def test_bad_player_cuts_refused_with_dialog(app, monkeypatch):
+    from gi.repository import Gio
+
+    line = Gio.ApplicationCommandLine(
+        arguments=GLib.Variant("aay", [b"big-video-converter\0"]),
+        options=GLib.Variant("a{sv}", {"segments": GLib.Variant("s", "3-1")}),
+    )
+    errors = []
+    monkeypatch.setattr(app, "show_error_dialog", lambda *args: errors.append(args))
+    monkeypatch.setattr(app, "activate", lambda: None)
+    assert app.do_command_line(line) == 2
+    assert len(errors) == 1
+
+
+def test_player_edits_reach_conversion_settings(app, media, monkeypatch):
+    """A job's picture goes to the video filters in the player's order, and
+    its equalizer and delay to this file's sound alone."""
+    from engine.player_job import job_metadata
+
+    page = app.conversion_page
+    source = str(media["video"])
+    job = {
+        "source": {"path": source, "size": 1, "duration": 3.0},
+        "ranges": [],
+        "ranges_mode": "keep",
+        "adjust": {
+            "picture": {"gamma": 20},
+            "temperature": 4000.0,
+            "effects": [{"id": "vignette", "level": None}],
+            "equalizer": [3, 0, 0, 0, 0, 0, 0, 0, 0, -1.5],
+            "audio_delay": -0.25,
+        },
+    }
+    contexts = []
+    monkeypatch.setattr(page, "current_file_path", source, raising=False)
+    monkeypatch.setattr(
+        page, "_continue_conversion", lambda context: contexts.append(context) or True
+    )
+    monkeypatch.setattr(page, "file_metadata", {source: job_metadata(job)})
+    app.settings_store.save_setting("eq-enabled", True)
+    try:
+        assert page.force_start_conversion(probes={"audio": True})
+    finally:
+        app.settings_store.save_setting("eq-enabled", False)
+    env = contexts[-1]["env_vars"]
+    assert env["video_filter"].startswith(
+        "vignette,colortemperature=temperature=4000,format=gbrp16le,lutrgb="
+    )
+    assert env["eq_bands"] == "3.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,-1.50"
+    assert (env["eq_enabled"], env["eq_octaves"]) == ("1", "1")
+    assert env["audio_delay"] == "-0.250000"
+
+
+def test_job_pauses_leave_the_kept_ranges(app, media, monkeypatch):
+    """Keep mode converts the ranges without the pauses the pre-flight found;
+    without a measure the job is refused, never converted with them."""
+    page = app.conversion_page
+    source = str(media["video"])
+    contexts, errors = [], []
+    monkeypatch.setattr(page, "current_file_path", source, raising=False)
+    monkeypatch.setattr(
+        page, "_continue_conversion", lambda context: contexts.append(context) or True
+    )
+    monkeypatch.setattr(app, "show_error_dialog", lambda *args: errors.append(args))
+    metadata = {
+        "trim_segments": [{"start": 0.5, "end": 2.5}],
+        "output_mode": "join",
+        "duration": 3.0,
+        "remove_pauses": {"min_pause": 1.0, "sensitivity": 3},
+    }
+    monkeypatch.setattr(page, "file_metadata", {source: metadata})
+    pauses = [{"start": 1.0, "stop": 2.0}]
+    assert page.force_start_conversion(probes={"audio": True, "pauses": pauses})
+    assert contexts[-1]["trim_segments"] == [
+        {"start": 0.5, "end": 1.0},
+        {"start": 2.0, "end": 2.5},
+    ]
+    assert contexts[-1]["output_mode"] == "join"
+    failed = {"audio": True, "pauses_error": "Update dpdfnet-native to find pauses."}
+    assert page.force_start_conversion(probes=failed) is False
+    assert errors[-1][0] == "The Pauses Cannot Be Removed"
+    assert "Update dpdfnet-native" in errors[-1][1]
+    assert len(contexts) == 1

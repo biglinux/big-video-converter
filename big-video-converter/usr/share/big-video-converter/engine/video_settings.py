@@ -9,12 +9,14 @@ from engine.ffmpeg_path import get_ffmpeg_executable
 
 logger = logging.getLogger(__name__)
 
-# Video Adjustment Default Values
+# mpv's video equalizer over 100, as the editor's preview sets it: brightness,
+# contrast, gamma and hue from -1 to 1, saturation from 0 to 2.
 VIDEO_ADJUSTMENT_DEFAULTS = {
-    "brightness": 0.0,  # Preview player: -1.0 to 1.0, FFmpeg: -1.0 to 1.0 (direct map)
-    "contrast": 0.0,  # Preview: -1.0 to 1.0; FFmpeg eq neutral is 1.0
-    "saturation": 1.0,  # Preview player: 0.0 to 2.0, FFmpeg: 0.0 to 16.0 (needs conversion)
-    "hue": 0.0,  # -1.0 to 1.0: half a turn each way
+    "brightness": 0.0,
+    "contrast": 0.0,
+    "saturation": 1.0,
+    "hue": 0.0,
+    "gamma": 0.0,
     "crop_left": 0,
     "crop_right": 0,
     "crop_top": 0,
@@ -27,6 +29,7 @@ SETTING_KEYS = {
     "contrast": "preview-contrast",
     "saturation": "preview-saturation",
     "hue": "preview-hue",
+    "gamma": "preview-gamma",
     "crop_left": "preview-crop-left",
     "crop_right": "preview-crop-right",
     "crop_top": "preview-crop-top",
@@ -47,8 +50,52 @@ SHARPEN_FILTERS = {
     "medium": "cas=strength=0.6:planes=1",
     "strong": "cas=strength=0.9:planes=1",
 }
+# The effects a player's job names (docs/player-job.md), each with the range
+# of its level, or None for an effect without one.
+PLAYER_EFFECT_LEVELS = {
+    "monochrome": None,
+    "vignette": None,
+    "vintage": None,
+    "cross_process": None,
+    "color_negative": None,
+    "mosaic": (4, 64),
+    "blur": (1, 20),
+    "motion_trail": (0.80, 0.99),
+    "reduce_grain": (1, 8),
+    "sharpness": (10, 100),
+    "smooth_gradients": None,
+}
 LUT_SUFFIXES = (".cube", ".3dl")
 SHADER_SUFFIXES = (".hook", ".glsl")
+
+
+def player_effect_filter(effect_id: str, level: float | None) -> str:
+    """The filter of a named effect at ``level``, as the player runs it."""
+    match effect_id:
+        case "monochrome" | "vignette":
+            return effect_id
+        case "vintage" | "cross_process" | "color_negative":
+            return f"curves=preset={effect_id}"
+        case "smooth_gradients":
+            return "deband"
+    if level is None:
+        raise ValueError(f"effect {effect_id!r} needs a level")
+    match effect_id:
+        case "mosaic":
+            # The player truncates the block size to whole pixels.
+            return f"pixelize=width={int(level)}:height={int(level)}"
+        case "blur":
+            return f"gblur=sigma={level:g}"
+        case "motion_trail":
+            return f"lagfun=decay={level:g}"
+        case "reduce_grain":
+            return (
+                f"hqdn3d=luma_spatial={level:g}:chroma_spatial={level * 0.75:g}"
+                f":luma_tmp={level * 0.5:g}"
+            )
+        case "sharpness":
+            return f"cas=strength={level / 100:g}"
+    raise ValueError(f"unknown effect {effect_id!r}")
 
 
 @lru_cache(maxsize=1)
@@ -111,8 +158,8 @@ def effects_graph(denoise: str, sharpen: str, effect_file: str) -> str:
     return ",".join(part for part in parts if part)
 
 
-# Threshold for determining if a value needs to be included
-FLOAT_THRESHOLD = 0.01
+# Half of mpv's equalizer step of 0.01: a smaller value changes nothing.
+FLOAT_THRESHOLD = 0.005
 
 
 class CropError(ValueError):
@@ -164,24 +211,33 @@ def get_adjustment_value(settings, name: str):
     return settings.get_value(SETTING_KEYS[name], VIDEO_ADJUSTMENT_DEFAULTS[name])
 
 
-#
-# Value Conversion Functions (Preview Player to FFmpeg)
-#
-def preview_saturation_to_ffmpeg(saturation):
-    """
-    Preview player saturation: 0.0 to 2.0 (1.0 is neutral)
-    FFmpeg eq saturation: 0.0 to 16.0 (1.0 is neutral)
+def picture_filters(settings) -> list[str]:
+    """mpv's video equalizer as FFmpeg filters.
 
-    Mapping strategy:
-    - Below neutral: Preview [0.0, 1.0] → FFmpeg [0.0, 1.0] (direct map)
-    - Above neutral: Preview [1.0, 2.0] → FFmpeg [1.0, 3.0] (scaled map)
+    mpv computes RGB = contrast * matrix(Y, saturation * turned UV) +
+    brightness, then raises each channel to 1 / 8^gamma. The linear part is
+    the same on the luma and chroma planes, with no conversion to lose
+    precision; gamma, which is not linear, needs RGB.
     """
-    if saturation >= 1.0:
-        # Map Preview's [1.0, 2.0] to FFmpeg's [1.0, 3.0]
-        return 1.0 + (saturation - 1.0) * 1.5
-    else:
-        # Direct 1:1 map for values below neutral
-        return saturation
+    filters = []
+    brightness = get_adjustment_value(settings, "brightness")
+    gain = max(0.0, 1.0 + get_adjustment_value(settings, "contrast"))
+    if abs(brightness) > FLOAT_THRESHOLD or abs(gain - 1.0) > FLOAT_THRESHOLD:
+        # Contrast scales from black; brightness lifts RGB, which is luma alone.
+        filters.append(
+            f"lutyuv=y=minval+{gain:.4f}*(val-minval){brightness:+.4f}*(maxval-minval)"
+        )
+    chroma = gain * get_adjustment_value(settings, "saturation")
+    hue = get_adjustment_value(settings, "hue")
+    if abs(hue) > FLOAT_THRESHOLD or abs(chroma - 1.0) > FLOAT_THRESHOLD:
+        # mpv turns the chroma the other way round from FFmpeg's hue filter.
+        filters.append(f"hue=h={-hue * 180 or 0.0:.3f}:s={chroma:.4f}")
+    gamma = get_adjustment_value(settings, "gamma")
+    if abs(gamma) > FLOAT_THRESHOLD:
+        # exp(log()) instead of pow(), whose comma would end the filter.
+        curve = f"maxval*exp(log(val/maxval)*{8**-gamma:.6f})"
+        filters.append(f"format=gbrp16le,lutrgb=r={curve}:g={curve}:b={curve}")
+    return filters
 
 
 #
@@ -194,7 +250,15 @@ def get_ffmpeg_filter_string(
 
     Raises CropError when crop margins are set but cannot be applied.
     """
-    filters = []
+    # A player's effects and temperature run on the picture as it comes,
+    # before the crop: its filter chain comes before mpv's crop.
+    filters = [
+        player_effect_filter(effect["id"], effect["level"])
+        for effect in settings.get_value("preview-effects", None) or ()
+    ]
+    temperature = settings.get_value("preview-temperature", None)
+    if temperature is not None:
+        filters.append(f"colortemperature=temperature={temperature:.0f}")
 
     # Crop, color, hue, rotation, then flip: the order mpv shows them in.
     crop_left = get_adjustment_value(settings, "crop_left")
@@ -229,23 +293,6 @@ def get_ffmpeg_filter_string(
             )
         filters.append(f"crop={crop_width}:{crop_height}:{crop_left}:{crop_top}")
 
-    # Brightness and saturation, calibrated to match the preview.
-    eq_parts = []
-
-    # Preview and FFmpeg eq brightness share the -1.0..1.0 range, 0.0 neutral.
-    brightness = get_adjustment_value(settings, "brightness")
-    if abs(brightness) > FLOAT_THRESHOLD:
-        eq_parts.append(f"brightness={brightness:.3f}")
-
-    contrast = get_adjustment_value(settings, "contrast")
-    if abs(contrast) > FLOAT_THRESHOLD:
-        eq_parts.append(f"contrast={max(0.0, 1.0 + contrast):.3f}")
-
-    saturation = get_adjustment_value(settings, "saturation")
-    if abs(saturation - 1.0) > FLOAT_THRESHOLD:
-        ffmpeg_saturation = preview_saturation_to_ffmpeg(saturation)
-        eq_parts.append(f"saturation={ffmpeg_saturation:.3f}")
-
     # Effects before the color adjustments, as the preview shows them.
     effect_file = settings.get_value("preview-effect-file", "") or ""
     effects = effects_graph(
@@ -256,14 +303,7 @@ def get_ffmpeg_filter_string(
     if effects:
         filters.append(effects)
 
-    if eq_parts:
-        filters.append(f"eq={':'.join(eq_parts)}")
-
-    # eq has no hue; FFmpeg's hue filter takes it.
-    hue = get_adjustment_value(settings, "hue")
-    if abs(hue) > FLOAT_THRESHOLD:
-        # The preview's -1 to 1 is half a turn each way; hue=h= takes degrees.
-        filters.append(f"hue=h={hue * 180:.3f}")
+    filters.extend(picture_filters(settings))
 
     rotation = int(settings.load_setting("preview-rotation", 0))
     rotation = rotation % 360

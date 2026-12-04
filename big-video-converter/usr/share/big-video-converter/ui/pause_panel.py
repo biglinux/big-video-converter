@@ -15,6 +15,8 @@ from engine.ffmpeg_path import get_ffmpeg_executable
 from engine.job_options import OUTPUT_MODES
 from engine.pauses import (
     DEFAULT_VOICE_SENSITIVITY,
+    DENOISER,
+    DENOISER_PACKAGE,
     PAUSE_LENGTHS,
     STEP,
     PauseFinder,
@@ -47,7 +49,7 @@ class Undo(NamedTuple):
 
 
 class PausePanel(Adw.PreferencesGroup):
-    """The controls in the "Remove pauses" card; its row shows ``summary()``."""
+    """The controls in the "Remove Pauses" card; its row shows ``summary()``."""
 
     def __init__(self, page):
         super().__init__()
@@ -281,7 +283,7 @@ class PausePanel(Adw.PreferencesGroup):
                 name = "busy"
             elif self.levels is not None:
                 name = "ready"
-            elif not shutil.which("dpdfnet-enhance"):
+            elif not shutil.which(DENOISER):
                 name = "missing"
             else:
                 name = "start"
@@ -303,7 +305,7 @@ class PausePanel(Adw.PreferencesGroup):
             self.actions.set_visible_child_name("cancel")
         elif name == "missing":
             self.status_row.set_title(
-                _("Unavailable: install {package}").format(package="dpdfnet-native")
+                _("Unavailable: install {package}").format(package=DENOISER_PACKAGE)
             )
         elif name == "silent":
             self.status_row.set_title(_("This video has no sound to find pauses in"))
@@ -398,7 +400,7 @@ class PausePanel(Adw.PreferencesGroup):
         if self.levels is not None:
             self._mark()
             return
-        denoiser = shutil.which("dpdfnet-enhance")
+        denoiser = shutil.which(DENOISER)
         if not denoiser:
             self._show_state("missing")
             return

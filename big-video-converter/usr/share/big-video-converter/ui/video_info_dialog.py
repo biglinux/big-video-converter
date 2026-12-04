@@ -179,7 +179,7 @@ class VideoInfoDialog:
 
         open_button = Gtk.Button.new_from_icon_name("folder-open-symbolic")
         open_button.add_css_class("flat")
-        open_button.set_tooltip_text(_("Open containing folder"))
+        open_button.set_tooltip_text(_("Open Containing Folder"))
         self._connections.connect(
             open_button,
             "clicked",

@@ -189,12 +189,12 @@ class ConversionPage(ConversionStartMixin):
 
         delete_box = Gtk.Box(orientation=Gtk.Orientation.HORIZONTAL, spacing=8)
         delete_box.set_valign(Gtk.Align.CENTER)
-        self.delete_label = Gtk.Label(label=_("Delete original files"), ellipsize=3)
+        self.delete_label = Gtk.Label(label=_("Delete Original Files"), ellipsize=3)
         delete_box.append(self.delete_label)
         self.delete_original_check = Gtk.Switch()
         self.delete_original_check.set_valign(Gtk.Align.CENTER)
         self.delete_original_check.update_property(
-            [Gtk.AccessibleProperty.LABEL], [_("Delete original files")]
+            [Gtk.AccessibleProperty.LABEL], [_("Delete Original Files")]
         )
         delete_box.append(self.delete_original_check)
         options_box.append(delete_box)
@@ -257,7 +257,7 @@ class ConversionPage(ConversionStartMixin):
     def on_folder_button_clicked(self, button) -> None:
         """Open folder chooser dialog to select output folder"""
         dialog = Gtk.FileDialog()
-        dialog.set_title(_("Select the output folder"))
+        dialog.set_title(_("Select the Output Folder"))
         dialog.set_initial_folder(
             Gio.File.new_for_path(self.app.last_accessed_directory)
         )
@@ -546,7 +546,7 @@ class ConversionPage(ConversionStartMixin):
 
         dialog = Adw.AlertDialog()
         connections = SignalConnections(dialog)
-        dialog.set_heading(_("Options for this video"))
+        dialog.set_heading(_("Options for This Video"))
         dialog.set_body(
             _(
                 "Override the general recipe only when this video needs a "
@@ -561,7 +561,7 @@ class ConversionPage(ConversionStartMixin):
         content.set_margin_top(8)
 
         group = Adw.PreferencesGroup()
-        group.set_title(_("Effective result"))
+        group.set_title(_("Effective Result"))
         group.set_description(
             _("General settings remain the default for every other video.")
         )
@@ -761,7 +761,7 @@ class ConversionPage(ConversionStartMixin):
         refresh()
 
         dialog.add_response("cancel", _("Cancel"))
-        dialog.add_response("save", _("Apply to this video"))
+        dialog.add_response("save", _("Apply to This Video"))
         dialog.set_response_appearance("save", Adw.ResponseAppearance.SUGGESTED)
         dialog.set_default_response("save")
         dialog.set_close_response("cancel")

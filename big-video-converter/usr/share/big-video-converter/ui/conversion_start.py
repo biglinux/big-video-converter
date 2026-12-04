@@ -4,6 +4,7 @@ import os
 import subprocess
 import threading
 from copy import deepcopy
+from typing import TYPE_CHECKING
 
 import gi
 
@@ -16,12 +17,20 @@ import re
 from constants import CONVERT_SCRIPT_PATH
 from engine.conversion import run_with_progress_dialog
 from engine.ffmpeg_options import validate_additional_options
-from engine.job_options import freeze, segments_to_convert, snapshot_preset
+from engine.job_options import (
+    freeze,
+    segments_to_convert,
+    snapshot_preset,
+    without_pauses,
+)
 from engine.presets import PresetError, output_container
 from engine.segment_batch import start_segment_batch
 from engine.size_target import prepare_size_job, target_bytes
 from engine.video_settings import CropError, SettingsOverride, get_ffmpeg_filter_string
 from gi.repository import Adw, GLib, Gtk
+
+if TYPE_CHECKING:
+    from main import VideoConverterApp
 
 logger = logging.getLogger(__name__)
 
@@ -30,10 +39,15 @@ _ = gettext.gettext
 # Settings the conversion script reads from its environment are all named so.
 _SCRIPT_SETTING = re.compile(r"[a-z_]+")
 _PROXY_VARIABLES = frozenset({"http_proxy", "https_proxy", "no_proxy", "all_proxy"})
+# The players' equalizer bands are an octave wide (big-multimedia's lavfi chain).
+PLAYER_EQ_OCTAVES = "1"
 
 
 class ConversionStartMixin:
     """Mixin turning the queued file and its settings into a running job."""
+
+    # The application of the page this is mixed into.
+    app: "VideoConverterApp"
 
     def _encoding_environment(self, gpu_override=None, settings=None):
         """Hardware and encoder settings for a job that re-encodes video.
@@ -226,12 +240,20 @@ class ConversionStartMixin:
                     sm.load_setting("compressor-intensity", 1.0)
                 )
 
-            # Equalizer
-            if sm.get_boolean("eq-enabled", False):
+            # Equalizer: a player's, on its file alone, or the general one.
+            if file_metadata.get("equalizer") is not None:
+                env_vars["eq_enabled"] = "1"
+                env_vars["eq_bands"] = ",".join(
+                    f"{gain:.2f}" for gain in file_metadata["equalizer"]
+                )
+                env_vars["eq_octaves"] = PLAYER_EQ_OCTAVES
+            elif sm.get_boolean("eq-enabled", False):
                 env_vars["eq_enabled"] = "1"
                 env_vars["eq_bands"] = str(
                     sm.load_setting("eq-bands", "0,0,0,0,0,0,0,0,0,0")
                 )
+            if file_metadata.get("audio_delay"):
+                env_vars["audio_delay"] = f"{file_metadata['audio_delay']:.6f}"
 
             # Loudness normalization
             if sm.get_boolean("normalize-enabled", False):
@@ -253,12 +275,34 @@ class ConversionStartMixin:
                 trim_segments, output_mode = segments_to_convert(file_metadata)
             except ValueError as error:
                 self.app.show_error_dialog(
-                    _("The segments cannot be removed"),
+                    _("The Segments Cannot Be Removed"),
                     _("“{name}” was not converted: {reason}").format(
                         name=os.path.basename(input_file), reason=error
                     ),
                 )
                 return False
+
+            # A player's job removes the pauses the pre-flight found from
+            # what its ranges keep.
+            if file_metadata.get("remove_pauses"):
+                try:
+                    if "pauses" not in probes:
+                        raise ValueError(
+                            probes.get("pauses_error")
+                            or _("The pauses could not be measured.")
+                        )
+                    trim_segments = without_pauses(
+                        trim_segments, file_metadata.get("duration"), probes["pauses"]
+                    )
+                    output_mode = "join"
+                except ValueError as error:
+                    self.app.show_error_dialog(
+                        _("The Pauses Cannot Be Removed"),
+                        _("“{name}” was not converted: {reason}").format(
+                            name=os.path.basename(input_file), reason=error
+                        ),
+                    )
+                    return False
 
             # Get crop values from per-file metadata (not global settings)
             crop_left = file_metadata.get("crop_left", 0)
@@ -280,6 +324,9 @@ class ConversionStartMixin:
                     "preview-contrast": file_metadata.get("contrast", 0.0),
                     "preview-saturation": file_metadata.get("saturation", 1.0),
                     "preview-hue": file_metadata.get("hue", 0.0),
+                    "preview-gamma": file_metadata.get("gamma", 0.0),
+                    "preview-temperature": file_metadata.get("temperature"),
+                    "preview-effects": file_metadata.get("effects") or [],
                     "preview-rotation": file_metadata.get("rotation", 0),
                     "preview-flip-h": file_metadata.get("flip_h", False),
                     "preview-flip-v": file_metadata.get("flip_v", False),
@@ -307,7 +354,7 @@ class ConversionStartMixin:
                 # result, not a fallback.
                 logger.error("Crop not applicable: %s", error)
                 self.app.show_error_dialog(
-                    _("The crop cannot be applied"),
+                    _("The Crop Cannot Be Applied"),
                     _(
                         "“{name}” was not converted: its picture size could not be read, "
                         "or the crop removes the whole picture. Check the crop in the "
@@ -478,7 +525,7 @@ class ConversionStartMixin:
                         )
                         return
                     dialog = Adw.AlertDialog()
-                    dialog.set_heading(_("These tracks can't be copied into MP4"))
+                    dialog.set_heading(_("These Tracks Can't Be Copied Into MP4"))
                     dialog.set_body(
                         _(
                             "“Copy video without reencoding” keeps the original "
@@ -494,8 +541,8 @@ class ConversionStartMixin:
                         dialog.set_prefer_wide_layout(True)
 
                     dialog.add_response("cancel", _("Cancel"))
-                    dialog.add_response("reencode", _("Reencode (recommended)"))
-                    dialog.add_response("proceed", _("Copy anyway"))
+                    dialog.add_response("reencode", _("Reencode (Recommended)"))
+                    dialog.add_response("proceed", _("Copy Anyway"))
                     dialog.set_response_appearance(
                         "reencode", Adw.ResponseAppearance.SUGGESTED
                     )
@@ -570,7 +617,7 @@ class ConversionStartMixin:
         box.set_size_request(480, -1)
 
         group = Adw.PreferencesGroup()
-        group.set_title(_("Incompatible tracks"))
+        group.set_title(_("Incompatible Tracks"))
 
         for stream in streams:
             codec = (stream.get("codec_name") or "").upper()
@@ -652,7 +699,7 @@ class ConversionStartMixin:
 
         def fail(message):
             self.app.show_error_dialog(
-                _("This video cannot be made to fit the size"), message
+                _("This Video Cannot Be Made to Fit the Size"), message
             )
             self.app.conversion_completed(False, file_path=input_file, job_id=job_id)
             return GLib.SOURCE_REMOVE

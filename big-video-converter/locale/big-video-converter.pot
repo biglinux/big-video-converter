@@ -17,147 +17,200 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=INTEGER; plural=EXPRESSION;\n"
 
+#: usr/share/big-video-converter/constants.py
 msgid "Auto-detect"
 msgstr ""
 
+#: usr/share/big-video-converter/constants.py
 msgid "NVENC (Nvidia)"
 msgstr ""
 
+#: usr/share/big-video-converter/constants.py
 msgid "VAAPI (Intel/AMD)"
 msgstr ""
 
+#: usr/share/big-video-converter/constants.py
 msgid "QSV (Intel)"
 msgstr ""
 
+#: usr/share/big-video-converter/constants.py
 msgid "Vulkan"
 msgstr ""
 
+#: usr/share/big-video-converter/constants.py
 msgid "Software (CPU)"
 msgstr ""
 
+#: usr/share/big-video-converter/constants.py
 msgid "Good (recommended)"
 msgstr ""
 
+#: usr/share/big-video-converter/constants.py
 msgid "Very High"
 msgstr ""
 
+#: usr/share/big-video-converter/constants.py
 msgid "High"
 msgstr ""
 
+#: usr/share/big-video-converter/constants.py
+#: usr/share/big-video-converter/ui/video_edit_sidebar.py
 msgid "Medium"
 msgstr ""
 
+#: usr/share/big-video-converter/constants.py
 msgid "Low"
 msgstr ""
 
+#: usr/share/big-video-converter/constants.py
 msgid "Very Low"
 msgstr ""
 
+#: usr/share/big-video-converter/constants.py
 msgid "Super Low"
 msgstr ""
 
+#: usr/share/big-video-converter/constants.py
 msgid "Copy — No re-encoding"
 msgstr ""
 
+#: usr/share/big-video-converter/constants.py
 msgid "H.264 — Universal (recommended)"
 msgstr ""
 
+#: usr/share/big-video-converter/constants.py
 msgid "H.265 — More efficient"
 msgstr ""
 
+#: usr/share/big-video-converter/constants.py
 msgid "AV1 — Best compression"
 msgstr ""
 
+#: usr/share/big-video-converter/constants.py
 msgid "VP9 — Used by YouTube"
 msgstr ""
 
+#: usr/share/big-video-converter/constants.py
 msgid "ProRes — Professional editing"
 msgstr ""
 
+#: usr/share/big-video-converter/constants.py
 msgid "Balanced (recommended)"
 msgstr ""
 
+#: usr/share/big-video-converter/constants.py
 msgid "Very fast (larger file)"
 msgstr ""
 
+#: usr/share/big-video-converter/constants.py
 msgid "Fast (larger file)"
 msgstr ""
 
+#: usr/share/big-video-converter/constants.py
 msgid "Slightly fast"
 msgstr ""
 
+#: usr/share/big-video-converter/constants.py
 msgid "Slow (smaller file)"
 msgstr ""
 
+#: usr/share/big-video-converter/constants.py
 msgid "Very slow (smallest file)"
 msgstr ""
 
+#: usr/share/big-video-converter/constants.py
 msgid "Extract as separate file"
 msgstr ""
 
+#: usr/share/big-video-converter/constants.py
 msgid "Keep inside the video"
 msgstr ""
 
+#: usr/share/big-video-converter/constants.py
 msgid "Remove"
 msgstr ""
 
+#: usr/share/big-video-converter/constants.py
 msgid "Copy without changes (fastest)"
 msgstr ""
 
+#: usr/share/big-video-converter/constants.py
 msgid "Re-encode audio"
 msgstr ""
 
+#: usr/share/big-video-converter/constants.py
+#: usr/share/big-video-converter/ui/audio_dialog.py
 msgid "Remove audio"
 msgstr ""
 
+#: usr/share/big-video-converter/constants.py
 msgid "AAC (recommended)"
 msgstr ""
 
+#: usr/share/big-video-converter/constants.py
 msgid "Opus (best quality)"
 msgstr ""
 
+#: usr/share/big-video-converter/constants.py
 msgid "AC3 (Dolby Digital)"
 msgstr ""
 
+#: usr/share/big-video-converter/constants.py
 msgid "Original (no change)"
 msgstr ""
 
+#: usr/share/big-video-converter/constants.py
 msgid "4K UHD (3840×2160)"
 msgstr ""
 
+#: usr/share/big-video-converter/constants.py
 msgid "2K QHD (2560×1440)"
 msgstr ""
 
+#: usr/share/big-video-converter/constants.py
 msgid "Full HD (1920×1080)"
 msgstr ""
 
+#: usr/share/big-video-converter/constants.py
 msgid "HD (1280×720)"
 msgstr ""
 
+#: usr/share/big-video-converter/constants.py
 msgid "SD (854×480)"
 msgstr ""
 
+#: usr/share/big-video-converter/constants.py
 msgid "4K UHD Vertical (2160×3840)"
 msgstr ""
 
+#: usr/share/big-video-converter/constants.py
 msgid "2K QHD Vertical (1440×2560)"
 msgstr ""
 
+#: usr/share/big-video-converter/constants.py
 msgid "Full HD Vertical (1080×1920)"
 msgstr ""
 
+#: usr/share/big-video-converter/constants.py
 msgid "HD Vertical (720×1280)"
 msgstr ""
 
+#: usr/share/big-video-converter/constants.py
 msgid "SD Vertical (480×854)"
 msgstr ""
 
+#: usr/share/big-video-converter/constants.py
+#: usr/share/big-video-converter/sidebar_builder.py
+#: usr/share/big-video-converter/sidebar_rows.py
+#: usr/share/big-video-converter/ui/settings_page.py
 msgid "Custom"
 msgstr ""
 
+#: usr/share/big-video-converter/constants.py
 msgid "24 fps (cinema)"
 msgstr ""
 
+#: usr/share/big-video-converter/constants.py
 msgid ""
 "If your GPU supports video encoding, conversion will be much faster.\n"
 "\n"
@@ -168,12 +221,14 @@ msgid ""
 "If the GPU isn’t supported, the system will try partial GPU processing and automatically fall back to Software mode if needed."
 msgstr ""
 
+#: usr/share/big-video-converter/constants.py
 msgid ""
 "Higher quality means a larger file.\n"
 "\n"
 "The default option is a good balance between image quality and file size."
 msgstr ""
 
+#: usr/share/big-video-converter/constants.py
 msgid ""
 "H.264: An older format that works on almost all devices. It takes up more storage space but is the fastest to convert.\n"
 "\n"
@@ -186,30 +241,35 @@ msgid ""
 "ProRes: Professional editing codec (Apple). Preserves maximum quality for video editing workflows. CPU-only, outputs .mov format."
 msgstr ""
 
+#: usr/share/big-video-converter/constants.py
 msgid ""
 "Copy is usually best, fast and preserves full quality.\n"
 "\n"
 "Re-encoding slightly reduces quality but improves compatibility and can reduce file size."
 msgstr ""
 
+#: usr/share/big-video-converter/constants.py
 msgid ""
 "If subtitles are embedded, keeping them is usually best.\n"
 "\n"
 "Some players need an external subtitle file."
 msgstr ""
 
+#: usr/share/big-video-converter/constants.py
 msgid ""
 "Copying video is extremely fast and keeps full image quality.\n"
 "\n"
 "Perfect for cutting or trimming videos for social media."
 msgstr ""
 
+#: usr/share/big-video-converter/constants.py
 msgid ""
 "Slower conversion produces smaller files.\n"
 "\n"
 "Faster presets create larger files but convert in less time."
 msgstr ""
 
+#: usr/share/big-video-converter/constants.py
 msgid ""
 "Audio format (when converting):\n"
 "\n"
@@ -218,6 +278,7 @@ msgid ""
 "• AC3 (Dolby Digital): Good for home theater"
 msgstr ""
 
+#: usr/share/big-video-converter/constants.py
 msgid ""
 "Output size:\n"
 "\n"
@@ -227,6 +288,7 @@ msgid ""
 "• Custom: Set your own dimensions"
 msgstr ""
 
+#: usr/share/big-video-converter/constants.py
 msgid ""
 "Frames per second of the converted video:\n"
 "\n"
@@ -234,21 +296,27 @@ msgid ""
 "• More frames: in-between frames are blended from their neighbors, so motion looks smoother but fast movement leaves a faint trail"
 msgstr ""
 
+#: usr/share/big-video-converter/constants.py
 msgid "Removes grain and the speckles of low-light video. Stronger levels also soften fine detail. Cleaner video compresses into a slightly smaller file."
 msgstr ""
 
+#: usr/share/big-video-converter/constants.py
 msgid "Makes edges and fine detail crisper (AMD contrast adaptive sharpening). Sharper video makes a slightly larger file."
 msgstr ""
 
+#: usr/share/big-video-converter/constants.py
 msgid "Steadies shaky camera footage. The video is analyzed first, so the conversion takes about twice as long; the edges are zoomed in slightly to hide the movement."
 msgstr ""
 
+#: usr/share/big-video-converter/constants.py
 msgid "How the colors of this video are coded. Keep the file's own description unless the preview looks gray and washed out: then the file is HDR without saying so, usually HDR10 (PQ), or HLG for some broadcasts. The conversion reads it the same way."
 msgstr ""
 
+#: usr/share/big-video-converter/constants.py
 msgid "Applies a color look from a LUT file (.cube, .3dl) or an mpv shader (.hook, .glsl) to the whole video."
 msgstr ""
 
+#: usr/share/big-video-converter/constants.py
 msgid ""
 "• MP4: Most compatible\n"
 "• MKV: More features\n"
@@ -256,27 +324,32 @@ msgid ""
 "• WebM: Web optimized (VP9/AV1)"
 msgstr ""
 
+#: usr/share/big-video-converter/constants.py
 msgid ""
 "• Move right: Brighter\n"
 "• Move left: Darker\n"
 "• Default: 0 (no change)"
 msgstr ""
 
+#: usr/share/big-video-converter/constants.py
 msgid ""
 "• Move right: More vivid\n"
 "• Move left: More muted\n"
 "• Default: 0% (no change)"
 msgstr ""
 
+#: usr/share/big-video-converter/constants.py
 msgid ""
 "• Positive: More red/yellow\n"
 "• Negative: More blue/green\n"
 "• Default: 0 (no change)"
 msgstr ""
 
+#: usr/share/big-video-converter/constants.py
 msgid "Crop the video's edges to keep only the part you need."
 msgstr ""
 
+#: usr/share/big-video-converter/constants.py
 msgid ""
 "Select parts of the video to keep.\n"
 "\n"
@@ -286,12 +359,25 @@ msgid ""
 " ideal for creating short videos for social media."
 msgstr ""
 
+#: usr/share/big-video-converter/constants.py
+msgid "Or remove the selected parts and keep the rest of the video in one file."
+msgstr ""
+
+#: usr/share/big-video-converter/constants.py
 msgid ""
 "Run decode on the CPU and encode on the GPU.\n"
 "\n"
 "Usually best left disabled, but can help with certain compatibility issues."
 msgstr ""
 
+#: usr/share/big-video-converter/constants.py
+msgid ""
+"Televisions play 4K video only in H.265 (or VP9/AV1), never in H.264.\n"
+"\n"
+"When enabled, an H.264 conversion whose output is wider than 1920 px is encoded as H.265 instead. Other codecs and smaller outputs are not changed."
+msgstr ""
+
+#: usr/share/big-video-converter/constants.py
 msgid ""
 "Audio quality:\n"
 "\n"
@@ -302,6 +388,7 @@ msgid ""
 "• Default: Auto (encoder decides)"
 msgstr ""
 
+#: usr/share/big-video-converter/constants.py
 msgid ""
 "Number of audio channels:\n"
 "\n"
@@ -312,6 +399,7 @@ msgid ""
 "• Default: Keep original"
 msgstr ""
 
+#: usr/share/big-video-converter/constants.py
 msgid ""
 "Advanced: Custom FFmpeg options.\n"
 "\n"
@@ -320,9 +408,11 @@ msgid ""
 "• Example: -ss 60 -t 30 (skip 60s, take 30s)"
 msgstr ""
 
+#: usr/share/big-video-converter/constants.py
 msgid "Skips all remaining processes and just exports the embedded subtitles as an SRT file."
 msgstr ""
 
+#: usr/share/big-video-converter/constants.py
 msgid ""
 "Reduces background noise from speech with a neural network.\n"
 "\n"
@@ -331,6 +421,7 @@ msgid ""
 "• Automatically re-encodes audio if set to copy"
 msgstr ""
 
+#: usr/share/big-video-converter/constants.py
 msgid ""
 "Adjust the intensity of noise reduction\n"
 "\n"
@@ -339,6 +430,7 @@ msgid ""
 "• Lower values preserve more original audio"
 msgstr ""
 
+#: usr/share/big-video-converter/constants.py
 msgid ""
 "Noise gate silences audio below a volume threshold\n"
 "\n"
@@ -348,12 +440,15 @@ msgid ""
 "Adjust intensity from low to maximum."
 msgstr ""
 
+#: usr/share/big-video-converter/constants.py
 msgid "Cancel conversion of this file"
 msgstr ""
 
+#: usr/share/big-video-converter/constants.py
 msgid "Skip this file and do not convert it"
 msgstr ""
 
+#: usr/share/big-video-converter/constants.py
 msgid ""
 "Copies the video stream without re-encoding — instant and lossless.\n"
 "\n"
@@ -362,146 +457,869 @@ msgid ""
 "Does not allow changing video codec, resolution or applying video filters."
 msgstr ""
 
+#: usr/share/big-video-converter/constants.py
 msgid "Uses H.264, the most widely supported codec. Works on virtually every device, browser and player. A great default choice when compatibility matters most."
 msgstr ""
 
+#: usr/share/big-video-converter/constants.py
 msgid "Uses H.265 (HEVC), which provides better compression than H.264 — about 30% smaller files at the same quality. Supported by most modern devices and players."
 msgstr ""
 
+#: usr/share/big-video-converter/constants.py
 msgid "Uses AV1, the latest generation codec with the best compression available. Produces the smallest files but encoding is slower. Ideal for archiving or uploading where size matters most."
 msgstr ""
 
-msgid "Some folders were skipped"
+#: usr/share/big-video-converter/engine/conversion.py
+msgid "The file container could not be read. It may be a corrupted download or an unsupported format."
 msgstr ""
 
+#: usr/share/big-video-converter/engine/conversion.py
+msgid "File or folder not found."
+msgstr ""
+
+#: usr/share/big-video-converter/engine/conversion.py
+msgid "Permission denied — check file/folder permissions."
+msgstr ""
+
+#: usr/share/big-video-converter/engine/conversion.py
+msgid "There is no space left on the disk."
+msgstr ""
+
+#: usr/share/big-video-converter/engine/conversion.py
+msgid "The file appears to be corrupted or in an unsupported format."
+msgstr ""
+
+#: usr/share/big-video-converter/engine/conversion.py
+msgid "A track of this file cannot be stored in the chosen container. Try MKV."
+msgstr ""
+
+#: usr/share/big-video-converter/engine/conversion.py
+msgid "This codec is not supported on your system."
+msgstr ""
+
+#: usr/share/big-video-converter/engine/conversion.py
+msgid "A required decoder is not installed."
+msgstr ""
+
+#: usr/share/big-video-converter/engine/conversion.py
+msgid "A required encoder is not installed."
+msgstr ""
+
+#: usr/share/big-video-converter/engine/conversion.py
+msgid "Failed to initialize the encoder — the selected settings may be incompatible."
+msgstr ""
+
+#: usr/share/big-video-converter/engine/conversion.py
+msgid "Hardware acceleration failed. Try disabling GPU encoding."
+msgstr ""
+
+#: usr/share/big-video-converter/engine/conversion.py
+msgid "Not enough memory to complete the conversion."
+msgstr ""
+
+#: usr/share/big-video-converter/engine/conversion.py
+msgid "The file does not contain a valid media stream."
+msgstr ""
+
+#: usr/share/big-video-converter/engine/conversion.py
+msgid "The video file is incomplete or damaged (missing metadata)."
+msgstr ""
+
+#: usr/share/big-video-converter/engine/conversion.py
+msgid "Could not decode the file — it may be corrupted."
+msgstr ""
+
+#: usr/share/big-video-converter/engine/conversion.py
+msgid "The conversion command was built incorrectly. Please report this problem."
+msgstr ""
+
+#: usr/share/big-video-converter/engine/conversion.py
+msgid "FFmpeg rejected the conversion command. Check the additional options."
+msgstr ""
+
+#: usr/share/big-video-converter/engine/conversion.py
+msgid "The GPU could not be opened. Try disabling GPU encoding."
+msgstr ""
+
+#: usr/share/big-video-converter/engine/conversion.py
+msgid "The encoder stopped making progress and was terminated."
+msgstr ""
+
+#: usr/share/big-video-converter/engine/conversion.py
+msgid "WebM holds only VP8, VP9 or AV1 video and Vorbis or Opus audio. Choose one of those codecs, or MKV to keep the original ones."
+msgstr ""
+
+#: usr/share/big-video-converter/engine/conversion.py
+msgid "The conversion finished without producing a file."
+msgstr ""
+
+#: usr/share/big-video-converter/engine/conversion.py
+#, python-brace-format
+msgid "Conversion failed with code {0}"
+msgstr ""
+
+#: usr/share/big-video-converter/engine/conversion.py
+#, python-brace-format
+msgid "Video stream: codec={codec}, pixel format={pixel_format}"
+msgstr ""
+
+#: usr/share/big-video-converter/engine/conversion.py
+msgid "Could not analyze the video stream with ffprobe"
+msgstr ""
+
+#: usr/share/big-video-converter/engine/conversion.py
+#, python-brace-format
+msgid "Error starting conversion: {0}"
+msgstr ""
+
+#: usr/share/big-video-converter/engine/conversion.py
+msgid "The conversion could not start."
+msgstr ""
+
+#: usr/share/big-video-converter/engine/conversion.py
+msgid "Preparing…"
+msgstr ""
+
+#: usr/share/big-video-converter/engine/conversion.py
+msgid "Extracting subtitles…"
+msgstr ""
+
+#: usr/share/big-video-converter/engine/conversion.py
+msgid "Measuring camera shake…"
+msgstr ""
+
+#: usr/share/big-video-converter/engine/conversion.py
+msgid "Checking the GPU encoder…"
+msgstr ""
+
+#: usr/share/big-video-converter/engine/conversion.py
+msgid "GPU unavailable, using the processor"
+msgstr ""
+
+#: usr/share/big-video-converter/engine/conversion.py
+msgid "Adding subtitles…"
+msgstr ""
+
+#: usr/share/big-video-converter/engine/conversion.py
+msgid "Copying without re-encoding"
+msgstr ""
+
+#: usr/share/big-video-converter/engine/conversion.py
+msgid "Full GPU acceleration"
+msgstr ""
+
+#: usr/share/big-video-converter/engine/conversion.py
+msgid "Software Decoding and GPU encoding"
+msgstr ""
+
+#: usr/share/big-video-converter/engine/conversion.py
+msgid "Software encoding"
+msgstr ""
+
+#: usr/share/big-video-converter/engine/conversion.py
+msgid "Analyzing the video for the target size…"
+msgstr ""
+
+#: usr/share/big-video-converter/engine/conversion.py
+#: usr/share/big-video-converter/ui/queue_item_row.py
+msgid "Starting process..."
+msgstr ""
+
+#: usr/share/big-video-converter/engine/conversion.py
+#, python-brace-format
+msgid "Input probe unavailable: {0}"
+msgstr ""
+
+#: usr/share/big-video-converter/engine/conversion.py
+#: usr/share/big-video-converter/ui/progress_page.py
+msgid "Conversion cancelled"
+msgid_plural "Conversions cancelled"
+msgstr[0] ""
+msgstr[1] ""
+
+#: usr/share/big-video-converter/engine/conversion.py
+msgid "No progress detected. Process may be stuck."
+msgstr ""
+
+#: usr/share/big-video-converter/engine/conversion.py
+#, python-brace-format
+msgid "Output duration not verified: {0}"
+msgstr ""
+
+#: usr/share/big-video-converter/engine/conversion.py
+#: usr/share/big-video-converter/engine/segment_batch.py
+msgid "The output holds only part of the original"
+msgstr ""
+
+#: usr/share/big-video-converter/engine/conversion.py
+#: usr/share/big-video-converter/engine/segment_batch.py
+msgid "The output could not be verified against the input"
+msgstr ""
+
+#: usr/share/big-video-converter/engine/conversion.py
+#: usr/share/big-video-converter/engine/segment_batch.py
+msgid "The output does not carry every subtitle track of the original"
+msgstr ""
+
+#: usr/share/big-video-converter/engine/conversion.py
+msgid "Checking output file..."
+msgstr ""
+
+#: usr/share/big-video-converter/engine/conversion.py
+msgid "Original deleted after output validation"
+msgstr ""
+
+#: usr/share/big-video-converter/engine/conversion.py
+msgid "Original moved to the Trash after output validation"
+msgstr ""
+
+#: usr/share/big-video-converter/engine/conversion.py
+#: usr/share/big-video-converter/engine/segment_batch.py
+#, python-brace-format
+msgid "Original preserved: {0}"
+msgstr ""
+
+#: usr/share/big-video-converter/engine/conversion.py
+#: usr/share/big-video-converter/ui/queue_item_row.py
+msgid "Failed"
+msgstr ""
+
+#: usr/share/big-video-converter/engine/dependency_checker.py
+msgid "The full FFmpeg comes from the RPM Fusion repository, which must be enabled first. The command replaces the limited ffmpeg-free package."
+msgstr ""
+
+#: usr/share/big-video-converter/engine/ffmpeg_options.py
+#, python-brace-format
+msgid "Additional options could not be parsed: {0}"
+msgstr ""
+
+#: usr/share/big-video-converter/engine/ffmpeg_options.py
+#, python-brace-format
+msgid "The FFmpeg option “{0}” is not allowed. Remove it from the additional options to continue."
+msgstr ""
+
+#: usr/share/big-video-converter/engine/ffmpeg_options.py
+#, python-brace-format
+msgid "Additional options contain characters that are not allowed: {0}"
+msgstr ""
+
+#: usr/share/big-video-converter/engine/job_options.py
+#, python-brace-format
+msgid "The segment {0} starts before the previous one ends; list the segments in order without overlaps."
+msgstr ""
+
+#: usr/share/big-video-converter/engine/job_options.py
+msgid "The length of the video is unknown, so the segments cannot be removed. Open the video in the editor and try again."
+msgstr ""
+
+#: usr/share/big-video-converter/engine/job_options.py
+msgid "The segments to remove cover the whole video: nothing would be left."
+msgstr ""
+
+#: usr/share/big-video-converter/engine/job_options.py
+msgid "The length of the video is unknown, so its pauses cannot be removed."
+msgstr ""
+
+#: usr/share/big-video-converter/engine/job_options.py
+msgid "The parts to keep are all pauses: nothing would be left."
+msgstr ""
+
+#: usr/share/big-video-converter/engine/pauses.py
+msgid "Update dpdfnet-native to find pauses."
+msgstr ""
+
+#: usr/share/big-video-converter/engine/pauses.py
+#, python-brace-format
+msgid "Removing pauses needs the {package} package."
+msgstr ""
+
+#: usr/share/big-video-converter/engine/player_job.py
+#, python-brace-format
+msgid "The edits sent by the player could not be read: {detail}"
+msgstr ""
+
+#: usr/share/big-video-converter/engine/player_job.py
+#, python-brace-format
+msgid "The job file from the player could not be opened: {reason}"
+msgstr ""
+
+#: usr/share/big-video-converter/engine/player_job.py
+msgid "The player saved these edits in a newer format. Update Big Video Converter, then save the video in the player again."
+msgstr ""
+
+#: usr/share/big-video-converter/engine/player_job.py
+msgid "The parts to remove cover the whole video: nothing would be left."
+msgstr ""
+
+#: usr/share/big-video-converter/engine/player_job.py
+#, python-brace-format
+msgid "The video “{path}” could not be opened: {reason}"
+msgstr ""
+
+#: usr/share/big-video-converter/engine/player_job.py
+#, python-brace-format
+msgid "“{path}” is not a video file."
+msgstr ""
+
+#: usr/share/big-video-converter/engine/player_job.py
+#, python-brace-format
+msgid "The video “{path}” changed after the player saved the edits. Open it in the player and save it again."
+msgstr ""
+
+#: usr/share/big-video-converter/engine/player_job.py
+#, python-brace-format
+msgid "The video “{path}” could not be read."
+msgstr ""
+
+#: usr/share/big-video-converter/engine/player_job.py
+#, python-brace-format
+msgid "“{path}” has no picture."
+msgstr ""
+
+#: usr/share/big-video-converter/engine/player_job.py
+#, python-brace-format
+msgid "The picture size of “{path}” could not be read."
+msgstr ""
+
+#: usr/share/big-video-converter/engine/player_job.py
+#, python-brace-format
+msgid "The crop does not fit inside the picture of “{path}”. Open it in the player and save it again."
+msgstr ""
+
+#: usr/share/big-video-converter/engine/player_job.py
+#, python-brace-format
+msgid "“{path}” has no sound, so its pauses cannot be found."
+msgstr ""
+
+#: usr/share/big-video-converter/engine/player_job.py
+#, python-brace-format
+msgid "Removing pauses needs the {package} package. Install it, then save the video in the player again."
+msgstr ""
+
+#: usr/share/big-video-converter/engine/presets.py
+msgid "Copy video"
+msgstr ""
+
+#: usr/share/big-video-converter/engine/presets.py
+#: usr/share/big-video-converter/ui/conversion_page.py
+#, python-brace-format
+msgid "up to {size}"
+msgstr ""
+
+#: usr/share/big-video-converter/engine/presets.py
+msgid "The preset text is empty or too large."
+msgstr ""
+
+#: usr/share/big-video-converter/engine/presets.py
+#, python-brace-format
+msgid "The preset is not valid TOML: {0}"
+msgstr ""
+
+#: usr/share/big-video-converter/engine/presets.py
+msgid "The preset is not valid TOML: its tables are nested too deeply."
+msgstr ""
+
+#: usr/share/big-video-converter/engine/presets.py
+msgid "The preset must be a TOML table."
+msgstr ""
+
+#: usr/share/big-video-converter/engine/presets.py
+#, python-brace-format
+msgid "[{0}] must be a table."
+msgstr ""
+
+#: usr/share/big-video-converter/engine/presets.py
+#, python-brace-format
+msgid "[{0}] {1} is required."
+msgstr ""
+
+#: usr/share/big-video-converter/engine/presets.py
+#, python-brace-format
+msgid "[{0}] {1} must be one of: {2}"
+msgstr ""
+
+#: usr/share/big-video-converter/engine/presets.py
+#, python-brace-format
+msgid "[{0}] {1} must be a short text."
+msgstr ""
+
+#: usr/share/big-video-converter/engine/presets.py
+#, python-brace-format
+msgid "[{0}] {1} must be a whole number between {2} and {3}."
+msgstr ""
+
+#: usr/share/big-video-converter/engine/presets.py
+#, python-brace-format
+msgid "[{0}] {1} must be true or false."
+msgstr ""
+
+#: usr/share/big-video-converter/engine/presets.py
+#, python-brace-format
+msgid "[{0}] {1}: {2}"
+msgstr ""
+
+#: usr/share/big-video-converter/engine/presets.py
+#, python-brace-format
+msgid "[encoder.{0}] must be a table with an args list."
+msgstr ""
+
+#: usr/share/big-video-converter/engine/presets.py
+#, python-brace-format
+msgid "[encoder.{0}] args must be a list of strings."
+msgstr ""
+
+#: usr/share/big-video-converter/engine/presets.py
+#, python-brace-format
+msgid "[encoder.{0}] has too many arguments."
+msgstr ""
+
+#: usr/share/big-video-converter/engine/presets.py
+#, python-brace-format
+msgid "[encoder.{0}]: {1}"
+msgstr ""
+
+#: usr/share/big-video-converter/engine/presets.py
+#, python-brace-format
+msgid "Unsupported preset format {0}; this version reads format {1}."
+msgstr ""
+
+#: usr/share/big-video-converter/engine/presets.py
+#, python-brace-format
+msgid "Unknown section(s): {0}"
+msgstr ""
+
+#: usr/share/big-video-converter/engine/presets.py
+msgid "[preset] name is required."
+msgstr ""
+
+#: usr/share/big-video-converter/engine/presets.py
+msgid "[preset] tags must be a list of short words."
+msgstr ""
+
+#: usr/share/big-video-converter/engine/presets.py
+msgid "[video] resolution must look like 1920x1080."
+msgstr ""
+
+#: usr/share/big-video-converter/engine/presets.py
+msgid "[video] fps must be a number between 1 and 240."
+msgstr ""
+
+#: usr/share/big-video-converter/engine/presets.py
+msgid "[video] pixel_format must be an FFmpeg pixel format name such as yuv420p."
+msgstr ""
+
+#: usr/share/big-video-converter/engine/presets.py
+#, python-brace-format
+msgid "[video] has unknown key(s): {0}"
+msgstr ""
+
+#: usr/share/big-video-converter/engine/presets.py
+msgid "[audio] bitrate must look like 192k."
+msgstr ""
+
+#: usr/share/big-video-converter/engine/presets.py
+#, python-brace-format
+msgid "[audio] has unknown key(s): {0}"
+msgstr ""
+
+#: usr/share/big-video-converter/engine/presets.py
+#, python-brace-format
+msgid "[subtitles] has unknown key(s): {0}"
+msgstr ""
+
+#: usr/share/big-video-converter/engine/presets.py
+#, python-brace-format
+msgid "[container] has unknown key(s): {0}"
+msgstr ""
+
+#: usr/share/big-video-converter/engine/presets.py
+#, python-brace-format
+msgid "[ffmpeg] has unknown key(s): {0}"
+msgstr ""
+
+#: usr/share/big-video-converter/engine/presets.py
+#, python-brace-format
+msgid "[size] has unknown key(s): {0}"
+msgstr ""
+
+#: usr/share/big-video-converter/engine/presets.py
+#, python-brace-format
+msgid "[encoder.{0}] is not an encoder name."
+msgstr ""
+
+#: usr/share/big-video-converter/engine/presets.py
+msgid "A preset that copies the video cannot carry encoder arguments."
+msgstr ""
+
+#: usr/share/big-video-converter/engine/presets.py
+#, python-brace-format
+msgid "Invalid preset identifier: {0}"
+msgstr ""
+
+#: usr/share/big-video-converter/engine/presets.py
+#, python-brace-format
+msgid "Could not read the preset: {0}"
+msgstr ""
+
+#: usr/share/big-video-converter/engine/presets.py
+msgid "The preset is not UTF-8 text."
+msgstr ""
+
+#: usr/share/big-video-converter/engine/presets.py
+msgid "Bundled presets cannot be deleted; duplicate one to edit it."
+msgstr ""
+
+#: usr/share/big-video-converter/engine/presets.py
+#, python-brace-format
+msgid "{0} (copy)"
+msgstr ""
+
+#: usr/share/big-video-converter/engine/segment_batch.py
+msgid "The keyframes of the video are too far apart to split it into parts under the size limit."
+msgstr ""
+
+#: usr/share/big-video-converter/engine/segment_batch.py
+msgid "The video could not be split into parts under the size limit."
+msgstr ""
+
+#: usr/share/big-video-converter/engine/segment_batch.py
+#, python-brace-format
+msgid "{0} subtitle track could not be extracted and was left out."
+msgid_plural "{0} subtitle tracks could not be extracted and were left out."
+msgstr[0] ""
+msgstr[1] ""
+
+#: usr/share/big-video-converter/engine/segment_batch.py
+#, python-brace-format
+msgid "{0} cannot hold picture subtitles (PGS, DVD): {1} track left out. Choose MKV to keep it."
+msgid_plural "{0} cannot hold picture subtitles (PGS, DVD): {1} tracks left out. Choose MKV to keep them."
+msgstr[0] ""
+msgstr[1] ""
+
+#: usr/share/big-video-converter/engine/segment_batch.py
+#, python-brace-format
+msgid "Part {0} starts {1:.3f} s after a keyframe, where a stream copy would have to begin. Re-encoding the video instead, so every part starts exactly where it was cut; this takes longer."
+msgstr ""
+
+#: usr/share/big-video-converter/engine/segment_batch.py
+msgid "Splitting into parts…"
+msgstr ""
+
+#: usr/share/big-video-converter/engine/segment_batch.py
+msgid "Completed — re-encoded: a cut was not on a keyframe"
+msgstr ""
+
+#: usr/share/big-video-converter/engine/segment_batch.py
+#, python-brace-format
+msgid "Split into {0} part that fits the size limit. The video was re-encoded because a cut did not start on a keyframe."
+msgid_plural "Split into {0} parts that fit the size limit. The video was re-encoded because a cut did not start on a keyframe."
+msgstr[0] ""
+msgstr[1] ""
+
+#: usr/share/big-video-converter/engine/segment_batch.py
+#, python-brace-format
+msgid "Split into {0} part that fits the size limit."
+msgid_plural "Split into {0} parts that fit the size limit."
+msgstr[0] ""
+msgstr[1] ""
+
+#: usr/share/big-video-converter/engine/segment_batch.py
+msgid "Conversion completed successfully! The video was re-encoded because a cut did not start on a keyframe."
+msgstr ""
+
+#: usr/share/big-video-converter/engine/segment_batch.py
+msgid "Conversion completed successfully!"
+msgstr ""
+
+#: usr/share/big-video-converter/engine/segment_batch.py
+#, python-brace-format
+msgid "All {0} segment has been joined successfully! The video was re-encoded because a cut did not start on a keyframe."
+msgid_plural "All {0} segments have been joined successfully! The video was re-encoded because a cut did not start on a keyframe."
+msgstr[0] ""
+msgstr[1] ""
+
+#: usr/share/big-video-converter/engine/segment_batch.py
+#, python-brace-format
+msgid "All {0} segment has been joined successfully!"
+msgid_plural "All {0} segments have been joined successfully!"
+msgstr[0] ""
+msgstr[1] ""
+
+#: usr/share/big-video-converter/engine/segment_batch.py
+#, python-brace-format
+msgid "All {0} segment has been processed successfully! The video was re-encoded because a cut did not start on a keyframe."
+msgid_plural "All {0} segments have been processed successfully! The video was re-encoded because a cut did not start on a keyframe."
+msgstr[0] ""
+msgstr[1] ""
+
+#: usr/share/big-video-converter/engine/segment_batch.py
+#, python-brace-format
+msgid "All {0} segment has been processed successfully!"
+msgid_plural "All {0} segments have been processed successfully!"
+msgstr[0] ""
+msgstr[1] ""
+
+#: usr/share/big-video-converter/engine/size_target.py
+msgid "WhatsApp video"
+msgstr ""
+
+#: usr/share/big-video-converter/engine/size_target.py
+msgid "Discord"
+msgstr ""
+
+#: usr/share/big-video-converter/engine/size_target.py
+msgid "E-mail"
+msgstr ""
+
+#: usr/share/big-video-converter/engine/size_target.py
+msgid "Upload sites"
+msgstr ""
+
+#: usr/share/big-video-converter/engine/size_target.py
+msgid "Telegram or WhatsApp document"
+msgstr ""
+
+#: usr/share/big-video-converter/engine/size_target.py
+msgid "Telegram Premium document"
+msgstr ""
+
+#: usr/share/big-video-converter/engine/size_target.py
+msgid "FAT32 drive"
+msgstr ""
+
+#: usr/share/big-video-converter/engine/size_target.py
+msgid "Copied as it is: it already fits"
+msgstr ""
+
+#: usr/share/big-video-converter/engine/size_target.py
+msgid "Converted at the chosen quality: it already fits"
+msgstr ""
+
+#: usr/share/big-video-converter/engine/size_target.py
+#, python-brace-format
+msgid "Split without re-encoding into {0} part"
+msgid_plural "Split without re-encoding into {0} parts"
+msgstr[0] ""
+msgstr[1] ""
+
+#: usr/share/big-video-converter/engine/size_target.py
+msgid "Converted at the chosen quality, then split into even parts"
+msgstr ""
+
+#: usr/share/big-video-converter/engine/size_target.py
+msgid "original resolution"
+msgstr ""
+
+#: usr/share/big-video-converter/engine/size_target.py
+#, python-brace-format
+msgid "{picture} at {rate} Mbit/s"
+msgstr ""
+
+#: usr/share/big-video-converter/engine/size_target.py
+#, python-brace-format
+msgid "audio at {rate} kbit/s"
+msgstr ""
+
+#: usr/share/big-video-converter/file_intake.py
+msgid "Some Folders Were Skipped"
+msgstr ""
+
+#: usr/share/big-video-converter/file_intake.py
 #, python-brace-format
 msgid "{0} folder could not be read; its videos were not added."
 msgid_plural "{0} folders could not be read; their videos were not added."
 msgstr[0] ""
 msgstr[1] ""
 
+#: usr/share/big-video-converter/file_intake.py
 msgid "Select Video Files"
 msgstr ""
 
+#: usr/share/big-video-converter/file_intake.py
 msgid "Video Files"
 msgstr ""
 
+#: usr/share/big-video-converter/file_intake.py
 msgid "Select Folder with Video Files"
 msgstr ""
 
+#: usr/share/big-video-converter/file_intake.py
 msgid "Files Added"
 msgstr ""
 
+#: usr/share/big-video-converter/file_intake.py
 #, python-brace-format
 msgid "{count} video file has been added to the queue."
 msgid_plural "{count} video files have been added to the queue."
 msgstr[0] ""
 msgstr[1] ""
 
+#: usr/share/big-video-converter/file_intake.py
 msgid "No Files Found"
 msgstr ""
 
+#: usr/share/big-video-converter/file_intake.py
 msgid "No valid video files were found in the selected folder."
 msgstr ""
 
+#: usr/share/big-video-converter/file_intake.py
+#: usr/share/big-video-converter/ui/header_bar.py
 msgid "Add Network File"
 msgstr ""
 
+#: usr/share/big-video-converter/file_intake.py
 msgid ""
 "Connect to a remote server to browse and add video files.\n"
 "Files are accessed directly from the network without downloading."
 msgstr ""
 
+#: usr/share/big-video-converter/file_intake.py
 msgid "Connection"
 msgstr ""
 
+#: usr/share/big-video-converter/file_intake.py
 msgid "Protocol"
 msgstr ""
 
+#: usr/share/big-video-converter/file_intake.py
 msgid "Server"
 msgstr ""
 
+#: usr/share/big-video-converter/file_intake.py
 msgid "Port"
 msgstr ""
 
+#: usr/share/big-video-converter/file_intake.py
 msgid "Username"
 msgstr ""
 
+#: usr/share/big-video-converter/file_intake.py
 msgid "Remote Path"
 msgstr ""
 
+#: usr/share/big-video-converter/file_intake.py
 msgid "Connect and Browse"
 msgstr ""
 
+#: usr/share/big-video-converter/file_intake.py
 msgid "Please enter a server address."
 msgstr ""
 
+#: usr/share/big-video-converter/file_intake.py
 msgid "The port must be a number from 1 to 65535."
 msgstr ""
 
+#: usr/share/big-video-converter/file_intake.py
 msgid "Connecting..."
 msgstr ""
 
+#: usr/share/big-video-converter/file_intake.py
 #, python-brace-format
 msgid "Connection failed: {}"
 msgstr ""
 
+#: usr/share/big-video-converter/file_intake.py
+#: usr/share/big-video-converter/main.py
+#: usr/share/big-video-converter/ui/video_edit_segments.py
 msgid "Error"
 msgstr ""
 
+#: usr/share/big-video-converter/file_intake.py
 msgid "Connected but could not resolve local path. Try browsing via file manager."
 msgstr ""
 
+#: usr/share/big-video-converter/file_intake.py
 msgid "Select Network Video Files"
 msgstr ""
 
+#: usr/share/big-video-converter/main.py
+msgid "NVIDIA Moved This Card's Driver to its Legacy Branch"
+msgstr ""
+
+#: usr/share/big-video-converter/main.py
+#, python-brace-format
+msgid "With driver {version}, the FFmpeg installed here cannot encode on the NVIDIA card (NVENC), so videos are encoded by another graphics card or by the processor. An FFmpeg that keeps support for the legacy driver brings NVENC back: {package}, from the AUR, usually does. Install it?"
+msgstr ""
+
+#: usr/share/big-video-converter/main.py
+msgid "Not Now"
+msgstr ""
+
+#: usr/share/big-video-converter/main.py
+msgid "Install…"
+msgstr ""
+
+#: usr/share/big-video-converter/main.py
+msgid "The Package Manager Could Not Be Opened"
+msgstr ""
+
+#: usr/share/big-video-converter/main.py
+#, python-brace-format
+msgid "Install {package} from the AUR with your package manager."
+msgstr ""
+
+#: usr/share/big-video-converter/main.py
 msgid "Main"
 msgstr ""
 
+#: usr/share/big-video-converter/main.py
 msgid "Only subtitles will be extracted; videos will not be converted"
 msgstr ""
 
+#: usr/share/big-video-converter/main.py
 msgid "Stop converting and close?"
 msgstr ""
 
+#: usr/share/big-video-converter/main.py
 msgid "Conversions are still running. Closing stops unfinished work and keeps its originals."
 msgstr ""
 
-msgid "Keep converting"
+#: usr/share/big-video-converter/main.py
+#: usr/share/big-video-converter/ui/progress_page.py
+msgid "Keep Converting"
 msgstr ""
 
-msgid "Stop and close"
+#: usr/share/big-video-converter/main.py
+msgid "Stop and Close"
 msgstr ""
 
+#: usr/share/big-video-converter/main.py
 msgid "Queue"
 msgstr ""
 
+#: usr/share/big-video-converter/main.py
 msgid "Editor"
 msgstr ""
 
+#: usr/share/big-video-converter/main.py
 msgid "Progress"
 msgstr ""
 
+#: usr/share/big-video-converter/main.py
+#: usr/share/big-video-converter/queue_runner.py
+#: usr/share/big-video-converter/ui/file_queue_row.py
 msgid "File not found"
 msgstr ""
 
-msgid "Edit video"
-msgstr ""
-
+#: usr/share/big-video-converter/main.py
 msgid "Could not load video file"
 msgstr ""
 
-msgid "Conversion in progress"
+#: usr/share/big-video-converter/main.py
+msgid "Conversion in Progress"
 msgstr ""
 
+#: usr/share/big-video-converter/main.py
 msgid "New videos can be added when the current conversions finish."
 msgstr ""
 
+#: usr/share/big-video-converter/main.py
 msgid "This file cannot be opened"
 msgid_plural "These files cannot be opened"
 msgstr[0] ""
 msgstr[1] ""
 
+#: usr/share/big-video-converter/main.py
 #, python-brace-format
 msgid ""
 "It is not on a local or mounted drive. Open its network share in the file manager, or use “Add Network File”, then add it again:\n"
@@ -512,170 +1330,245 @@ msgid_plural ""
 msgstr[0] ""
 msgstr[1] ""
 
-msgid "The settings sent by the player could not be used"
+#: usr/share/big-video-converter/main.py
+msgid "The Settings Sent by the Player Could Not Be Used"
 msgstr ""
 
+#: usr/share/big-video-converter/main.py
+msgid "The video could not be added to the queue."
+msgstr ""
+
+#: usr/share/big-video-converter/main.py
+msgid "The edits sent by the player could not be applied."
+msgstr ""
+
+#: usr/share/big-video-converter/main.py
+msgid "The job file could not be read."
+msgstr ""
+
+#: usr/share/big-video-converter/main.py
+msgid "New videos can be added when the current conversions finish. Save the video in the player again then."
+msgstr ""
+
+#: usr/share/big-video-converter/main.py
+msgid "A job file carries its video and edits alone."
+msgstr ""
+
+#: usr/share/big-video-converter/main.py
 msgid "Dependencies Not Found"
 msgstr ""
 
+#: usr/share/big-video-converter/main.py
 msgid ""
 "FFmpeg and/or MPV are not installed and we could not determine how to install them for your system.\n"
 "Please install them manually using your distribution's package manager."
 msgstr ""
 
+#: usr/share/big-video-converter/presets/bundled_strings.py
 msgid "Archive (AV1 + Opus)"
 msgstr ""
 
+#: usr/share/big-video-converter/presets/bundled_strings.py
 msgid "High-quality AV1 with Opus audio in MKV. The slowest option here and the smallest files; meant for keeping, not for sharing."
 msgstr ""
 
+#: usr/share/big-video-converter/presets/bundled_strings.py
 msgid "archive"
 msgstr ""
 
+#: usr/share/big-video-converter/presets/bundled_strings.py
 msgid "av1"
 msgstr ""
 
+#: usr/share/big-video-converter/presets/bundled_strings.py
 msgid "opus"
 msgstr ""
 
+#: usr/share/big-video-converter/presets/bundled_strings.py
 msgid "mkv"
 msgstr ""
 
+#: usr/share/big-video-converter/presets/bundled_strings.py
 msgid "small"
 msgstr ""
 
+#: usr/share/big-video-converter/presets/bundled_strings.py
 msgid "DaVinci Resolve (ProRes)"
 msgstr ""
 
+#: usr/share/big-video-converter/presets/bundled_strings.py
 msgid "ProRes 422 Standard in MOV with the audio copied. Imports into DaVinci Resolve on Linux without transcoding; large files."
 msgstr ""
 
+#: usr/share/big-video-converter/presets/bundled_strings.py
 msgid "davinci"
 msgstr ""
 
+#: usr/share/big-video-converter/presets/bundled_strings.py
 msgid "resolve"
 msgstr ""
 
+#: usr/share/big-video-converter/presets/bundled_strings.py
 msgid "editing"
 msgstr ""
 
+#: usr/share/big-video-converter/presets/bundled_strings.py
 msgid "prores"
 msgstr ""
 
+#: usr/share/big-video-converter/presets/bundled_strings.py
 msgid "intermediate"
 msgstr ""
 
+#: usr/share/big-video-converter/presets/bundled_strings.py
 msgid "Instagram Reels"
 msgstr ""
 
+#: usr/share/big-video-converter/presets/bundled_strings.py
 msgid "Vertical 1080x1920 at 30 fps, H.264 with AAC stereo 128 kbps in MP4. Also right for Stories and TikTok."
 msgstr ""
 
+#: usr/share/big-video-converter/presets/bundled_strings.py
 msgid "instagram"
 msgstr ""
 
+#: usr/share/big-video-converter/presets/bundled_strings.py
 msgid "reels"
 msgstr ""
 
+#: usr/share/big-video-converter/presets/bundled_strings.py
 msgid "stories"
 msgstr ""
 
+#: usr/share/big-video-converter/presets/bundled_strings.py
 msgid "tiktok"
 msgstr ""
 
+#: usr/share/big-video-converter/presets/bundled_strings.py
 msgid "vertical"
 msgstr ""
 
+#: usr/share/big-video-converter/presets/bundled_strings.py
 msgid "social"
 msgstr ""
 
+#: usr/share/big-video-converter/presets/bundled_strings.py
 msgid "Telegram Premium"
 msgstr ""
 
+#: usr/share/big-video-converter/presets/bundled_strings.py
 msgid "1080p H.264 with AAC stereo in MP4, kept under 4 GB so it plays in the chat while it downloads."
 msgstr ""
 
+#: usr/share/big-video-converter/presets/bundled_strings.py
 msgid "telegram"
 msgstr ""
 
+#: usr/share/big-video-converter/presets/bundled_strings.py
 msgid "chat"
 msgstr ""
 
+#: usr/share/big-video-converter/presets/bundled_strings.py
 msgid "upload"
 msgstr ""
 
+#: usr/share/big-video-converter/presets/bundled_strings.py
 msgid "1080p"
 msgstr ""
 
+#: usr/share/big-video-converter/presets/bundled_strings.py
 msgid "Telegram"
 msgstr ""
 
+#: usr/share/big-video-converter/presets/bundled_strings.py
 msgid "1080p H.264 with AAC stereo in MP4, kept under 2 GB so it plays in the chat while it downloads."
 msgstr ""
 
+#: usr/share/big-video-converter/presets/bundled_strings.py
 msgid "WhatsApp"
 msgstr ""
 
+#: usr/share/big-video-converter/presets/bundled_strings.py
 msgid "720p H.264 with light AAC audio in MP4: small enough to send in chat, plays on any phone."
 msgstr ""
 
+#: usr/share/big-video-converter/presets/bundled_strings.py
 msgid "whatsapp"
 msgstr ""
 
+#: usr/share/big-video-converter/presets/bundled_strings.py
 msgid "720p"
 msgstr ""
 
+#: usr/share/big-video-converter/presets/bundled_strings.py
 msgid "X / Twitter"
 msgstr ""
 
+#: usr/share/big-video-converter/presets/bundled_strings.py
 msgid "720p at 30 fps in H.264 with AAC stereo, MP4. Sized for X's upload limits."
 msgstr ""
 
+#: usr/share/big-video-converter/presets/bundled_strings.py
 msgid "x"
 msgstr ""
 
+#: usr/share/big-video-converter/presets/bundled_strings.py
 msgid "twitter"
 msgstr ""
 
+#: usr/share/big-video-converter/presets/bundled_strings.py
 msgid "YouTube 1080p"
 msgstr ""
 
+#: usr/share/big-video-converter/presets/bundled_strings.py
 msgid "H.264 High profile with YouTube's recommended GOP and B-frame settings, AAC stereo 48 kHz, MP4 ready for upload."
 msgstr ""
 
+#: usr/share/big-video-converter/presets/bundled_strings.py
 msgid "youtube"
 msgstr ""
 
+#: usr/share/big-video-converter/presets/bundled_strings.py
 msgid "YouTube 1440p (H.265)"
 msgstr ""
 
+#: usr/share/big-video-converter/presets/bundled_strings.py
 msgid "H.265 upload for 2560x1440 footage. Smaller files than H.264 at the same quality, and YouTube keeps a sharper stream than it does for 1080p uploads."
 msgstr ""
 
+#: usr/share/big-video-converter/presets/bundled_strings.py
 msgid "1440p"
 msgstr ""
 
+#: usr/share/big-video-converter/presets/bundled_strings.py
 msgid "2k"
 msgstr ""
 
+#: usr/share/big-video-converter/presets/bundled_strings.py
 msgid "hevc"
 msgstr ""
 
+#: usr/share/big-video-converter/presets/bundled_strings.py
 msgid "YouTube 4K (H.265)"
 msgstr ""
 
+#: usr/share/big-video-converter/presets/bundled_strings.py
 msgid "H.265 10-bit friendly upload for 2160p footage. Smaller files than H.264 at the same quality; YouTube re-encodes on its side."
 msgstr ""
 
+#: usr/share/big-video-converter/presets/bundled_strings.py
 msgid "4k"
 msgstr ""
 
+#: usr/share/big-video-converter/presets/bundled_strings.py
 msgid "2160p"
 msgstr ""
 
-msgid "Low disk space"
+#: usr/share/big-video-converter/queue_runner.py
+msgid "Low Disk Space"
 msgstr ""
 
+#: usr/share/big-video-converter/queue_runner.py
 #, python-brace-format
 msgid ""
 "The destination has {free:.1f} GB free but approximately {needed:.1f} GB may be needed.\n"
@@ -683,838 +1576,1276 @@ msgid ""
 "Do you want to continue anyway?"
 msgstr ""
 
+#: usr/share/big-video-converter/queue_runner.py
+#: usr/share/big-video-converter/ui/conversion_page.py
+#: usr/share/big-video-converter/ui/conversion_start.py
+#: usr/share/big-video-converter/ui/dependency_dialog.py
+#: usr/share/big-video-converter/ui/pause_panel.py
+#: usr/share/big-video-converter/ui/presets_dialog.py
+#: usr/share/big-video-converter/ui/queue_item_row.py
+#: usr/share/big-video-converter/ui/settings_page.py
+#: usr/share/big-video-converter/ui/video_edit_segments.py
 msgid "Cancel"
 msgstr ""
 
+#: usr/share/big-video-converter/queue_runner.py
 msgid "Continue"
 msgstr ""
 
-msgid "The additional FFmpeg options cannot be used"
+#: usr/share/big-video-converter/queue_runner.py
+msgid "The Additional FFmpeg Options Cannot Be Used"
 msgstr ""
 
+#: usr/share/big-video-converter/queue_runner.py
 msgid "Batch Conversion Complete"
 msgstr ""
 
+#: usr/share/big-video-converter/queue_runner.py
 msgid "All queued files have been processed."
 msgstr ""
 
+#: usr/share/big-video-converter/queue_runner.py
+#: usr/share/big-video-converter/ui/pause_panel.py
+#, python-brace-format
+msgid "Finding pauses: {percent}%"
+msgstr ""
+
+#: usr/share/big-video-converter/sidebar_builder.py
 msgid "Conversion"
 msgstr ""
 
+#: usr/share/big-video-converter/sidebar_builder.py
 msgid "Editing"
 msgstr ""
 
+#: usr/share/big-video-converter/sidebar_builder.py
 msgid "Resize sidebar"
 msgstr ""
 
+#: usr/share/big-video-converter/sidebar_builder.py
+#: usr/share/big-video-converter/ui/video_encoding_dialog.py
 msgid "Video Codec"
 msgstr ""
 
+#: usr/share/big-video-converter/sidebar_builder.py
+#: usr/share/big-video-converter/ui/video_encoding_dialog.py
 msgid "Image Quality"
 msgstr ""
 
+#: usr/share/big-video-converter/sidebar_builder.py
 msgid "GPU"
 msgstr ""
 
+#: usr/share/big-video-converter/sidebar_builder.py
 msgid "Speeds up conversion if supported"
 msgstr ""
 
+#: usr/share/big-video-converter/sidebar_builder.py
+#: usr/share/big-video-converter/ui/video_encoding_dialog.py
 msgid "GPU Device"
 msgstr ""
 
+#: usr/share/big-video-converter/sidebar_builder.py
 msgid "Select which GPU to use"
 msgstr ""
 
+#: usr/share/big-video-converter/sidebar_builder.py
 msgid "Auto"
 msgstr ""
 
+#: usr/share/big-video-converter/sidebar_builder.py
+#: usr/share/big-video-converter/ui/settings_page.py
+#: usr/share/big-video-converter/ui/video_encoding_dialog.py
 msgid "Output Format"
 msgstr ""
 
+#: usr/share/big-video-converter/sidebar_builder.py
+#: usr/share/big-video-converter/ui/settings_page.py
 msgid "Container format for output file"
 msgstr ""
 
-msgid "Copy without re-encoding"
+#: usr/share/big-video-converter/sidebar_builder.py
+msgid "Copy Without Re-Encoding"
 msgstr ""
 
+#: usr/share/big-video-converter/sidebar_builder.py
+#: usr/share/big-video-converter/ui/audio_dialog.py
 msgid "Audio"
 msgstr ""
 
+#: usr/share/big-video-converter/sidebar_builder.py
+#: usr/share/big-video-converter/ui/video_edit_ui.py
+#: usr/share/big-video-converter/ui/video_info_dialog.py
 msgid "Subtitles"
 msgstr ""
 
+#: usr/share/big-video-converter/sidebar_builder.py
 msgid "Noise Cleaning (AI)"
 msgstr ""
 
+#: usr/share/big-video-converter/sidebar_builder.py
 msgid "Remove background noise"
 msgstr ""
 
+#: usr/share/big-video-converter/sidebar_builder.py
 msgid "Enable noise reduction"
 msgstr ""
 
+#: usr/share/big-video-converter/sidebar_builder.py
+#: usr/share/big-video-converter/ui/noise_dialog.py
 msgid "Strength"
 msgstr ""
 
+#: usr/share/big-video-converter/sidebar_builder.py
 msgid "0%"
 msgstr ""
 
+#: usr/share/big-video-converter/sidebar_builder.py
 msgid "50%"
 msgstr ""
 
+#: usr/share/big-video-converter/sidebar_builder.py
 msgid "100%"
 msgstr ""
 
+#: usr/share/big-video-converter/sidebar_builder.py
+#: usr/share/big-video-converter/ui/pause_panel.py
+#: usr/share/big-video-converter/ui/progress_page.py
 #, python-brace-format
 msgid "{percent}%"
 msgstr ""
 
+#: usr/share/big-video-converter/sidebar_builder.py
 msgid "Light — DeepFilterNet3"
 msgstr ""
 
+#: usr/share/big-video-converter/sidebar_builder.py
 msgid "Higher quality — DPDFNet-2 48 kHz"
 msgstr ""
 
+#: usr/share/big-video-converter/sidebar_builder.py
 msgid "AI Model"
 msgstr ""
 
+#: usr/share/big-video-converter/sidebar_builder.py
+#: usr/share/big-video-converter/ui/noise_dialog.py
 msgid "Noise Gate"
 msgstr ""
 
+#: usr/share/big-video-converter/sidebar_builder.py
+#: usr/share/big-video-converter/ui/noise_dialog.py
 msgid "Intensity"
 msgstr ""
 
+#: usr/share/big-video-converter/sidebar_builder.py
+#: usr/share/big-video-converter/ui/noise_dialog.py
 msgid "Compressor"
 msgstr ""
 
+#: usr/share/big-video-converter/sidebar_builder.py
 msgid "Enable compressor"
 msgstr ""
 
+#: usr/share/big-video-converter/sidebar_builder.py
+#: usr/share/big-video-converter/ui/noise_dialog.py
 msgid "Remove Low Rumble"
 msgstr ""
 
+#: usr/share/big-video-converter/sidebar_builder.py
 msgid "Cuts low-frequency noise like wind or AC hum"
 msgstr ""
 
+#: usr/share/big-video-converter/sidebar_builder.py
 msgid "Frequency"
 msgstr ""
 
+#: usr/share/big-video-converter/sidebar_builder.py
+#: usr/share/big-video-converter/ui/noise_dialog.py
 msgid "Equalizer"
 msgstr ""
 
+#: usr/share/big-video-converter/sidebar_builder.py
 msgid "Enable equalizer"
 msgstr ""
 
+#: usr/share/big-video-converter/sidebar_builder.py
 msgid "Default Voice"
 msgstr ""
 
+#: usr/share/big-video-converter/sidebar_builder.py
 msgid "Natural (No Effects)"
 msgstr ""
 
+#: usr/share/big-video-converter/sidebar_builder.py
 msgid "Crystal Voice"
 msgstr ""
 
+#: usr/share/big-video-converter/sidebar_builder.py
 msgid "Radio Host"
 msgstr ""
 
+#: usr/share/big-video-converter/sidebar_builder.py
 msgid "Velvet Voice"
 msgstr ""
 
+#: usr/share/big-video-converter/sidebar_builder.py
 msgid "Extra Brightness"
 msgstr ""
 
+#: usr/share/big-video-converter/sidebar_builder.py
 msgid "Soften 'S' (De-esser)"
 msgstr ""
 
+#: usr/share/big-video-converter/sidebar_builder.py
 msgid "Remove Rumble"
 msgstr ""
 
+#: usr/share/big-video-converter/sidebar_builder.py
 msgid "Present Voice"
 msgstr ""
 
+#: usr/share/big-video-converter/sidebar_builder.py
+#: usr/share/big-video-converter/ui/noise_dialog.py
 msgid "Preset"
 msgstr ""
 
+#: usr/share/big-video-converter/sidebar_builder.py
+#: usr/share/big-video-converter/ui/noise_dialog.py
 msgid "Uniform Volume"
 msgstr ""
 
+#: usr/share/big-video-converter/sidebar_builder.py
 msgid "Normalizes volume to TV/streaming standard"
 msgstr ""
 
+#: usr/share/big-video-converter/sidebar_builder.py
+#: usr/share/big-video-converter/sidebar_rows.py
 msgid "Fast Copy"
 msgstr ""
 
+#: usr/share/big-video-converter/sidebar_builder.py
 msgid "No re-encoding, fastest"
 msgstr ""
 
+#: usr/share/big-video-converter/sidebar_builder.py
+#: usr/share/big-video-converter/sidebar_rows.py
 msgid "Universal"
 msgstr ""
 
+#: usr/share/big-video-converter/sidebar_builder.py
 msgid "H.264, compatible with all devices"
 msgstr ""
 
-msgid "Recommended"
-msgstr ""
-
+#: usr/share/big-video-converter/sidebar_builder.py
+#: usr/share/big-video-converter/sidebar_rows.py
 msgid "More Efficient"
 msgstr ""
 
+#: usr/share/big-video-converter/sidebar_builder.py
 msgid "H.265, better compression"
 msgstr ""
 
+#: usr/share/big-video-converter/sidebar_builder.py
+#: usr/share/big-video-converter/sidebar_rows.py
 msgid "Smaller File"
 msgstr ""
 
+#: usr/share/big-video-converter/sidebar_builder.py
 msgid "AV1, best compression"
 msgstr ""
 
+#: usr/share/big-video-converter/sidebar_builder.py
+msgid "Recommended"
+msgstr ""
+
+#: usr/share/big-video-converter/sidebar_builder.py
+msgid "Video mode"
+msgstr ""
+
+#: usr/share/big-video-converter/sidebar_builder.py
+msgid "How the video is encoded."
+msgstr ""
+
+#: usr/share/big-video-converter/sidebar_builder.py
 msgid "Customize encoding..."
 msgstr ""
 
+#: usr/share/big-video-converter/sidebar_builder.py
+#: usr/share/big-video-converter/ui/presets_dialog.py
 msgid "Presets"
 msgstr ""
 
+#: usr/share/big-video-converter/sidebar_builder.py
+msgid "Codec, Bitrate and Channels…"
+msgstr ""
+
+#: usr/share/big-video-converter/sidebar_builder.py
 msgid "Audio Encoding"
 msgstr ""
 
-msgid "Audio Settings"
-msgstr ""
-
-msgid "Maximum size"
-msgstr ""
-
-msgid "Extra"
-msgstr ""
-
-msgid "SW Decode"
-msgstr ""
-
-msgid "Requires audio set to re-encode"
-msgstr ""
-
-msgid "AI noise removal"
-msgstr ""
-
-msgid "gate"
-msgstr ""
-
-msgid "compressor"
-msgstr ""
-
-msgid "low cut"
-msgstr ""
-
-msgid "equalizer"
-msgstr ""
-
-msgid "normalize"
-msgstr ""
-
-msgid "Disabled"
-msgstr ""
-
-msgid "Custom FFmpeg flags"
-msgstr ""
-
-msgid "No customizations"
-msgstr ""
-
-msgid "Keep original audio"
-msgstr ""
-
-msgid "Convert audio"
-msgstr ""
-
+#: usr/share/big-video-converter/sidebar_builder.py
+#: usr/share/big-video-converter/ui/audio_dialog.py
 msgid "Choose what the converted video should contain."
 msgstr ""
 
+#: usr/share/big-video-converter/sidebar_builder.py
+#: usr/share/big-video-converter/ui/noise_dialog.py
+#: usr/share/big-video-converter/ui/settings_page.py
+#: usr/share/big-video-converter/ui/video_edit_sidebar.py
+msgid "Audio Settings"
+msgstr ""
+
+#: usr/share/big-video-converter/sidebar_builder.py
+#: usr/share/big-video-converter/ui/settings_page.py
+msgid "Only Extract Subtitles"
+msgstr ""
+
+#: usr/share/big-video-converter/sidebar_builder.py
+msgid "Configure how subtitles are handled during conversion."
+msgstr ""
+
+#: usr/share/big-video-converter/sidebar_builder.py
+#: usr/share/big-video-converter/ui/conversion_page.py
+#: usr/share/big-video-converter/ui/size_dialog.py
+msgid "Maximum size"
+msgstr ""
+
+#: usr/share/big-video-converter/sidebar_builder.py
+#: usr/share/big-video-converter/ui/extra_dialog.py
+msgid "Extra"
+msgstr ""
+
+#: usr/share/big-video-converter/sidebar_rows.py
+msgid "SW Decode"
+msgstr ""
+
+#: usr/share/big-video-converter/sidebar_rows.py
+msgid "AI noise removal"
+msgstr ""
+
+#: usr/share/big-video-converter/sidebar_rows.py
+msgid "gate"
+msgstr ""
+
+#: usr/share/big-video-converter/sidebar_rows.py
+msgid "compressor"
+msgstr ""
+
+#: usr/share/big-video-converter/sidebar_rows.py
+msgid "low cut"
+msgstr ""
+
+#: usr/share/big-video-converter/sidebar_rows.py
+msgid "equalizer"
+msgstr ""
+
+#: usr/share/big-video-converter/sidebar_rows.py
+msgid "normalize"
+msgstr ""
+
+#: usr/share/big-video-converter/sidebar_rows.py
+#: usr/share/big-video-converter/ui/video_edit_page.py
+msgid "Disabled"
+msgstr ""
+
+#: usr/share/big-video-converter/sidebar_rows.py
+msgid "Requires audio set to re-encode"
+msgstr ""
+
+#: usr/share/big-video-converter/sidebar_rows.py
+msgid "Off while only extracting subtitles"
+msgstr ""
+
+#: usr/share/big-video-converter/sidebar_rows.py
+msgid "Custom FFmpeg flags"
+msgstr ""
+
+#: usr/share/big-video-converter/sidebar_rows.py
+msgid "No customizations"
+msgstr ""
+
+#: usr/share/big-video-converter/sidebar_rows.py
+msgid "Not used with Fast Copy"
+msgstr ""
+
+#: usr/share/big-video-converter/ui/audio_dialog.py
+msgid "Keep original audio"
+msgstr ""
+
+#: usr/share/big-video-converter/ui/audio_dialog.py
+msgid "Convert audio"
+msgstr ""
+
+#: usr/share/big-video-converter/ui/audio_dialog.py
 msgid "Audio operation"
 msgstr ""
 
-msgid "Audio conversion"
+#: usr/share/big-video-converter/ui/audio_dialog.py
+msgid "Audio Conversion"
 msgstr ""
 
+#: usr/share/big-video-converter/ui/audio_dialog.py
 msgid "Audio Codec"
 msgstr ""
 
+#: usr/share/big-video-converter/ui/audio_dialog.py
 msgid "Audio Bitrate"
 msgstr ""
 
+#: usr/share/big-video-converter/ui/audio_dialog.py
 msgid "Audio Channels"
 msgstr ""
 
+#: usr/share/big-video-converter/ui/audio_dialog.py
+#: usr/share/big-video-converter/ui/settings_page.py
 msgid "Custom bitrate"
 msgstr ""
 
+#: usr/share/big-video-converter/ui/audio_dialog.py
+#: usr/share/big-video-converter/ui/settings_page.py
 msgid "Custom channels"
 msgstr ""
 
+#: usr/share/big-video-converter/ui/audio_dialog.py
 msgid "Changes are saved automatically for future conversions."
 msgstr ""
 
+#: usr/share/big-video-converter/ui/audio_dialog.py
 msgid "Original audio is kept. Codec, bitrate and channel settings do not apply."
 msgstr ""
 
+#: usr/share/big-video-converter/ui/audio_dialog.py
 msgid "Audio will be converted using the settings below."
 msgstr ""
 
+#: usr/share/big-video-converter/ui/audio_dialog.py
 msgid "The converted video will have no audio."
 msgstr ""
 
+#: usr/share/big-video-converter/ui/audio_dialog.py
 msgid "Select an audio operation."
 msgstr ""
 
-msgid "Open this video in the editor"
-msgstr ""
-
-msgid "Options"
-msgstr ""
-
-msgid "Choose a preset or resolution for this video"
-msgstr ""
-
-#, python-brace-format
-msgid "Options for “{name}”"
-msgstr ""
-
-#, python-brace-format
-msgid "Edit “{name}”"
-msgstr ""
-
-msgid "More actions"
-msgstr ""
-
-#, python-brace-format
-msgid "More actions for “{name}”"
-msgstr ""
-
-msgid "Play video"
-msgstr ""
-
-msgid "Video information"
-msgstr ""
-
-msgid "Open containing folder"
-msgstr ""
-
-msgid "Remove from queue"
-msgstr ""
-
-msgid "Delete from disk…"
-msgstr ""
-
-msgid "Video preview"
-msgstr ""
-
-#, python-brace-format
-msgid "Own: {recipe}"
-msgstr ""
-
-msgid "Delete this video permanently?"
-msgstr ""
-
-#, python-brace-format
-msgid "“{}” will be removed from disk. This cannot be undone."
-msgstr ""
-
-msgid "Keep video"
-msgstr ""
-
-msgid "Delete permanently"
-msgstr ""
-
-#, python-brace-format
-msgid "Could not delete the video: {}"
-msgstr ""
-
+#: usr/share/big-video-converter/ui/conversion_page.py
 msgid "No Video Files"
 msgstr ""
 
+#: usr/share/big-video-converter/ui/conversion_page.py
 msgid "Drag files here or use the Add Files button"
 msgstr ""
 
+#: usr/share/big-video-converter/ui/conversion_page.py
 msgid "Save in the same folder as the original file"
 msgstr ""
 
+#: usr/share/big-video-converter/ui/conversion_page.py
 msgid "Folder to save"
 msgstr ""
 
+#: usr/share/big-video-converter/ui/conversion_page.py
 msgid "Save converted videos"
 msgstr ""
 
+#: usr/share/big-video-converter/ui/conversion_page.py
 msgid "Output folder"
 msgstr ""
 
+#: usr/share/big-video-converter/ui/conversion_page.py
 msgid "Select folder"
 msgstr ""
 
+#: usr/share/big-video-converter/ui/conversion_page.py
 msgid "Choose output folder"
 msgstr ""
 
-msgid "Delete original files"
+#: usr/share/big-video-converter/ui/conversion_page.py
+msgid "Delete Original Files"
 msgstr ""
 
-msgid "Select the output folder"
+#: usr/share/big-video-converter/ui/conversion_page.py
+msgid "Originals are deleted permanently, without the Trash, only after every converted result passes validation"
 msgstr ""
 
+#: usr/share/big-video-converter/ui/conversion_page.py
+msgid "Originals go to the Trash only after every converted result passes validation"
+msgstr ""
+
+#: usr/share/big-video-converter/ui/conversion_page.py
+msgid "Select the Output Folder"
+msgstr ""
+
+#: usr/share/big-video-converter/ui/conversion_page.py
 msgid "Could not open this video file"
 msgstr ""
 
+#: usr/share/big-video-converter/ui/conversion_page.py
 msgid "Could not find this video file"
 msgstr ""
 
-msgid "The crop cannot be applied"
-msgstr ""
-
-#, python-brace-format
-msgid "“{name}” was not converted: its picture size could not be read, or the crop removes the whole picture. Check the crop in the editor and try again."
-msgstr ""
-
-msgid "These tracks can't be copied into MP4"
-msgstr ""
-
-msgid "“Copy video without reencoding” keeps the original streams as they are, and the MP4 container does not accept the ones listed below."
-msgstr ""
-
-msgid "Reencode (recommended)"
-msgstr ""
-
-msgid "Copy anyway"
-msgstr ""
-
-msgid "Incompatible tracks"
-msgstr ""
-
-msgid "Unknown codec"
-msgstr ""
-
-#, python-brace-format
-msgid "Video track {0}"
-msgstr ""
-
-#, python-brace-format
-msgid "Audio track {0}"
-msgstr ""
-
-msgid "not supported by MP4"
-msgstr ""
-
-msgid "Reencode converts these tracks so the MP4 plays anywhere. Copying anyway is faster, but the result may have no sound or may not play at all — choose MKV as the output format to keep the original tracks untouched."
-msgstr ""
-
-msgid "This video cannot be made to fit the size"
-msgstr ""
-
+#: usr/share/big-video-converter/ui/conversion_page.py
 msgid "General settings"
 msgstr ""
 
+#: usr/share/big-video-converter/ui/conversion_page.py
 msgid "Original resolution"
 msgstr ""
 
-#, python-brace-format
-msgid "up to {size}"
-msgstr ""
-
+#: usr/share/big-video-converter/ui/conversion_page.py
 #, python-brace-format
 msgid "{profile} · {resolution}"
 msgstr ""
 
-msgid "Options for this video"
+#: usr/share/big-video-converter/ui/conversion_page.py
+msgid "Options for This Video"
 msgstr ""
 
+#: usr/share/big-video-converter/ui/conversion_page.py
 msgid "Override the general recipe only when this video needs a different destination profile or size."
 msgstr ""
 
-msgid "Effective result"
+#: usr/share/big-video-converter/ui/conversion_page.py
+msgid "Effective Result"
 msgstr ""
 
+#: usr/share/big-video-converter/ui/conversion_page.py
 msgid "General settings remain the default for every other video."
 msgstr ""
 
+#: usr/share/big-video-converter/ui/conversion_page.py
 msgid "Use the general recipe"
 msgstr ""
 
+#: usr/share/big-video-converter/ui/conversion_page.py
 msgid "Profile"
 msgstr ""
 
+#: usr/share/big-video-converter/ui/conversion_page.py
 msgid "Target a platform or workflow"
 msgstr ""
 
+#: usr/share/big-video-converter/ui/conversion_page.py
 msgid "Use the general resolution"
 msgstr ""
 
+#: usr/share/big-video-converter/ui/conversion_page.py
 msgid "Use the profile resolution"
 msgstr ""
 
+#: usr/share/big-video-converter/ui/conversion_page.py
 msgid "Keep the original resolution"
 msgstr ""
 
+#: usr/share/big-video-converter/ui/conversion_page.py
 msgid "Vertical 4K · 2160×3840"
 msgstr ""
 
+#: usr/share/big-video-converter/ui/conversion_page.py
 msgid "Vertical QHD · 1440×2560"
 msgstr ""
 
+#: usr/share/big-video-converter/ui/conversion_page.py
 msgid "Vertical Full HD · 1080×1920"
 msgstr ""
 
+#: usr/share/big-video-converter/ui/conversion_page.py
 msgid "Vertical HD · 720×1280"
 msgstr ""
 
+#: usr/share/big-video-converter/ui/conversion_page.py
 msgid "Vertical SD · 480×854"
 msgstr ""
 
+#: usr/share/big-video-converter/ui/conversion_page.py
 msgid "Custom size"
 msgstr ""
 
+#: usr/share/big-video-converter/ui/conversion_page.py
+#: usr/share/big-video-converter/ui/video_info_dialog.py
 msgid "Resolution"
 msgstr ""
 
+#: usr/share/big-video-converter/ui/conversion_page.py
 msgid "Controls image dimensions and file size"
 msgstr ""
 
+#: usr/share/big-video-converter/ui/conversion_page.py
 msgid "Width"
 msgstr ""
 
+#: usr/share/big-video-converter/ui/conversion_page.py
 msgid "Even pixels"
 msgstr ""
 
+#: usr/share/big-video-converter/ui/conversion_page.py
 msgid "Height"
 msgstr ""
 
+#: usr/share/big-video-converter/ui/conversion_page.py
 msgid "Use the general size"
 msgstr ""
 
+#: usr/share/big-video-converter/ui/conversion_page.py
+#: usr/share/big-video-converter/ui/size_dialog.py
 msgid "No limit"
 msgstr ""
 
+#: usr/share/big-video-converter/ui/conversion_page.py
+#: usr/share/big-video-converter/ui/size_dialog.py
 msgid "Another size"
 msgstr ""
 
+#: usr/share/big-video-converter/ui/conversion_page.py
 msgid "Fits this video under a size, whatever the general setting"
 msgstr ""
 
+#: usr/share/big-video-converter/ui/conversion_page.py
+#: usr/share/big-video-converter/ui/size_dialog.py
 msgid "Size in megabytes"
 msgstr ""
 
+#: usr/share/big-video-converter/ui/conversion_page.py
 msgid "This video will use"
 msgstr ""
 
+#: usr/share/big-video-converter/ui/conversion_page.py
 msgid "To fit the size"
 msgstr ""
 
+#: usr/share/big-video-converter/ui/conversion_page.py
 msgid "Checking the video…"
 msgstr ""
 
-msgid "Apply to this video"
+#: usr/share/big-video-converter/ui/conversion_page.py
+msgid "Apply to This Video"
 msgstr ""
 
+#: usr/share/big-video-converter/ui/conversion_start.py
+msgid "The Segments Cannot Be Removed"
+msgstr ""
+
+#: usr/share/big-video-converter/ui/conversion_start.py
+#, python-brace-format
+msgid "“{name}” was not converted: {reason}"
+msgstr ""
+
+#: usr/share/big-video-converter/ui/conversion_start.py
+#: usr/share/big-video-converter/ui/pause_panel.py
+msgid "The pauses could not be measured."
+msgstr ""
+
+#: usr/share/big-video-converter/ui/conversion_start.py
+msgid "The Pauses Cannot Be Removed"
+msgstr ""
+
+#: usr/share/big-video-converter/ui/conversion_start.py
+msgid "The Crop Cannot Be Applied"
+msgstr ""
+
+#: usr/share/big-video-converter/ui/conversion_start.py
+#, python-brace-format
+msgid "“{name}” was not converted: its picture size could not be read, or the crop removes the whole picture. Check the crop in the editor and try again."
+msgstr ""
+
+#: usr/share/big-video-converter/ui/conversion_start.py
+msgid "These Tracks Can't Be Copied Into MP4"
+msgstr ""
+
+#: usr/share/big-video-converter/ui/conversion_start.py
+msgid "“Copy video without reencoding” keeps the original streams as they are, and the MP4 container does not accept the ones listed below."
+msgstr ""
+
+#: usr/share/big-video-converter/ui/conversion_start.py
+msgid "Reencode (Recommended)"
+msgstr ""
+
+#: usr/share/big-video-converter/ui/conversion_start.py
+msgid "Copy Anyway"
+msgstr ""
+
+#: usr/share/big-video-converter/ui/conversion_start.py
+msgid "Incompatible Tracks"
+msgstr ""
+
+#: usr/share/big-video-converter/ui/conversion_start.py
+msgid "Unknown codec"
+msgstr ""
+
+#: usr/share/big-video-converter/ui/conversion_start.py
+#, python-brace-format
+msgid "Video track {0}"
+msgstr ""
+
+#: usr/share/big-video-converter/ui/conversion_start.py
+#, python-brace-format
+msgid "Audio track {0}"
+msgstr ""
+
+#: usr/share/big-video-converter/ui/conversion_start.py
+msgid "not supported by MP4"
+msgstr ""
+
+#: usr/share/big-video-converter/ui/conversion_start.py
+msgid "Reencode converts these tracks so the MP4 plays anywhere. Copying anyway is faster, but the result may have no sound or may not play at all — choose MKV as the output format to keep the original tracks untouched."
+msgstr ""
+
+#: usr/share/big-video-converter/ui/conversion_start.py
+msgid "This Video Cannot Be Made to Fit the Size"
+msgstr ""
+
+#: usr/share/big-video-converter/ui/dependency_dialog.py
 msgid "Required Dependencies"
 msgstr ""
 
+#: usr/share/big-video-converter/ui/dependency_dialog.py
 msgid "Installation Required"
 msgstr ""
 
+#: usr/share/big-video-converter/ui/dependency_dialog.py
 msgid "FFmpeg and MPV are required for this application to function."
 msgstr ""
 
+#: usr/share/big-video-converter/ui/dependency_dialog.py
 msgid "FFmpeg is needed for conversion, and MPV for the video editor preview. Due to legal restrictions, they are not bundled."
 msgstr ""
 
+#: usr/share/big-video-converter/ui/dependency_dialog.py
 msgid "Command to be executed"
 msgstr ""
 
+#: usr/share/big-video-converter/ui/dependency_dialog.py
 msgid "Before installing"
 msgstr ""
 
+#: usr/share/big-video-converter/ui/dependency_dialog.py
 msgid ""
 "<b>Administrator privileges required</b>\n"
 "You will be asked for your password to install system packages."
 msgstr ""
 
+#: usr/share/big-video-converter/ui/dependency_dialog.py
 msgid "Installation Output"
 msgstr ""
 
+#: usr/share/big-video-converter/ui/dependency_dialog.py
 msgid "Install Dependencies"
 msgstr ""
 
+#: usr/share/big-video-converter/ui/dependency_dialog.py
 msgid "Close"
 msgstr ""
 
+#: usr/share/big-video-converter/ui/dependency_dialog.py
 msgid ""
 "Starting installation...\n"
 "\n"
 msgstr ""
 
+#: usr/share/big-video-converter/ui/dependency_dialog.py
 msgid "Error running command"
 msgstr ""
 
+#: usr/share/big-video-converter/ui/dependency_dialog.py
 msgid "Command failed with exit code"
 msgstr ""
 
+#: usr/share/big-video-converter/ui/dependency_dialog.py
 msgid "Installation completed successfully!"
 msgstr ""
 
+#: usr/share/big-video-converter/ui/dependency_dialog.py
 msgid "Please restart the application."
 msgstr ""
 
+#: usr/share/big-video-converter/ui/dependency_dialog.py
 msgid "Installation failed."
 msgstr ""
 
+#: usr/share/big-video-converter/ui/dependency_dialog.py
 msgid "Please check the errors above and try again."
 msgstr ""
 
+#: usr/share/big-video-converter/ui/extra_dialog.py
 msgid "Additional options for advanced users. The defaults work well for most cases."
 msgstr ""
 
+#: usr/share/big-video-converter/ui/extra_dialog.py
 msgid "e.g.: -ss 60 -t 30"
 msgstr ""
 
+#: usr/share/big-video-converter/ui/extra_dialog.py
 msgid "Additional FFmpeg Options"
 msgstr ""
 
+#: usr/share/big-video-converter/ui/extra_dialog.py
 msgid "Custom flags passed directly to FFmpeg. Example: '-ss 60 -t 30' to convert only 30 seconds starting at 1 minute."
 msgstr ""
 
+#: usr/share/big-video-converter/ui/extra_dialog.py
 msgid "Video Preview Rendering"
 msgstr ""
 
+#: usr/share/big-video-converter/ui/extra_dialog.py
 msgid "How the video editor preview is rendered. 'Automatic' works best for most systems. Try 'Software' if you see display issues. Requires restart."
 msgstr ""
 
+#: usr/share/big-video-converter/ui/extra_dialog.py
 msgid "Export Profile"
 msgstr ""
 
+#: usr/share/big-video-converter/ui/extra_dialog.py
 msgid "Import Profile"
 msgstr ""
 
+#: usr/share/big-video-converter/ui/extra_dialog.py
 msgid "Export / Import Profile"
 msgstr ""
 
+#: usr/share/big-video-converter/ui/extra_dialog.py
 msgid "Save your current conversion settings to a file or load settings from a previously exported profile."
 msgstr ""
 
+#: usr/share/big-video-converter/ui/extra_dialog.py
+#: usr/share/big-video-converter/ui/settings_page.py
 msgid "Reset All Settings"
 msgstr ""
 
+#: usr/share/big-video-converter/ui/extra_dialog.py
 msgid "Restore all options to their default values. This cannot be undone."
 msgstr ""
 
+#: usr/share/big-video-converter/ui/extra_dialog.py
 msgid "Profile files (*.json)"
 msgstr ""
 
+#: usr/share/big-video-converter/ui/extra_dialog.py
 msgid "Profile Exported"
 msgstr ""
 
+#: usr/share/big-video-converter/ui/extra_dialog.py
 #, python-brace-format
 msgid ""
 "Settings saved to:\n"
 "{}"
 msgstr ""
 
+#: usr/share/big-video-converter/ui/extra_dialog.py
 msgid "Export Failed"
 msgstr ""
 
+#: usr/share/big-video-converter/ui/extra_dialog.py
 msgid "Could not save the profile file."
 msgstr ""
 
+#: usr/share/big-video-converter/ui/extra_dialog.py
 msgid "This profile can read or write files"
 msgstr ""
 
+#: usr/share/big-video-converter/ui/extra_dialog.py
 msgid "Profile Imported"
 msgstr ""
 
+#: usr/share/big-video-converter/ui/extra_dialog.py
 #, python-brace-format
 msgid ""
 "Settings loaded from:\n"
 "{}"
 msgstr ""
 
+#: usr/share/big-video-converter/ui/extra_dialog.py
 msgid "Import Failed"
 msgstr ""
 
+#: usr/share/big-video-converter/ui/extra_dialog.py
 msgid "Could not load the profile. Make sure it is a valid Big Video Converter profile file."
 msgstr ""
 
+#: usr/share/big-video-converter/ui/file_queue_row.py
+msgid "Open this video in the editor"
+msgstr ""
+
+#: usr/share/big-video-converter/ui/file_queue_row.py
+msgid "Options"
+msgstr ""
+
+#: usr/share/big-video-converter/ui/file_queue_row.py
+msgid "Choose a preset or resolution for this video"
+msgstr ""
+
+#: usr/share/big-video-converter/ui/file_queue_row.py
+#, python-brace-format
+msgid "Options for “{name}”"
+msgstr ""
+
+#: usr/share/big-video-converter/ui/file_queue_row.py
+msgid "Edit video"
+msgstr ""
+
+#: usr/share/big-video-converter/ui/file_queue_row.py
+#, python-brace-format
+msgid "Edit “{name}”"
+msgstr ""
+
+#: usr/share/big-video-converter/ui/file_queue_row.py
+msgid "More actions"
+msgstr ""
+
+#: usr/share/big-video-converter/ui/file_queue_row.py
+#, python-brace-format
+msgid "More actions for “{name}”"
+msgstr ""
+
+#: usr/share/big-video-converter/ui/file_queue_row.py
+msgid "Play Video"
+msgstr ""
+
+#: usr/share/big-video-converter/ui/file_queue_row.py
+msgid "Video Information"
+msgstr ""
+
+#: usr/share/big-video-converter/ui/file_queue_row.py
+#: usr/share/big-video-converter/ui/video_info_dialog.py
+msgid "Open Containing Folder"
+msgstr ""
+
+#: usr/share/big-video-converter/ui/file_queue_row.py
+msgid "Remove From Queue"
+msgstr ""
+
+#: usr/share/big-video-converter/ui/file_queue_row.py
+msgid "Delete From Disk…"
+msgstr ""
+
+#: usr/share/big-video-converter/ui/file_queue_row.py
+#: usr/share/big-video-converter/ui/queue_item_row.py
+msgid "Video preview"
+msgstr ""
+
+#: usr/share/big-video-converter/ui/file_queue_row.py
+#, python-brace-format
+msgid "Own: {recipe}"
+msgstr ""
+
+#: usr/share/big-video-converter/ui/file_queue_row.py
+msgid "Delete this video permanently?"
+msgstr ""
+
+#: usr/share/big-video-converter/ui/file_queue_row.py
+#, python-brace-format
+msgid "“{}” will be removed from disk. This cannot be undone."
+msgstr ""
+
+#: usr/share/big-video-converter/ui/file_queue_row.py
+msgid "Keep Video"
+msgstr ""
+
+#: usr/share/big-video-converter/ui/file_queue_row.py
+msgid "Delete Permanently"
+msgstr ""
+
+#: usr/share/big-video-converter/ui/file_queue_row.py
+#, python-brace-format
+msgid "Could not delete the video: {}"
+msgstr ""
+
+#: usr/share/big-video-converter/ui/file_queue_row.py
+msgid "Move this video to the Trash?"
+msgstr ""
+
+#: usr/share/big-video-converter/ui/file_queue_row.py
+#, python-brace-format
+msgid "“{}” will be moved to the Trash."
+msgstr ""
+
+#: usr/share/big-video-converter/ui/file_queue_row.py
+msgid "Move to Trash"
+msgstr ""
+
+#: usr/share/big-video-converter/ui/file_queue_row.py
+#, python-brace-format
+msgid "Could not move the video to the Trash: {}"
+msgstr ""
+
+#: usr/share/big-video-converter/ui/header_bar.py
 msgid "Back"
 msgstr ""
 
+#: usr/share/big-video-converter/ui/header_bar.py
 msgid "Clear queue"
 msgstr ""
 
+#: usr/share/big-video-converter/ui/header_bar.py
 msgid "Add Files"
 msgstr ""
 
+#: usr/share/big-video-converter/ui/header_bar.py
 msgid "Add Folder"
 msgstr ""
 
+#: usr/share/big-video-converter/ui/header_bar.py
 msgid "Convert All"
 msgstr ""
 
+#: usr/share/big-video-converter/ui/header_bar.py
 msgid "Convert This File"
 msgstr ""
 
+#: usr/share/big-video-converter/ui/header_bar.py
 msgid "Main menu"
 msgstr ""
 
+#: usr/share/big-video-converter/ui/header_bar.py
 msgid "Welcome Screen"
 msgstr ""
 
+#: usr/share/big-video-converter/ui/header_bar.py
+msgid "Delete Without Using the Trash"
+msgstr ""
+
+#: usr/share/big-video-converter/ui/header_bar.py
 msgid "Restore Settings"
 msgstr ""
 
+#: usr/share/big-video-converter/ui/header_bar.py
 msgid "About"
 msgstr ""
 
+#: usr/share/big-video-converter/ui/header_bar.py
 msgid "Quit"
 msgstr ""
 
+#: usr/share/big-video-converter/ui/header_bar.py
 #, python-brace-format
 msgid "{count} file"
 msgid_plural "{count} files"
 msgstr[0] ""
 msgstr[1] ""
 
+#: usr/share/big-video-converter/ui/header_bar.py
 msgid "Show conversion settings"
 msgstr ""
 
+#: usr/share/big-video-converter/ui/header_bar.py
 #, python-brace-format
 msgid "Show conversion settings ({shortcut})"
 msgstr ""
 
+#: usr/share/big-video-converter/ui/header_bar.py
+#: usr/share/big-video-converter/ui/video_edit_ui.py
 msgid "Show editing tools"
 msgstr ""
 
+#: usr/share/big-video-converter/ui/header_bar.py
+#: usr/share/big-video-converter/ui/video_edit_ui.py
 #, python-brace-format
 msgid "Show editing tools ({shortcut})"
 msgstr ""
 
+#: usr/share/big-video-converter/ui/mpv_player.py
 #, python-brace-format
 msgid "Track {number}"
 msgstr ""
 
+#: usr/share/big-video-converter/ui/noise_dialog.py
 msgid "Improve your audio by removing noise, controlling volume and enhancing voice clarity."
 msgstr ""
 
+#: usr/share/big-video-converter/ui/noise_dialog.py
 msgid "AI Noise Cleaning"
 msgstr ""
 
+#: usr/share/big-video-converter/ui/noise_dialog.py
 msgid "Remove Background Noise"
 msgstr ""
 
+#: usr/share/big-video-converter/ui/noise_dialog.py
 msgid "Uses a neural network to separate voice from noise. Strength controls how aggressively noise is removed."
 msgstr ""
 
+#: usr/share/big-video-converter/ui/noise_dialog.py
+msgctxt "noise filter quality"
+msgid "Quality"
+msgstr ""
+
+#: usr/share/big-video-converter/ui/noise_dialog.py
+msgctxt "noise filter quality"
+msgid "Light"
+msgstr ""
+
+#: usr/share/big-video-converter/ui/noise_dialog.py
+msgid "High quality"
+msgstr ""
+
+#: usr/share/big-video-converter/ui/noise_dialog.py
+#: usr/share/big-video-converter/ui/pause_panel.py
 #, python-brace-format
 msgid "Unavailable: install {package}"
 msgstr ""
 
+#: usr/share/big-video-converter/ui/noise_dialog.py
+msgid "Only Voices"
+msgstr ""
+
+#: usr/share/big-video-converter/ui/noise_dialog.py
+#: usr/share/big-video-converter/ui/pause_panel.py
+msgid "Very sensitive"
+msgstr ""
+
+#: usr/share/big-video-converter/ui/noise_dialog.py
+#: usr/share/big-video-converter/ui/pause_panel.py
+msgid "Sensitive"
+msgstr ""
+
+#: usr/share/big-video-converter/ui/noise_dialog.py
+#: usr/share/big-video-converter/ui/pause_panel.py
+msgid "Normal"
+msgstr ""
+
+#: usr/share/big-video-converter/ui/noise_dialog.py
+#: usr/share/big-video-converter/ui/pause_panel.py
+msgid "Strict"
+msgstr ""
+
+#: usr/share/big-video-converter/ui/noise_dialog.py
+#: usr/share/big-video-converter/ui/pause_panel.py
+msgid "Very strict"
+msgstr ""
+
+#: usr/share/big-video-converter/ui/noise_dialog.py
+#: usr/share/big-video-converter/ui/pause_panel.py
+msgid "Voice detection"
+msgstr ""
+
+#: usr/share/big-video-converter/ui/noise_dialog.py
 msgid "Silence Low Sounds"
 msgstr ""
 
+#: usr/share/big-video-converter/ui/noise_dialog.py
 msgid "Mutes audio below a threshold — great for removing faint hum or room noise between speech."
 msgstr ""
 
+#: usr/share/big-video-converter/ui/noise_dialog.py
 msgid "Audio Enhancement"
 msgstr ""
 
+#: usr/share/big-video-converter/ui/noise_dialog.py
 msgid "Cuts low-frequency noise like wind, air conditioning or handling vibrations."
 msgstr ""
 
+#: usr/share/big-video-converter/ui/noise_dialog.py
 msgid "Frequency (Hz)"
 msgstr ""
 
+#: usr/share/big-video-converter/ui/noise_dialog.py
 msgid "Adjusts the volume so the entire video sounds consistent, following TV and streaming standards."
 msgstr ""
 
+#: usr/share/big-video-converter/ui/noise_dialog.py
 msgid "Reduces loud peaks and raises quiet parts, making the overall volume more consistent."
 msgstr ""
 
+#: usr/share/big-video-converter/ui/noise_dialog.py
 msgid "Shape the sound spectrum: boost clarity, cut rumble or apply ready-made presets like Podcast or De-esser."
 msgstr ""
 
-msgid "Remove pauses"
-msgstr ""
-
+#: usr/share/big-video-converter/ui/pause_panel.py
 msgid "Pauses longer than"
 msgstr ""
 
+#: usr/share/big-video-converter/ui/pause_panel.py
 msgid "0.5 s"
 msgstr ""
 
+#: usr/share/big-video-converter/ui/pause_panel.py
 msgid "1 s"
 msgstr ""
 
+#: usr/share/big-video-converter/ui/pause_panel.py
 msgid "2 s"
 msgstr ""
 
+#: usr/share/big-video-converter/ui/pause_panel.py
+msgid "Sensitive keeps quiet or unusual voices and lets more noise and music through; strict removes more music and may cut faint words."
+msgstr ""
+
+#: usr/share/big-video-converter/ui/pause_panel.py
 msgid "Find Pauses"
 msgstr ""
 
+#: usr/share/big-video-converter/ui/pause_panel.py
 msgid "Try Again"
 msgstr ""
 
+#: usr/share/big-video-converter/ui/pause_panel.py
 msgid "Finding pauses"
 msgstr ""
 
+#: usr/share/big-video-converter/ui/pause_panel.py
 msgid "Undo"
 msgstr ""
 
+#: usr/share/big-video-converter/ui/pause_panel.py
 #, python-brace-format
 msgid "Listening to {track}. The other tracks get the same cuts."
 msgstr ""
 
+#: usr/share/big-video-converter/ui/pause_panel.py
 msgid "Takes about a minute for each hour of audio."
 msgstr ""
 
+#: usr/share/big-video-converter/ui/pause_panel.py
 msgid "This video has no sound to find pauses in"
 msgstr ""
 
+#: usr/share/big-video-converter/ui/pause_panel.py
 #, python-brace-format
 msgid "{count} pause · {duration} shorter"
 msgid_plural "{count} pauses · {duration} shorter"
 msgstr[0] ""
 msgstr[1] ""
 
+#: usr/share/big-video-converter/ui/pause_panel.py
 msgid "No pauses found. Nothing would change."
 msgstr ""
 
+#: usr/share/big-video-converter/ui/pause_panel.py
 #, python-brace-format
 msgid "{count} part kept"
 msgid_plural "{count} parts kept"
 msgstr[0] ""
 msgstr[1] ""
 
+#: usr/share/big-video-converter/ui/pause_panel.py
 #, python-brace-format
 msgid "This replaces the {count} segment you had."
 msgid_plural "This replaces the {count} segments you had."
 msgstr[0] ""
 msgstr[1] ""
 
+#: usr/share/big-video-converter/ui/pause_panel.py
 msgid "Nothing is deleted from the original file."
 msgstr ""
 
-#, python-brace-format
-msgid "Finding pauses: {percent}%"
-msgstr ""
-
-msgid "The pauses could not be measured."
-msgstr ""
-
+#: usr/share/big-video-converter/ui/presets_dialog.py
 msgid "Copy"
 msgstr ""
 
+#: usr/share/big-video-converter/ui/presets_dialog.py
 msgid "In use"
 msgstr ""
 
+#: usr/share/big-video-converter/ui/presets_dialog.py
 msgid "Bundled"
 msgstr ""
 
+#: usr/share/big-video-converter/ui/presets_dialog.py
 msgid "Yours"
 msgstr ""
 
+#: usr/share/big-video-converter/ui/presets_dialog.py
 msgid "Click to use this preset"
 msgstr ""
 
+#: usr/share/big-video-converter/ui/presets_dialog.py
 #, python-brace-format
 msgid ""
 "It contains FFmpeg settings that can open, create or overwrite files on this computer, or reach the network:\n"
@@ -1524,1686 +2855,1493 @@ msgid ""
 "Import it only if you trust where it came from."
 msgstr ""
 
-msgid "Import anyway"
+#: usr/share/big-video-converter/ui/presets_dialog.py
+msgid "Import Anyway"
 msgstr ""
 
+#: usr/share/big-video-converter/ui/presets_dialog.py
 msgid "This preset can read or write files"
 msgstr ""
 
+#: usr/share/big-video-converter/ui/presets_dialog.py
 msgid "Create with AI…"
 msgstr ""
 
-msgid "Import file…"
+#: usr/share/big-video-converter/ui/presets_dialog.py
+msgid "Import File…"
 msgstr ""
 
-msgid "Paste from clipboard"
+#: usr/share/big-video-converter/ui/presets_dialog.py
+msgid "Paste From Clipboard"
 msgstr ""
 
-msgid "Open presets folder"
+#: usr/share/big-video-converter/ui/presets_dialog.py
+msgid "Open Presets Folder"
 msgstr ""
 
+#: usr/share/big-video-converter/ui/presets_dialog.py
 msgid "Add a preset"
 msgstr ""
 
+#: usr/share/big-video-converter/ui/presets_dialog.py
 msgid "Search by name, tag or codec…"
 msgstr ""
 
-msgid "No presets"
+#: usr/share/big-video-converter/ui/presets_dialog.py
+msgid "No Presets"
 msgstr ""
 
+#: usr/share/big-video-converter/ui/presets_dialog.py
 msgid "Import a file, paste one from the clipboard or create one with AI."
 msgstr ""
 
+#: usr/share/big-video-converter/ui/presets_dialog.py
 #, python-brace-format
 msgid "Ignored invalid preset file(s): {0}"
 msgstr ""
 
+#: usr/share/big-video-converter/ui/presets_dialog.py
 msgid "Details"
 msgstr ""
 
+#: usr/share/big-video-converter/ui/presets_dialog.py
 #, python-brace-format
 msgid "Could not apply the preset: {0}"
 msgstr ""
 
+#: usr/share/big-video-converter/ui/presets_dialog.py
 #, python-brace-format
 msgid "Preset “{0}” is now in use."
 msgstr ""
 
-msgid "Duplicate for editing"
+#: usr/share/big-video-converter/ui/presets_dialog.py
+msgid "Duplicate for Editing"
 msgstr ""
 
+#: usr/share/big-video-converter/ui/presets_dialog.py
 msgid "Export…"
 msgstr ""
 
-msgid "Open in text editor"
+#: usr/share/big-video-converter/ui/presets_dialog.py
+msgid "Open in Text Editor"
 msgstr ""
 
+#: usr/share/big-video-converter/ui/presets_dialog.py
 msgid "Delete"
 msgstr ""
 
+#: usr/share/big-video-converter/ui/presets_dialog.py
 #, python-brace-format
 msgid "Saved as “{0}”. Edit it in {1}"
 msgstr ""
 
+#: usr/share/big-video-converter/ui/presets_dialog.py
 #, python-brace-format
 msgid "Delete “{0}”?"
 msgstr ""
 
+#: usr/share/big-video-converter/ui/presets_dialog.py
 #, python-brace-format
 msgid "The preset file is removed: {0}"
 msgstr ""
 
+#: usr/share/big-video-converter/ui/presets_dialog.py
 #, python-brace-format
 msgid "Preset “{0}” deleted."
 msgstr ""
 
+#: usr/share/big-video-converter/ui/presets_dialog.py
 msgid "Export Preset"
 msgstr ""
 
+#: usr/share/big-video-converter/ui/presets_dialog.py
 msgid "Choose a folder on this computer to export the preset."
 msgstr ""
 
+#: usr/share/big-video-converter/ui/presets_dialog.py
 #, python-brace-format
 msgid "Preset exported to {0}"
 msgstr ""
 
+#: usr/share/big-video-converter/ui/presets_dialog.py
 msgid "Import Preset"
 msgstr ""
 
+#: usr/share/big-video-converter/ui/presets_dialog.py
 msgid "Preset files (*.toml)"
 msgstr ""
 
+#: usr/share/big-video-converter/ui/presets_dialog.py
 msgid "Choose a preset file on this computer to import."
 msgstr ""
 
+#: usr/share/big-video-converter/ui/presets_dialog.py
 #, python-brace-format
 msgid "The preset was not imported: {0}"
 msgstr ""
 
+#: usr/share/big-video-converter/ui/presets_dialog.py
 #, python-brace-format
 msgid "Preset “{0}” imported."
 msgstr ""
 
-msgid "Invalid preset files"
+#: usr/share/big-video-converter/ui/presets_dialog.py
+msgid "Invalid Preset Files"
 msgstr ""
 
+#: usr/share/big-video-converter/ui/presets_dialog.py
+#: usr/share/big-video-converter/ui/settings_page.py
+#: usr/share/big-video-converter/ui/video_edit_segments.py
 msgid "OK"
 msgstr ""
 
-msgid "Create a preset with AI"
+#: usr/share/big-video-converter/ui/presets_dialog.py
+msgid "Create a Preset With AI"
 msgstr ""
 
+#: usr/share/big-video-converter/ui/presets_dialog.py
 msgid "Describe what you need in your own words. The program turns it into a prompt that any online AI assistant understands, with the exact preset format and the encoders available on this computer. Paste the assistant's answer back here."
 msgstr ""
 
+#: usr/share/big-video-converter/ui/presets_dialog.py
 msgid "1. What should the preset do?"
 msgstr ""
 
+#: usr/share/big-video-converter/ui/presets_dialog.py
 msgid "Example: “Vertical videos for TikTok, under 50 MB per minute, loud clear voice.”"
 msgstr ""
 
-msgid "Copy prompt"
+#: usr/share/big-video-converter/ui/presets_dialog.py
+msgid "Copy Prompt"
 msgstr ""
 
+#: usr/share/big-video-converter/ui/presets_dialog.py
 msgid "Then paste it into ChatGPT, Gemini, Claude, Copilot or any other assistant."
 msgstr ""
 
-msgid "2. Paste the assistant's answer"
+#: usr/share/big-video-converter/ui/presets_dialog.py
+msgid "2. Paste the Assistant's Answer"
 msgstr ""
 
-msgid "Save preset"
+#: usr/share/big-video-converter/ui/presets_dialog.py
+msgid "Save Preset"
 msgstr ""
 
+#: usr/share/big-video-converter/ui/presets_dialog.py
 msgid "Prompt copied. Paste it into your AI assistant."
 msgstr ""
 
+#: usr/share/big-video-converter/ui/presets_dialog.py
 #, python-brace-format
 msgid "The preset was not saved: {0}"
 msgstr ""
 
+#: usr/share/big-video-converter/ui/presets_dialog.py
 #, python-brace-format
 msgid "Saved as “{0}” in {1}"
 msgstr ""
 
+#: usr/share/big-video-converter/ui/progress_page.py
 #, python-brace-format
 msgid "≈ {seconds} s left"
 msgid_plural "≈ {seconds} s left"
 msgstr[0] ""
 msgstr[1] ""
 
+#: usr/share/big-video-converter/ui/progress_page.py
 #, python-brace-format
 msgid "≈ {minutes} min left"
 msgid_plural "≈ {minutes} min left"
 msgstr[0] ""
 msgstr[1] ""
 
+#: usr/share/big-video-converter/ui/progress_page.py
 #, python-brace-format
 msgid "≈ {hours} h {minutes} min left"
 msgid_plural "≈ {hours} h {minutes} min left"
 msgstr[0] ""
 msgstr[1] ""
 
+#: usr/share/big-video-converter/ui/progress_page.py
+#, python-brace-format
+msgid "{hours}h {mins}m"
+msgstr ""
+
+#: usr/share/big-video-converter/ui/progress_page.py
 #, python-brace-format
 msgid "{mins}m {secs}s"
 msgstr ""
 
+#: usr/share/big-video-converter/ui/progress_page.py
 #, python-brace-format
 msgid "{secs}s"
 msgstr ""
 
+#: usr/share/big-video-converter/ui/progress_page.py
 #, python-brace-format
 msgid "Could not open “{name}”: {error}"
 msgstr ""
 
+#: usr/share/big-video-converter/ui/progress_page.py
 msgid "Back to the queue"
 msgstr ""
 
-msgid "Conversion progress"
+#: usr/share/big-video-converter/ui/progress_page.py
+msgid "Conversion Progress"
 msgstr ""
 
-msgid "Cancel all"
+#: usr/share/big-video-converter/ui/progress_page.py
+msgid "Cancel All"
 msgstr ""
 
+#: usr/share/big-video-converter/ui/progress_page.py
 msgid "Overall conversion progress"
 msgstr ""
 
-msgid "Convert more videos"
+#: usr/share/big-video-converter/ui/progress_page.py
+msgid "Convert More Videos"
 msgstr ""
 
-msgid "Open video"
+#: usr/share/big-video-converter/ui/progress_page.py
+#: usr/share/big-video-converter/ui/queue_item_row.py
+msgid "Open Video"
 msgstr ""
 
-msgid "Show in folder"
+#: usr/share/big-video-converter/ui/progress_page.py
+msgid "Show in Folder"
 msgstr ""
 
+#: usr/share/big-video-converter/ui/progress_page.py
 #, python-brace-format
 msgid "{count} video converted"
 msgid_plural "{count} videos converted"
 msgstr[0] ""
 msgstr[1] ""
 
+#: usr/share/big-video-converter/ui/progress_page.py
 #, python-brace-format
 msgid "{count} conversion failed"
 msgid_plural "{count} conversions failed"
 msgstr[0] ""
 msgstr[1] ""
 
+#: usr/share/big-video-converter/ui/progress_page.py
 #, python-brace-format
 msgid "{count} conversion cancelled"
 msgid_plural "{count} conversions cancelled"
 msgstr[0] ""
 msgstr[1] ""
 
+#: usr/share/big-video-converter/ui/progress_page.py
 msgid "Conversion complete"
 msgid_plural "Conversions complete"
 msgstr[0] ""
 msgstr[1] ""
 
+#: usr/share/big-video-converter/ui/progress_page.py
 #, python-brace-format
 msgid "{count} video converted successfully"
 msgid_plural "{count} videos converted successfully"
 msgstr[0] ""
 msgstr[1] ""
 
+#: usr/share/big-video-converter/ui/progress_page.py
 msgid "Conversion failed"
 msgid_plural "Conversions failed"
 msgstr[0] ""
 msgstr[1] ""
 
-msgid "Conversion cancelled"
-msgid_plural "Conversions cancelled"
-msgstr[0] ""
-msgstr[1] ""
-
+#: usr/share/big-video-converter/ui/progress_page.py
 msgid "Queue finished with issues"
 msgstr ""
 
+#: usr/share/big-video-converter/ui/progress_page.py
 msgid "No conversion results are available"
 msgstr ""
 
+#: usr/share/big-video-converter/ui/progress_page.py
 #, python-brace-format
 msgid "{finished} of {total} finished · {percent}"
 msgid_plural "{finished} of {total} finished · {percent}"
 msgstr[0] ""
 msgstr[1] ""
 
+#: usr/share/big-video-converter/ui/progress_page.py
 msgid "Converting video"
 msgid_plural "Converting videos"
 msgstr[0] ""
 msgstr[1] ""
 
+#: usr/share/big-video-converter/ui/progress_page.py
 #, python-brace-format
 msgid "{results} · {duration}"
 msgstr ""
 
+#: usr/share/big-video-converter/ui/progress_page.py
 #, python-brace-format
 msgid "{before} → {after} ({change}%)"
 msgstr ""
 
+#: usr/share/big-video-converter/ui/progress_page.py
 #, python-brace-format
 msgid "“{name}”: {reason}"
 msgstr ""
 
+#: usr/share/big-video-converter/ui/progress_page.py
 #, python-brace-format
 msgid "+{count} more"
 msgid_plural "+{count} more"
 msgstr[0] ""
 msgstr[1] ""
 
-msgid "Back to queue"
+#: usr/share/big-video-converter/ui/progress_page.py
+msgid "Back to Queue"
 msgstr ""
 
-msgid "Open folder"
+#: usr/share/big-video-converter/ui/progress_page.py
+msgid "Open Folder"
 msgstr ""
 
+#: usr/share/big-video-converter/ui/progress_page.py
 msgid "Cancel all conversions?"
 msgstr ""
 
+#: usr/share/big-video-converter/ui/progress_page.py
 msgid "This will stop all active conversions and skip all pending items. This action cannot be undone."
 msgstr ""
 
+#: usr/share/big-video-converter/ui/queue_item_row.py
 msgid "Unknown video"
 msgstr ""
 
+#: usr/share/big-video-converter/ui/queue_item_row.py
 msgid "Waiting in queue"
 msgstr ""
 
+#: usr/share/big-video-converter/ui/queue_item_row.py
 #, python-brace-format
 msgid "Conversion progress for “{}”"
 msgstr ""
 
+#: usr/share/big-video-converter/ui/queue_item_row.py
 msgid "FFmpeg output"
 msgstr ""
 
+#: usr/share/big-video-converter/ui/queue_item_row.py
 #, python-brace-format
 msgid "FFmpeg output for “{name}”"
 msgstr ""
 
+#: usr/share/big-video-converter/ui/queue_item_row.py
 msgid "Command"
 msgstr ""
 
+#: usr/share/big-video-converter/ui/queue_item_row.py
 msgid "Process output"
 msgstr ""
 
+#: usr/share/big-video-converter/ui/queue_item_row.py
 #, python-brace-format
 msgid "{count} output file"
 msgid_plural "{count} output files"
 msgstr[0] ""
 msgstr[1] ""
 
+#: usr/share/big-video-converter/ui/queue_item_row.py
 #, python-brace-format
 msgid "Open “{name}”"
 msgstr ""
 
+#: usr/share/big-video-converter/ui/queue_item_row.py
 msgid "Skip this video"
 msgstr ""
 
+#: usr/share/big-video-converter/ui/queue_item_row.py
 #, python-brace-format
 msgid "Skip “{}”"
 msgstr ""
 
+#: usr/share/big-video-converter/ui/queue_item_row.py
 msgid "Skip"
 msgstr ""
 
+#: usr/share/big-video-converter/ui/queue_item_row.py
 msgid "Cancel this conversion"
 msgstr ""
 
+#: usr/share/big-video-converter/ui/queue_item_row.py
 #, python-brace-format
 msgid "Cancel “{}”"
 msgstr ""
 
+#: usr/share/big-video-converter/ui/queue_item_row.py
 msgid "Hide technical details"
 msgstr ""
 
+#: usr/share/big-video-converter/ui/queue_item_row.py
 msgid "Show technical details"
 msgstr ""
 
-msgid "Starting process..."
-msgstr ""
-
+#: usr/share/big-video-converter/ui/queue_item_row.py
 #, python-brace-format
 msgid "{codec} · {status}"
 msgstr ""
 
+#: usr/share/big-video-converter/ui/queue_item_row.py
 #, python-brace-format
 msgid "{percent}, {remaining}"
 msgstr ""
 
+#: usr/share/big-video-converter/ui/queue_item_row.py
 #, python-brace-format
 msgid "{fps} · {elapsed}"
 msgstr ""
 
+#: usr/share/big-video-converter/ui/queue_item_row.py
+#, python-brace-format
+msgid "Completed in {duration}"
+msgstr ""
+
+#: usr/share/big-video-converter/ui/queue_item_row.py
 msgid "Completed"
 msgstr ""
 
-msgid "Failed"
-msgstr ""
-
+#: usr/share/big-video-converter/ui/queue_item_row.py
 msgid "Cancelled"
 msgstr ""
 
+#: usr/share/big-video-converter/ui/queue_item_row.py
 msgid "The conversion failed. The details are in “FFmpeg output”."
 msgstr ""
 
-msgid "Encoding Settings"
-msgstr ""
-
-msgid "GPU partial mode"
-msgstr ""
-
-msgid "Decode using CPU, encode using GPU"
-msgstr ""
-
-msgid "Compression preset"
-msgstr ""
-
-msgid "Speed vs compression ratio"
-msgstr ""
-
-msgid "Video resolution"
-msgstr ""
-
-msgid "Select output resolution"
-msgstr ""
-
-msgid "Custom resolution"
-msgstr ""
-
-msgid "Ex: 1280x720, 1920x1080"
-msgstr ""
-
-msgid "Frame rate"
-msgstr ""
-
-msgid "Frames per second of the converted video"
-msgstr ""
-
-msgid "Default"
-msgstr ""
-
-msgid "Audio bitrate"
-msgstr ""
-
-msgid "Select common bitrate or enter custom value"
-msgstr ""
-
-msgid "Ex: 128k, 192k, 256k"
-msgstr ""
-
-msgid "Audio channels"
-msgstr ""
-
-msgid "Select common channel configuration"
-msgstr ""
-
-msgid "Ex: 2 (stereo), 6 (5.1)"
-msgstr ""
-
-msgid "Audio codec"
-msgstr ""
-
-msgid "Codec to use when re-encoding audio"
-msgstr ""
-
-msgid "General Options"
-msgstr ""
-
-msgid "Additional FFmpeg options"
-msgstr ""
-
-msgid "Ex: -ss 60 -t 30"
-msgstr ""
-
-msgid "Only extract subtitles"
-msgstr ""
-
-msgid "Extract subtitles to .srt files"
-msgstr ""
-
-msgid "Automatic"
-msgstr ""
-
-msgid "OpenGL (hardware accelerated)"
-msgstr ""
-
-msgid "Software (compatible mode)"
-msgstr ""
-
-msgid "Video preview rendering"
-msgstr ""
-
-msgid "Rendering mode for video editor preview. Restart required to apply."
-msgstr ""
-
-msgid "Restart Required"
-msgstr ""
-
-msgid ""
-"The video preview rendering mode has been changed.\n"
-"\n"
-"Please close and reopen the application for the change to take effect."
-msgstr ""
-
-msgid "Reset All Settings?"
-msgstr ""
-
-msgid "This will reset all settings to their default values. This action cannot be undone."
-msgstr ""
-
+#: usr/share/big-video-converter/ui/setting_cards.py
+#: usr/share/big-video-converter/ui/settings_page.py
 msgid "Reset"
 msgstr ""
 
-msgid "Settings Could Not Be Reset"
-msgstr ""
-
-#, python-brace-format
-msgid "The settings file could not be saved: {0}"
-msgstr ""
-
-msgid "Settings Reset"
-msgstr ""
-
-msgid "All settings have been reset to their default values."
-msgstr ""
-
-msgid "Copies what already fits, lowers the bitrate and the resolution, and splits only when nothing else fits"
-msgstr ""
-
-msgid "Keep the resolution"
-msgstr ""
-
-msgid "Only the bitrate goes down; refuses a video that would need a smaller picture"
-msgstr ""
-
-msgid "Split into parts"
-msgstr ""
-
-msgid "Keeps the quality and makes several files, each under the size"
-msgstr ""
-
-#, python-brace-format
-msgid "Up to {size}"
-msgstr ""
-
-msgid "Where the video is going"
-msgstr ""
-
-msgid "Every converted video comes out no bigger than this."
-msgstr ""
-
-msgid "The size follows the quality"
-msgstr ""
-
-msgid "In megabytes"
-msgstr ""
-
-msgid "How to fit it"
-msgstr ""
-
-msgid "Configure how subtitles are handled during conversion."
-msgstr ""
-
-msgid "Only Extract Subtitles"
-msgstr ""
-
-msgid "Hours"
-msgstr ""
-
-msgid "Minutes"
-msgstr ""
-
-msgid "Seconds"
-msgstr ""
-
-msgid "Milliseconds"
-msgstr ""
-
-msgid "Edit Segment"
-msgstr ""
-
-msgid "Edit start and end times for this segment"
-msgstr ""
-
-msgid "Start Time:"
-msgstr ""
-
-msgid "End Time:"
-msgstr ""
-
-msgid "Save"
-msgstr ""
-
-msgid "Invalid Time"
-msgstr ""
-
-msgid "Time values cannot be negative"
-msgstr ""
-
-msgid "Invalid Time Range"
-msgstr ""
-
-#, python-brace-format
-msgid "Start time must be before the end of the video ({duration})"
-msgstr ""
-
-msgid "Start time must be before end time"
-msgstr ""
-
-msgid "Clear All Segments?"
-msgstr ""
-
-msgid "This will remove all trim segments. This action cannot be undone."
-msgstr ""
-
-msgid "Clear All"
-msgstr ""
-
-msgid "Add Segment Manually"
-msgstr ""
-
-msgid "Enter start and end times for the new segment"
-msgstr ""
-
-msgid "Add Segment"
-msgstr ""
-
-#, python-brace-format
-msgid "Frame: {current} / {total}"
-msgstr ""
-
-msgid "Video position"
-msgstr ""
-
-msgid "Drag to seek or adjust segment edges"
-msgstr ""
-
-msgid "Mark segment point"
-msgstr ""
-
-msgid "Cancel current mark"
-msgstr ""
-
-msgid "Play only the segments"
-msgstr ""
-
-msgid "Back 1 second (Left)"
-msgstr ""
-
-msgid "Back 1 second"
-msgstr ""
-
-msgid "Previous frame (,)"
-msgstr ""
-
-msgid "Previous frame"
-msgstr ""
-
-msgid "Play/Pause (Space)"
-msgstr ""
-
-msgid "Play/Pause"
-msgstr ""
-
-msgid "Next frame (.)"
-msgstr ""
-
-msgid "Next frame"
-msgstr ""
-
-msgid "Forward 1 second (Right)"
-msgstr ""
-
-msgid "Forward 1 second"
-msgstr ""
-
-#, python-brace-format
-msgid "Playback speed: {speed}x"
-msgstr ""
-
-msgid "Audio Track"
-msgstr ""
-
-msgid "Toggle Fullscreen"
-msgstr ""
-
-msgid "Left"
-msgstr ""
-
-msgid "Crop from left"
-msgstr ""
-
-msgid "Right"
-msgstr ""
-
-msgid "Crop from right"
-msgstr ""
-
-msgid "Top"
-msgstr ""
-
-msgid "Crop from top"
-msgstr ""
-
-msgid "Bottom"
-msgstr ""
-
-msgid "Crop from bottom"
-msgstr ""
-
-msgid "Visual crop editor"
-msgstr ""
-
-msgid "Free"
-msgstr ""
-
-msgid "Original"
-msgstr ""
-
-msgid "Crop aspect ratio"
-msgstr ""
-
-msgid "Resolution:"
-msgstr ""
-
-msgid "Codec:"
-msgstr ""
-
-msgid "Size:"
-msgstr ""
-
-msgid "Duration:"
-msgstr ""
-
-msgid "Volume"
-msgstr ""
-
-msgid "The video is being copied without re-encoding. Cropping, adjusting, turning or adding effects to the picture re-encodes this video."
-msgstr ""
-
-msgid "Brightness"
-msgstr ""
-
-msgid "Contrast"
-msgstr ""
-
-msgid "Saturation"
-msgstr ""
-
-msgid "Hue"
-msgstr ""
-
-msgid "Source colors"
-msgstr ""
-
-msgid "As the file says"
-msgstr ""
-
-msgid "HDR10 (PQ)"
-msgstr ""
-
-msgid "HDR (HLG)"
-msgstr ""
-
-msgid "Standard (SDR)"
-msgstr ""
-
-msgid "Rotation"
-msgstr ""
-
-msgid "Rotate 90° Left"
-msgstr ""
-
-msgid "Rotate 90° Right"
-msgstr ""
-
-msgid "Flip Horizontal"
-msgstr ""
-
-msgid "Flip Vertical"
-msgstr ""
-
-msgid "Trim Segments"
-msgstr ""
-
-msgid "Add segment manually"
-msgstr ""
-
-msgid "Clear all segments"
-msgstr ""
-
-msgid "Press M or use the mark button to add segments"
-msgstr ""
-
-msgid "Or remove the pauses to keep only the speech."
-msgstr ""
-
-msgid "Join segments into a single file"
-msgstr ""
-
-msgid "Save each segment as a separate file"
-msgstr ""
-
-msgid "Segment output"
-msgstr ""
-
-msgid "Choose how marked segments are saved"
-msgstr ""
-
-msgid "Effects"
-msgstr ""
-
+#: usr/share/big-video-converter/ui/setting_cards.py
+#: usr/share/big-video-converter/ui/video_edit_sidebar.py
 msgid "Off"
 msgstr ""
 
-msgid "Light"
-msgstr ""
-
-msgid "Strong"
-msgstr ""
-
-msgid "Noise reduction"
-msgstr ""
-
-msgid "Sharpening"
-msgstr ""
-
-msgid "Stabilization"
-msgstr ""
-
-msgid "Applied when converting, not in the preview"
-msgstr ""
-
-msgid "Look or shader"
-msgstr ""
-
-msgid "None"
-msgstr ""
-
-msgid "Choose a color look (.cube) or shader (.hook)"
-msgstr ""
-
-msgid "Remove the look or shader"
-msgstr ""
-
-msgid "Choose a Look or Shader"
-msgstr ""
-
-msgid "Looks and shaders"
-msgstr ""
-
-msgid "Edit segment times"
-msgstr ""
-
-msgid "Remove segment"
-msgstr ""
-
-msgid "Go to segment start"
-msgstr ""
-
-#, python-brace-format
-msgid "Segment {num}"
-msgstr ""
-
-#, python-brace-format
-msgid "{start} → {end} ({duration})"
-msgstr ""
-
-msgid "Video Encoding"
-msgstr ""
-
-msgid "Configure how your video will be encoded. The defaults work well for most cases."
-msgstr ""
-
-msgid "The container that holds audio and video. MP4 is the most compatible. MKV supports all codecs."
-msgstr ""
-
-msgid "Choose the compression format. H.264 is the most compatible. H.265 and AV1 produce smaller files but need more processing power."
-msgstr ""
-
-msgid "Higher quality keeps more detail but creates larger files. 'Good' is a balanced choice for most videos."
-msgstr ""
-
-msgid "Output Resolution"
-msgstr ""
-
-msgid "Increasing beyond the original resolution does not improve quality. Reducing the resolution creates smaller files."
-msgstr ""
-
-msgid "Frame Rate"
-msgstr ""
-
-msgid "Fewer frames per second make a smaller file. More frames are blended from their neighbors: smoother, with a faint trail on fast movement."
-msgstr ""
-
-msgid "Conversion Speed"
-msgstr ""
-
-msgid "Slower conversion produces smaller files. Faster presets create larger files but finish sooner."
-msgstr ""
-
-msgid "GPU Acceleration"
-msgstr ""
-
-msgid "Use your graphics card to speed up encoding. 'Auto' detects the best option. Disable if you experience issues."
-msgstr ""
-
-msgid "Select which graphics card to use for encoding when multiple GPUs are available."
-msgstr ""
-
-msgid "Decode Using Software"
-msgstr ""
-
-msgid "Decode on CPU and only encode on GPU. Enable this if GPU decoding causes errors or artifacts."
-msgstr ""
-
-msgid "File Information"
-msgstr ""
-
-msgid "Analyzing video file..."
-msgstr ""
-
-msgid "Could not retrieve file information."
-msgstr ""
-
-msgid "Video Streams"
-msgstr ""
-
-msgid "Audio Streams"
-msgstr ""
-
-msgid "General Information"
-msgstr ""
-
-msgid "File Name"
-msgstr ""
-
-msgid "Copy file name"
-msgstr ""
-
-msgid "Location"
-msgstr ""
-
-msgid "File Size"
-msgstr ""
-
-msgid "Copy file size"
-msgstr ""
-
-msgid "Duration"
-msgstr ""
-
-msgid "Copy duration"
-msgstr ""
-
-msgid "Format"
-msgstr ""
-
-msgid "Copy format"
-msgstr ""
-
-msgid "Bitrate"
-msgstr ""
-
-msgid "Copy bitrate"
-msgstr ""
-
-msgid "Codec"
-msgstr ""
-
-msgid "Copy codec"
-msgstr ""
-
-msgid "Copy resolution"
-msgstr ""
-
-msgid "Copy frame rate"
-msgstr ""
-
-msgid "Pixel Format"
-msgstr ""
-
-msgid "Copy pixel format"
-msgstr ""
-
-msgid "Language"
-msgstr ""
-
-msgid "Copy language code"
-msgstr ""
-
-#, python-brace-format
-msgid "Audio track {number}"
-msgstr ""
-
-#, python-brace-format
-msgid "Subtitle {number}"
-msgstr ""
-
-msgid "Sample Rate"
-msgstr ""
-
-msgid "Copy sample rate"
-msgstr ""
-
-msgid "CD Quality"
-msgstr ""
-
-msgid "Hi-Res Audio"
-msgstr ""
-
-msgid "(Mono)"
-msgstr ""
-
-msgid "(Stereo)"
-msgstr ""
-
-msgid "(5.1 Surround)"
-msgstr ""
-
-msgid "(7.1 Surround)"
-msgstr ""
-
-msgid "Channels"
-msgstr ""
-
-msgid "Copy channels"
-msgstr ""
-
-msgid "Copy value"
-msgstr ""
-
-msgid "Format Details"
-msgstr ""
-
-msgid "Bitrate (bps)"
-msgstr ""
-
-msgid "Detection Score"
-msgstr ""
-
-msgid "Metadata"
-msgstr ""
-
-msgid "Error retrieving file information"
-msgstr ""
-
-msgid "Retry"
-msgstr ""
-
-msgid "The video metadata could not be read"
-msgstr ""
-
-#, python-brace-format
-msgid "Error getting video info: {error}"
-msgstr ""
-
-msgid "Error: No video stream found"
-msgstr ""
-
-msgid "Error: Failed to load video file. Please check the file format and try again."
-msgstr ""
-
-msgid "Welcome to Big Video Converter"
-msgstr ""
-
-msgid "Convert Video Formats"
-msgstr ""
-
-msgid ""
-"MP4, MKV, AVI, WebM and many more\n"
-"with hardware acceleration support"
-msgstr ""
-
-msgid "Trim and Cut Videos"
-msgstr ""
-
-msgid ""
-"Select specific segments to keep\n"
-"and create new videos with only those parts"
-msgstr ""
-
-msgid "Video Color Adjustments"
-msgstr ""
-
-msgid ""
-"Control brightness, saturation, and hue\n"
-"to enhance your videos"
-msgstr ""
-
-msgid "Fast Copy Mode"
-msgstr ""
-
-msgid ""
-"Change container format without re-encoding\n"
-"for ultra-fast processing with no quality loss"
-msgstr ""
-
-msgid "Crop Videos"
-msgstr ""
-
-msgid ""
-"Remove unwanted areas from edges\n"
-"to focus on what matters"
-msgstr ""
-
-msgid "Audio Control"
-msgstr ""
-
-msgid ""
-"Extract, copy, or re-encode audio\n"
-"with multiple codec options"
-msgstr ""
-
-msgid "Subtitle Management"
-msgstr ""
-
-msgid ""
-"Extract subtitles to SRT files\n"
-"or keep them embedded in video"
-msgstr ""
-
-msgid "Batch Processing"
-msgstr ""
-
-msgid ""
-"Convert multiple videos at once\n"
-"with queue management"
-msgstr ""
-
-msgid "Show dialog on startup"
-msgstr ""
-
-msgid "Let's Start"
-msgstr ""
-
-msgid "The file container could not be read. It may be a corrupted download or an unsupported format."
-msgstr ""
-
-msgid "File or folder not found."
-msgstr ""
-
-msgid "Permission denied — check file/folder permissions."
-msgstr ""
-
-msgid "There is no space left on the disk."
-msgstr ""
-
-msgid "The file appears to be corrupted or in an unsupported format."
-msgstr ""
-
-msgid "A track of this file cannot be stored in the chosen container. Try MKV."
-msgstr ""
-
-msgid "This codec is not supported on your system."
-msgstr ""
-
-msgid "A required decoder is not installed."
-msgstr ""
-
-msgid "A required encoder is not installed."
-msgstr ""
-
-msgid "Failed to initialize the encoder — the selected settings may be incompatible."
-msgstr ""
-
-msgid "Hardware acceleration failed. Try disabling GPU encoding."
-msgstr ""
-
-msgid "Not enough memory to complete the conversion."
-msgstr ""
-
-msgid "The file does not contain a valid media stream."
-msgstr ""
-
-msgid "The video file is incomplete or damaged (missing metadata)."
-msgstr ""
-
-msgid "Could not decode the file — it may be corrupted."
-msgstr ""
-
-msgid "The conversion command was built incorrectly. Please report this problem."
-msgstr ""
-
-msgid "FFmpeg rejected the conversion command. Check the additional options."
-msgstr ""
-
-msgid "The GPU could not be opened. Try disabling GPU encoding."
-msgstr ""
-
-msgid "The encoder stopped making progress and was terminated."
-msgstr ""
-
-msgid "WebM holds only VP8, VP9 or AV1 video and Vorbis or Opus audio. Choose one of those codecs, or MKV to keep the original ones."
-msgstr ""
-
-msgid "The conversion finished without producing a file."
-msgstr ""
-
-#, python-brace-format
-msgid "Conversion failed with code {0}"
-msgstr ""
-
-#, python-brace-format
-msgid "Video stream: codec={codec}, pixel format={pixel_format}"
-msgstr ""
-
-msgid "Could not analyze the video stream with ffprobe"
-msgstr ""
-
-#, python-brace-format
-msgid "Error starting conversion: {0}"
-msgstr ""
-
-msgid "The conversion could not start."
-msgstr ""
-
-msgid "Preparing…"
-msgstr ""
-
-msgid "Extracting subtitles…"
-msgstr ""
-
-msgid "Measuring camera shake…"
-msgstr ""
-
-msgid "Checking the GPU encoder…"
-msgstr ""
-
-msgid "GPU unavailable, using the processor"
-msgstr ""
-
-msgid "Adding subtitles…"
-msgstr ""
-
-msgid "Copying without re-encoding"
-msgstr ""
-
-msgid "Full GPU acceleration"
-msgstr ""
-
-msgid "Software Decoding and GPU encoding"
-msgstr ""
-
-msgid "Software encoding"
-msgstr ""
-
-msgid "Analyzing the video for the target size…"
-msgstr ""
-
-#, python-brace-format
-msgid "Input probe unavailable: {0}"
-msgstr ""
-
-msgid "No progress detected. Process may be stuck."
-msgstr ""
-
-#, python-brace-format
-msgid "Output duration not verified: {0}"
-msgstr ""
-
-msgid "The output could not be verified against the input"
-msgstr ""
-
-msgid "The output does not carry every subtitle track of the original"
-msgstr ""
-
-msgid "Checking output file..."
-msgstr ""
-
-msgid "Original deleted after output validation"
-msgstr ""
-
-#, python-brace-format
-msgid "Original preserved: {0}"
-msgstr ""
-
-msgid "The full FFmpeg comes from the RPM Fusion repository, which must be enabled first. The command replaces the limited ffmpeg-free package."
-msgstr ""
-
-#, python-brace-format
-msgid "Additional options could not be parsed: {0}"
-msgstr ""
-
-#, python-brace-format
-msgid "The FFmpeg option “{0}” is not allowed. Remove it from the additional options to continue."
-msgstr ""
-
-#, python-brace-format
-msgid "Additional options contain characters that are not allowed: {0}"
-msgstr ""
-
-#, python-brace-format
-msgid "The segment {0} starts before the previous one ends; list the segments in order without overlaps."
-msgstr ""
-
-msgid "Copy video"
-msgstr ""
-
-msgid "The preset text is empty or too large."
-msgstr ""
-
-#, python-brace-format
-msgid "The preset is not valid TOML: {0}"
-msgstr ""
-
-msgid "The preset is not valid TOML: its tables are nested too deeply."
-msgstr ""
-
-msgid "The preset must be a TOML table."
-msgstr ""
-
-#, python-brace-format
-msgid "[{0}] must be a table."
-msgstr ""
-
-#, python-brace-format
-msgid "[{0}] {1} is required."
-msgstr ""
-
-#, python-brace-format
-msgid "[{0}] {1} must be one of: {2}"
-msgstr ""
-
-#, python-brace-format
-msgid "[{0}] {1} must be a short text."
-msgstr ""
-
-#, python-brace-format
-msgid "[{0}] {1} must be a whole number between {2} and {3}."
-msgstr ""
-
-#, python-brace-format
-msgid "[{0}] {1} must be true or false."
-msgstr ""
-
-#, python-brace-format
-msgid "[{0}] {1}: {2}"
-msgstr ""
-
-#, python-brace-format
-msgid "[encoder.{0}] must be a table with an args list."
-msgstr ""
-
-#, python-brace-format
-msgid "[encoder.{0}] args must be a list of strings."
-msgstr ""
-
-#, python-brace-format
-msgid "[encoder.{0}] has too many arguments."
-msgstr ""
-
-#, python-brace-format
-msgid "[encoder.{0}]: {1}"
-msgstr ""
-
-#, python-brace-format
-msgid "Unsupported preset format {0}; this version reads format {1}."
-msgstr ""
-
-#, python-brace-format
-msgid "Unknown section(s): {0}"
-msgstr ""
-
-msgid "[preset] name is required."
-msgstr ""
-
-msgid "[preset] tags must be a list of short words."
-msgstr ""
-
-msgid "[video] resolution must look like 1920x1080."
-msgstr ""
-
-msgid "[video] fps must be a number between 1 and 240."
-msgstr ""
-
-msgid "[video] pixel_format must be an FFmpeg pixel format name such as yuv420p."
-msgstr ""
-
-#, python-brace-format
-msgid "[video] has unknown key(s): {0}"
-msgstr ""
-
-msgid "[audio] bitrate must look like 192k."
-msgstr ""
-
-#, python-brace-format
-msgid "[audio] has unknown key(s): {0}"
-msgstr ""
-
-#, python-brace-format
-msgid "[subtitles] has unknown key(s): {0}"
-msgstr ""
-
-#, python-brace-format
-msgid "[container] has unknown key(s): {0}"
-msgstr ""
-
-#, python-brace-format
-msgid "[ffmpeg] has unknown key(s): {0}"
-msgstr ""
-
-#, python-brace-format
-msgid "[size] has unknown key(s): {0}"
-msgstr ""
-
-#, python-brace-format
-msgid "[encoder.{0}] is not an encoder name."
-msgstr ""
-
-msgid "A preset that copies the video cannot carry encoder arguments."
-msgstr ""
-
-#, python-brace-format
-msgid "Invalid preset identifier: {0}"
-msgstr ""
-
-#, python-brace-format
-msgid "Could not read the preset: {0}"
-msgstr ""
-
-msgid "The preset is not UTF-8 text."
-msgstr ""
-
-msgid "Bundled presets cannot be deleted; duplicate one to edit it."
-msgstr ""
-
-#, python-brace-format
-msgid "{0} (copy)"
-msgstr ""
-
-msgid "The keyframes of the video are too far apart to split it into parts under the size limit."
-msgstr ""
-
-msgid "The video could not be split into parts under the size limit."
-msgstr ""
-
-#, python-brace-format
-msgid "{0} subtitle track could not be extracted and was left out."
-msgid_plural "{0} subtitle tracks could not be extracted and were left out."
-msgstr[0] ""
-msgstr[1] ""
-
-#, python-brace-format
-msgid "{0} cannot hold picture subtitles (PGS, DVD): {1} track left out. Choose MKV to keep it."
-msgid_plural "{0} cannot hold picture subtitles (PGS, DVD): {1} tracks left out. Choose MKV to keep them."
-msgstr[0] ""
-msgstr[1] ""
-
-#, python-brace-format
-msgid "Part {0} starts {1:.3f} s after a keyframe, where a stream copy would have to begin. Re-encoding the video instead, so every part starts exactly where it was cut; this takes longer."
-msgstr ""
-
-msgid "Splitting into parts…"
-msgstr ""
-
-msgid "Completed — re-encoded: a cut was not on a keyframe"
-msgstr ""
-
-#, python-brace-format
-msgid "Split into {0} part that fits the size limit. The video was re-encoded because a cut did not start on a keyframe."
-msgid_plural "Split into {0} parts that fit the size limit. The video was re-encoded because a cut did not start on a keyframe."
-msgstr[0] ""
-msgstr[1] ""
-
-#, python-brace-format
-msgid "Split into {0} part that fits the size limit."
-msgid_plural "Split into {0} parts that fit the size limit."
-msgstr[0] ""
-msgstr[1] ""
-
-msgid "Conversion completed successfully! The video was re-encoded because a cut did not start on a keyframe."
-msgstr ""
-
-msgid "Conversion completed successfully!"
-msgstr ""
-
-#, python-brace-format
-msgid "All {0} segment has been joined successfully! The video was re-encoded because a cut did not start on a keyframe."
-msgid_plural "All {0} segments have been joined successfully! The video was re-encoded because a cut did not start on a keyframe."
-msgstr[0] ""
-msgstr[1] ""
-
-#, python-brace-format
-msgid "All {0} segment has been joined successfully!"
-msgid_plural "All {0} segments have been joined successfully!"
-msgstr[0] ""
-msgstr[1] ""
-
-#, python-brace-format
-msgid "All {0} segment has been processed successfully! The video was re-encoded because a cut did not start on a keyframe."
-msgid_plural "All {0} segments have been processed successfully! The video was re-encoded because a cut did not start on a keyframe."
-msgstr[0] ""
-msgstr[1] ""
-
-#, python-brace-format
-msgid "All {0} segment has been processed successfully!"
-msgid_plural "All {0} segments have been processed successfully!"
-msgstr[0] ""
-msgstr[1] ""
-
-msgid "WhatsApp video"
-msgstr ""
-
-msgid "Discord"
-msgstr ""
-
-msgid "E-mail"
-msgstr ""
-
-msgid "Upload sites"
-msgstr ""
-
-msgid "Telegram or WhatsApp document"
-msgstr ""
-
-msgid "Telegram Premium document"
-msgstr ""
-
-msgid "FAT32 drive"
-msgstr ""
-
-msgid "Copied as it is: it already fits"
-msgstr ""
-
-msgid "Converted at the chosen quality: it already fits"
-msgstr ""
-
-#, python-brace-format
-msgid "Split without re-encoding into {0} part"
-msgid_plural "Split without re-encoding into {0} parts"
-msgstr[0] ""
-msgstr[1] ""
-
-msgid "Converted at the chosen quality, then split into even parts"
-msgstr ""
-
-msgid "original resolution"
-msgstr ""
-
-#, python-brace-format
-msgid "{picture} at {rate} Mbit/s"
-msgstr ""
-
-#, python-brace-format
-msgid "audio at {rate} kbit/s"
-msgstr ""
-
-msgid "Convert Video"
-msgstr ""
-
-#, python-brace-format
-msgid "Convert {0} Video"
-msgid_plural "Convert {0} Videos"
-msgstr[0] ""
-msgstr[1] ""
-
-msgid "No valid local files selected"
-msgstr ""
-
-msgid "Could not get the path for the selected video files."
-msgstr ""
-
-msgid "Application Launch Error"
-msgstr ""
-
-#, python-brace-format
-msgid "Failed to start Big Video Converter: {0}"
-msgstr ""
-
-msgid "The output holds only part of the original"
-msgstr ""
-
-msgid "Original moved to the Trash after output validation"
-msgstr ""
-
-msgid "Update dpdfnet-native to find pauses."
-msgstr ""
-
-msgid "Video mode"
-msgstr ""
-
-msgid "How the video is encoded."
-msgstr ""
-
-msgid "Codec, bitrate and channels…"
-msgstr ""
-
-msgid "Off while only extracting subtitles"
-msgstr ""
-
-msgid "Not used with Fast Copy"
-msgstr ""
-
-msgid "Originals are deleted permanently, without the Trash, only after every converted result passes validation"
-msgstr ""
-
-msgid "Originals go to the Trash only after every converted result passes validation"
-msgstr ""
-
-msgid "Move this video to the Trash?"
-msgstr ""
-
-#, python-brace-format
-msgid "“{}” will be moved to the Trash."
-msgstr ""
-
-msgid "Move to Trash"
-msgstr ""
-
-#, python-brace-format
-msgid "Could not move the video to the Trash: {}"
-msgstr ""
-
-msgid "Delete Without Using the Trash"
-msgstr ""
-
-msgid "Audio only when a voice is detected"
-msgstr ""
-
-msgid "Very sensitive"
-msgstr ""
-
-msgid "Sensitive"
-msgstr ""
-
-msgid "Normal"
-msgstr ""
-
-msgid "Strict"
-msgstr ""
-
-msgid "Very strict"
-msgstr ""
-
-msgid "Voice detection"
-msgstr ""
-
-msgid "Sensitive keeps quiet or unusual voices and lets more noise and music through; strict removes more music and may cut faint words."
-msgstr ""
-
+#: usr/share/big-video-converter/ui/setting_cards.py
 msgid "On"
 msgstr ""
 
+#: usr/share/big-video-converter/ui/setting_cards.py
 #, python-brace-format
 msgid "{count} active"
 msgid_plural "{count} active"
 msgstr[0] ""
 msgstr[1] ""
 
-msgid "Made for speech: the pauses are found once the background noise is removed."
+#: usr/share/big-video-converter/ui/settings_page.py
+msgid "Encoding Settings"
 msgstr ""
 
-msgid "Cleaning quality"
+#: usr/share/big-video-converter/ui/settings_page.py
+msgid "GPU Partial Mode"
 msgstr ""
 
-msgid "Faster"
+#: usr/share/big-video-converter/ui/settings_page.py
+msgid "Decode using CPU, encode using GPU"
 msgstr ""
 
-msgid "Better, slower"
+#: usr/share/big-video-converter/ui/settings_page.py
+#: usr/share/big-video-converter/ui/video_encoding_dialog.py
+msgid "Switch 4K H.264 Output to H.265 Automatically"
 msgstr ""
 
-msgid ""
-"Televisions play 4K video only in H.265 (or VP9/AV1), never in H.264.\n"
-"\n"
-"When enabled, an H.264 conversion whose output is wider than 1920 px is encoded as H.265 instead. Other codecs and smaller outputs are not changed."
-msgstr ""
-
-#, python-brace-format
-msgid "{hours}h {mins}m"
-msgstr ""
-
-#, python-brace-format
-msgid "Completed in {duration}"
-msgstr ""
-
-msgid "Switch 4K H.264 output to H.265 automatically"
-msgstr ""
-
+#: usr/share/big-video-converter/ui/settings_page.py
 msgid "Encode H.264 videos wider than 1920 px as H.265, so televisions can play them"
 msgstr ""
 
-msgid "Televisions do not play 4K video in H.264. When enabled, H.264 videos wider than 1920 px are converted to H.265 instead."
+#: usr/share/big-video-converter/ui/settings_page.py
+msgid "Compression preset"
 msgstr ""
 
+#: usr/share/big-video-converter/ui/settings_page.py
+msgid "Speed vs compression ratio"
+msgstr ""
+
+#: usr/share/big-video-converter/ui/settings_page.py
+msgid "Video resolution"
+msgstr ""
+
+#: usr/share/big-video-converter/ui/settings_page.py
+msgid "Select output resolution"
+msgstr ""
+
+#: usr/share/big-video-converter/ui/settings_page.py
+#: usr/share/big-video-converter/ui/video_encoding_dialog.py
+msgid "Custom resolution"
+msgstr ""
+
+#: usr/share/big-video-converter/ui/settings_page.py
+msgid "Ex: 1280x720, 1920x1080"
+msgstr ""
+
+#: usr/share/big-video-converter/ui/settings_page.py
+msgid "Frame rate"
+msgstr ""
+
+#: usr/share/big-video-converter/ui/settings_page.py
+msgid "Frames per second of the converted video"
+msgstr ""
+
+#: usr/share/big-video-converter/ui/settings_page.py
+msgid "Default"
+msgstr ""
+
+#: usr/share/big-video-converter/ui/settings_page.py
+msgid "Audio bitrate"
+msgstr ""
+
+#: usr/share/big-video-converter/ui/settings_page.py
+msgid "Select common bitrate or enter custom value"
+msgstr ""
+
+#: usr/share/big-video-converter/ui/settings_page.py
+msgid "Ex: 128k, 192k, 256k"
+msgstr ""
+
+#: usr/share/big-video-converter/ui/settings_page.py
+msgid "Audio channels"
+msgstr ""
+
+#: usr/share/big-video-converter/ui/settings_page.py
+msgid "Select common channel configuration"
+msgstr ""
+
+#: usr/share/big-video-converter/ui/settings_page.py
+msgid "Ex: 2 (stereo), 6 (5.1)"
+msgstr ""
+
+#: usr/share/big-video-converter/ui/settings_page.py
+msgid "Audio codec"
+msgstr ""
+
+#: usr/share/big-video-converter/ui/settings_page.py
+msgid "Codec to use when re-encoding audio"
+msgstr ""
+
+#: usr/share/big-video-converter/ui/settings_page.py
+msgid "General Options"
+msgstr ""
+
+#: usr/share/big-video-converter/ui/settings_page.py
+msgid "Additional FFmpeg options"
+msgstr ""
+
+#: usr/share/big-video-converter/ui/settings_page.py
+msgid "Ex: -ss 60 -t 30"
+msgstr ""
+
+#: usr/share/big-video-converter/ui/settings_page.py
+msgid "Extract subtitles to .srt files"
+msgstr ""
+
+#: usr/share/big-video-converter/ui/settings_page.py
+#: usr/share/big-video-converter/ui/size_dialog.py
+msgid "Automatic"
+msgstr ""
+
+#: usr/share/big-video-converter/ui/settings_page.py
+msgid "OpenGL (hardware accelerated)"
+msgstr ""
+
+#: usr/share/big-video-converter/ui/settings_page.py
+msgid "Software (compatible mode)"
+msgstr ""
+
+#: usr/share/big-video-converter/ui/settings_page.py
+msgid "Video preview rendering"
+msgstr ""
+
+#: usr/share/big-video-converter/ui/settings_page.py
+msgid "Rendering mode for video editor preview. Restart required to apply."
+msgstr ""
+
+#: usr/share/big-video-converter/ui/settings_page.py
+msgid "Restart Required"
+msgstr ""
+
+#: usr/share/big-video-converter/ui/settings_page.py
+msgid ""
+"The video preview rendering mode has been changed.\n"
+"\n"
+"Please close and reopen the application for the change to take effect."
+msgstr ""
+
+#: usr/share/big-video-converter/ui/settings_page.py
+msgid "Reset All Settings?"
+msgstr ""
+
+#: usr/share/big-video-converter/ui/settings_page.py
+msgid "This will reset all settings to their default values. This action cannot be undone."
+msgstr ""
+
+#: usr/share/big-video-converter/ui/settings_page.py
+msgid "Settings Could Not Be Reset"
+msgstr ""
+
+#: usr/share/big-video-converter/ui/settings_page.py
+#, python-brace-format
+msgid "The settings file could not be saved: {0}"
+msgstr ""
+
+#: usr/share/big-video-converter/ui/settings_page.py
+msgid "Settings Reset"
+msgstr ""
+
+#: usr/share/big-video-converter/ui/settings_page.py
+msgid "All settings have been reset to their default values."
+msgstr ""
+
+#: usr/share/big-video-converter/ui/size_dialog.py
+msgid "Copies what already fits, lowers the bitrate and the resolution, and splits only when nothing else fits"
+msgstr ""
+
+#: usr/share/big-video-converter/ui/size_dialog.py
+msgid "Keep the resolution"
+msgstr ""
+
+#: usr/share/big-video-converter/ui/size_dialog.py
+msgid "Only the bitrate goes down; refuses a video that would need a smaller picture"
+msgstr ""
+
+#: usr/share/big-video-converter/ui/size_dialog.py
+msgid "Split into parts"
+msgstr ""
+
+#: usr/share/big-video-converter/ui/size_dialog.py
+msgid "Keeps the quality and makes several files, each under the size"
+msgstr ""
+
+#: usr/share/big-video-converter/ui/size_dialog.py
+#, python-brace-format
+msgid "Up to {size}"
+msgstr ""
+
+#: usr/share/big-video-converter/ui/size_dialog.py
+msgid "Where the Video Is Going"
+msgstr ""
+
+#: usr/share/big-video-converter/ui/size_dialog.py
+msgid "Every converted video comes out no bigger than this."
+msgstr ""
+
+#: usr/share/big-video-converter/ui/size_dialog.py
+msgid "The size follows the quality"
+msgstr ""
+
+#: usr/share/big-video-converter/ui/size_dialog.py
+msgid "In megabytes"
+msgstr ""
+
+#: usr/share/big-video-converter/ui/size_dialog.py
+msgid "How to Fit It"
+msgstr ""
+
+#: usr/share/big-video-converter/ui/video_edit_page.py
+#: usr/share/big-video-converter/ui/video_edit_ui.py
+#, python-brace-format
+msgid "Frame: {current} / {total}"
+msgstr ""
+
+#: usr/share/big-video-converter/ui/video_edit_segments.py
+msgid "Hours"
+msgstr ""
+
+#: usr/share/big-video-converter/ui/video_edit_segments.py
+msgid "Minutes"
+msgstr ""
+
+#: usr/share/big-video-converter/ui/video_edit_segments.py
+msgid "Seconds"
+msgstr ""
+
+#: usr/share/big-video-converter/ui/video_edit_segments.py
+msgid "Milliseconds"
+msgstr ""
+
+#: usr/share/big-video-converter/ui/video_edit_segments.py
+msgid "Edit Segment"
+msgstr ""
+
+#: usr/share/big-video-converter/ui/video_edit_segments.py
+msgid "Edit start and end times for this segment"
+msgstr ""
+
+#: usr/share/big-video-converter/ui/video_edit_segments.py
+msgid "Start Time:"
+msgstr ""
+
+#: usr/share/big-video-converter/ui/video_edit_segments.py
+msgid "End Time:"
+msgstr ""
+
+#: usr/share/big-video-converter/ui/video_edit_segments.py
+msgid "Save"
+msgstr ""
+
+#: usr/share/big-video-converter/ui/video_edit_segments.py
+msgid "Invalid Time"
+msgstr ""
+
+#: usr/share/big-video-converter/ui/video_edit_segments.py
+msgid "Time values cannot be negative"
+msgstr ""
+
+#: usr/share/big-video-converter/ui/video_edit_segments.py
+msgid "Invalid Time Range"
+msgstr ""
+
+#: usr/share/big-video-converter/ui/video_edit_segments.py
+#, python-brace-format
+msgid "Start time must be before the end of the video ({duration})"
+msgstr ""
+
+#: usr/share/big-video-converter/ui/video_edit_segments.py
+msgid "Start time must be before end time"
+msgstr ""
+
+#: usr/share/big-video-converter/ui/video_edit_segments.py
+msgid "Clear All Segments?"
+msgstr ""
+
+#: usr/share/big-video-converter/ui/video_edit_segments.py
+msgid "This will remove all trim segments. This action cannot be undone."
+msgstr ""
+
+#: usr/share/big-video-converter/ui/video_edit_segments.py
+msgid "Clear All"
+msgstr ""
+
+#: usr/share/big-video-converter/ui/video_edit_segments.py
+msgid "Add Segment Manually"
+msgstr ""
+
+#: usr/share/big-video-converter/ui/video_edit_segments.py
+msgid "Enter start and end times for the new segment"
+msgstr ""
+
+#: usr/share/big-video-converter/ui/video_edit_segments.py
+msgid "Add Segment"
+msgstr ""
+
+#: usr/share/big-video-converter/ui/video_edit_sidebar.py
+msgid "The video is being copied without re-encoding. Cropping, adjusting, turning or adding effects to the picture re-encodes this video."
+msgstr ""
+
+#: usr/share/big-video-converter/ui/video_edit_sidebar.py
+msgid "Brightness"
+msgstr ""
+
+#: usr/share/big-video-converter/ui/video_edit_sidebar.py
+msgid "Contrast"
+msgstr ""
+
+#: usr/share/big-video-converter/ui/video_edit_sidebar.py
+msgid "Saturation"
+msgstr ""
+
+#: usr/share/big-video-converter/ui/video_edit_sidebar.py
+msgid "Hue"
+msgstr ""
+
+#: usr/share/big-video-converter/ui/video_edit_sidebar.py
+msgid "Source colors"
+msgstr ""
+
+#: usr/share/big-video-converter/ui/video_edit_sidebar.py
+msgid "As the file says"
+msgstr ""
+
+#: usr/share/big-video-converter/ui/video_edit_sidebar.py
+msgid "HDR10 (PQ)"
+msgstr ""
+
+#: usr/share/big-video-converter/ui/video_edit_sidebar.py
+msgid "HDR (HLG)"
+msgstr ""
+
+#: usr/share/big-video-converter/ui/video_edit_sidebar.py
+msgid "Standard (SDR)"
+msgstr ""
+
+#: usr/share/big-video-converter/ui/video_edit_sidebar.py
+msgid "Rotate 90° Left"
+msgstr ""
+
+#: usr/share/big-video-converter/ui/video_edit_sidebar.py
+msgid "Rotate 90° Right"
+msgstr ""
+
+#: usr/share/big-video-converter/ui/video_edit_sidebar.py
+msgid "Flip Horizontal"
+msgstr ""
+
+#: usr/share/big-video-converter/ui/video_edit_sidebar.py
+msgid "Flip Vertical"
+msgstr ""
+
+#: usr/share/big-video-converter/ui/video_edit_sidebar.py
+msgid "Rotation"
+msgstr ""
+
+#: usr/share/big-video-converter/ui/video_edit_sidebar.py
+msgid "Remove Pauses"
+msgstr ""
+
+#: usr/share/big-video-converter/ui/video_edit_sidebar.py
+msgid "Made for speech: the pauses are found once the background noise is removed."
+msgstr ""
+
+#: usr/share/big-video-converter/ui/video_edit_sidebar.py
+msgid "Trim Segments"
+msgstr ""
+
+#: usr/share/big-video-converter/ui/video_edit_sidebar.py
+msgid "Add segment manually"
+msgstr ""
+
+#: usr/share/big-video-converter/ui/video_edit_sidebar.py
+msgid "Clear all segments"
+msgstr ""
+
+#: usr/share/big-video-converter/ui/video_edit_sidebar.py
+msgid "Press M or use the mark button to add segments"
+msgstr ""
+
+#: usr/share/big-video-converter/ui/video_edit_sidebar.py
+msgid "Or remove the pauses to keep only the speech."
+msgstr ""
+
+#: usr/share/big-video-converter/ui/video_edit_sidebar.py
+msgid "Join segments into a single file"
+msgstr ""
+
+#: usr/share/big-video-converter/ui/video_edit_sidebar.py
+msgid "Save each segment as a separate file"
+msgstr ""
+
+#: usr/share/big-video-converter/ui/video_edit_sidebar.py
 msgid "Remove segments and keep the rest"
 msgstr ""
 
+#: usr/share/big-video-converter/ui/video_edit_sidebar.py
+msgid "Segment output"
+msgstr ""
+
+#: usr/share/big-video-converter/ui/video_edit_sidebar.py
+msgid "Choose how marked segments are saved"
+msgstr ""
+
+#: usr/share/big-video-converter/ui/video_edit_sidebar.py
+msgid "Effects"
+msgstr ""
+
+#: usr/share/big-video-converter/ui/video_edit_sidebar.py
+msgid "Light"
+msgstr ""
+
+#: usr/share/big-video-converter/ui/video_edit_sidebar.py
+msgid "Strong"
+msgstr ""
+
+#: usr/share/big-video-converter/ui/video_edit_sidebar.py
+msgid "Noise reduction"
+msgstr ""
+
+#: usr/share/big-video-converter/ui/video_edit_sidebar.py
+msgid "Sharpening"
+msgstr ""
+
+#: usr/share/big-video-converter/ui/video_edit_sidebar.py
+msgid "Stabilization"
+msgstr ""
+
+#: usr/share/big-video-converter/ui/video_edit_sidebar.py
+msgid "Applied when converting, not in the preview"
+msgstr ""
+
+#: usr/share/big-video-converter/ui/video_edit_sidebar.py
+msgid "Choose a Color Look (.cube) or Shader (.hook)"
+msgstr ""
+
+#: usr/share/big-video-converter/ui/video_edit_sidebar.py
+msgid "Remove the look or shader"
+msgstr ""
+
+#: usr/share/big-video-converter/ui/video_edit_sidebar.py
+msgid "Look or shader"
+msgstr ""
+
+#: usr/share/big-video-converter/ui/video_edit_sidebar.py
+msgid "Choose a Look or Shader"
+msgstr ""
+
+#: usr/share/big-video-converter/ui/video_edit_sidebar.py
+msgid "Looks and shaders"
+msgstr ""
+
+#: usr/share/big-video-converter/ui/video_edit_sidebar.py
+msgid "None"
+msgstr ""
+
+#: usr/share/big-video-converter/ui/video_edit_sidebar.py
+msgid "Edit segment times"
+msgstr ""
+
+#: usr/share/big-video-converter/ui/video_edit_sidebar.py
+msgid "Remove segment"
+msgstr ""
+
+#: usr/share/big-video-converter/ui/video_edit_sidebar.py
+msgid "Go to segment start"
+msgstr ""
+
+#: usr/share/big-video-converter/ui/video_edit_sidebar.py
+#, python-brace-format
+msgid "Segment {num}"
+msgstr ""
+
+#: usr/share/big-video-converter/ui/video_edit_sidebar.py
+#, python-brace-format
+msgid "{start} → {end} ({duration})"
+msgstr ""
+
+#: usr/share/big-video-converter/ui/video_edit_sidebar.py
 msgid "Play without the removed segments"
 msgstr ""
 
+#: usr/share/big-video-converter/ui/video_edit_sidebar.py
+#: usr/share/big-video-converter/ui/video_edit_ui.py
+msgid "Play only the segments"
+msgstr ""
+
+#: usr/share/big-video-converter/ui/video_edit_sidebar.py
 msgid "The marked segments are cut out of the converted video."
 msgstr ""
 
-msgid "The segments cannot be removed"
+#: usr/share/big-video-converter/ui/video_edit_ui.py
+msgid "Video position"
 msgstr ""
 
+#: usr/share/big-video-converter/ui/video_edit_ui.py
+msgid "Drag to seek or adjust segment edges"
+msgstr ""
+
+#: usr/share/big-video-converter/ui/video_edit_ui.py
+msgid "Mark segment point"
+msgstr ""
+
+#: usr/share/big-video-converter/ui/video_edit_ui.py
+msgid "Cancel current mark"
+msgstr ""
+
+#: usr/share/big-video-converter/ui/video_edit_ui.py
+msgid "Back 1 second (Left)"
+msgstr ""
+
+#: usr/share/big-video-converter/ui/video_edit_ui.py
+msgid "Back 1 second"
+msgstr ""
+
+#: usr/share/big-video-converter/ui/video_edit_ui.py
+msgid "Previous frame (,)"
+msgstr ""
+
+#: usr/share/big-video-converter/ui/video_edit_ui.py
+msgid "Previous frame"
+msgstr ""
+
+#: usr/share/big-video-converter/ui/video_edit_ui.py
+msgid "Play/Pause (Space)"
+msgstr ""
+
+#: usr/share/big-video-converter/ui/video_edit_ui.py
+msgid "Play/Pause"
+msgstr ""
+
+#: usr/share/big-video-converter/ui/video_edit_ui.py
+msgid "Next frame (.)"
+msgstr ""
+
+#: usr/share/big-video-converter/ui/video_edit_ui.py
+msgid "Next frame"
+msgstr ""
+
+#: usr/share/big-video-converter/ui/video_edit_ui.py
+msgid "Forward 1 second (Right)"
+msgstr ""
+
+#: usr/share/big-video-converter/ui/video_edit_ui.py
+msgid "Forward 1 second"
+msgstr ""
+
+#: usr/share/big-video-converter/ui/video_edit_ui.py
 #, python-brace-format
-msgid "“{name}” was not converted: {reason}"
+msgid "Playback speed: {speed}x"
 msgstr ""
 
-msgid "The length of the video is unknown, so the segments cannot be removed. Open the video in the editor and try again."
+#: usr/share/big-video-converter/ui/video_edit_ui.py
+msgid "Audio Track"
 msgstr ""
 
-msgid "The segments to remove cover the whole video: nothing would be left."
+#: usr/share/big-video-converter/ui/video_edit_ui.py
+msgid "Toggle Fullscreen"
 msgstr ""
 
-msgid "Or remove the selected parts and keep the rest of the video in one file."
+#: usr/share/big-video-converter/ui/video_edit_ui.py
+msgid "Left"
 msgstr ""
 
-msgid "NVIDIA moved this card's driver to its legacy branch"
+#: usr/share/big-video-converter/ui/video_edit_ui.py
+msgid "Crop from left"
 msgstr ""
 
-msgid "With driver {version}, the FFmpeg installed here cannot encode on the NVIDIA card (NVENC), so videos are encoded by another graphics card or by the processor. An FFmpeg that keeps support for the legacy driver brings NVENC back: {package}, from the AUR, usually does. Install it?"
+#: usr/share/big-video-converter/ui/video_edit_ui.py
+msgid "Right"
 msgstr ""
 
-msgid "Not Now"
+#: usr/share/big-video-converter/ui/video_edit_ui.py
+msgid "Crop from right"
 msgstr ""
 
-msgid "Install…"
+#: usr/share/big-video-converter/ui/video_edit_ui.py
+msgid "Top"
 msgstr ""
 
-msgid "The package manager could not be opened"
+#: usr/share/big-video-converter/ui/video_edit_ui.py
+msgid "Crop from top"
 msgstr ""
 
-msgid "Install {package} from the AUR with your package manager."
+#: usr/share/big-video-converter/ui/video_edit_ui.py
+msgid "Bottom"
+msgstr ""
+
+#: usr/share/big-video-converter/ui/video_edit_ui.py
+msgid "Crop from bottom"
+msgstr ""
+
+#: usr/share/big-video-converter/ui/video_edit_ui.py
+msgid "Visual crop editor"
+msgstr ""
+
+#: usr/share/big-video-converter/ui/video_edit_ui.py
+msgid "Free"
+msgstr ""
+
+#: usr/share/big-video-converter/ui/video_edit_ui.py
+msgid "Original"
+msgstr ""
+
+#: usr/share/big-video-converter/ui/video_edit_ui.py
+msgid "Crop aspect ratio"
+msgstr ""
+
+#: usr/share/big-video-converter/ui/video_edit_ui.py
+msgid "Resolution:"
+msgstr ""
+
+#: usr/share/big-video-converter/ui/video_edit_ui.py
+msgid "Codec:"
+msgstr ""
+
+#: usr/share/big-video-converter/ui/video_edit_ui.py
+msgid "Size:"
+msgstr ""
+
+#: usr/share/big-video-converter/ui/video_edit_ui.py
+msgid "Duration:"
+msgstr ""
+
+#: usr/share/big-video-converter/ui/video_edit_ui.py
+msgid "Volume"
+msgstr ""
+
+#: usr/share/big-video-converter/ui/video_encoding_dialog.py
+msgid "Video Encoding"
+msgstr ""
+
+#: usr/share/big-video-converter/ui/video_encoding_dialog.py
+msgid "Configure how your video will be encoded. The defaults work well for most cases."
+msgstr ""
+
+#: usr/share/big-video-converter/ui/video_encoding_dialog.py
+msgid "The container that holds audio and video. MP4 is the most compatible. MKV supports all codecs."
+msgstr ""
+
+#: usr/share/big-video-converter/ui/video_encoding_dialog.py
+msgid "Choose the compression format. H.264 is the most compatible. H.265 and AV1 produce smaller files but need more processing power."
+msgstr ""
+
+#: usr/share/big-video-converter/ui/video_encoding_dialog.py
+msgid "Televisions do not play 4K video in H.264. When enabled, H.264 videos wider than 1920 px are converted to H.265 instead."
+msgstr ""
+
+#: usr/share/big-video-converter/ui/video_encoding_dialog.py
+msgid "Higher quality keeps more detail but creates larger files. 'Good' is a balanced choice for most videos."
+msgstr ""
+
+#: usr/share/big-video-converter/ui/video_encoding_dialog.py
+msgid "Output Resolution"
+msgstr ""
+
+#: usr/share/big-video-converter/ui/video_encoding_dialog.py
+msgid "Increasing beyond the original resolution does not improve quality. Reducing the resolution creates smaller files."
+msgstr ""
+
+#: usr/share/big-video-converter/ui/video_encoding_dialog.py
+#: usr/share/big-video-converter/ui/video_info_dialog.py
+msgid "Frame Rate"
+msgstr ""
+
+#: usr/share/big-video-converter/ui/video_encoding_dialog.py
+msgid "Fewer frames per second make a smaller file. More frames are blended from their neighbors: smoother, with a faint trail on fast movement."
+msgstr ""
+
+#: usr/share/big-video-converter/ui/video_encoding_dialog.py
+msgid "Conversion Speed"
+msgstr ""
+
+#: usr/share/big-video-converter/ui/video_encoding_dialog.py
+msgid "Slower conversion produces smaller files. Faster presets create larger files but finish sooner."
+msgstr ""
+
+#: usr/share/big-video-converter/ui/video_encoding_dialog.py
+msgid "GPU Acceleration"
+msgstr ""
+
+#: usr/share/big-video-converter/ui/video_encoding_dialog.py
+msgid "Use your graphics card to speed up encoding. 'Auto' detects the best option. Disable if you experience issues."
+msgstr ""
+
+#: usr/share/big-video-converter/ui/video_encoding_dialog.py
+msgid "Select which graphics card to use for encoding when multiple GPUs are available."
+msgstr ""
+
+#: usr/share/big-video-converter/ui/video_encoding_dialog.py
+msgid "Decode Using Software"
+msgstr ""
+
+#: usr/share/big-video-converter/ui/video_encoding_dialog.py
+msgid "Decode on CPU and only encode on GPU. Enable this if GPU decoding causes errors or artifacts."
+msgstr ""
+
+#: usr/share/big-video-converter/ui/video_info_dialog.py
+msgid "File Information"
+msgstr ""
+
+#: usr/share/big-video-converter/ui/video_info_dialog.py
+msgid "Analyzing video file..."
+msgstr ""
+
+#: usr/share/big-video-converter/ui/video_info_dialog.py
+msgid "Could not retrieve file information."
+msgstr ""
+
+#: usr/share/big-video-converter/ui/video_info_dialog.py
+msgid "Video Streams"
+msgstr ""
+
+#: usr/share/big-video-converter/ui/video_info_dialog.py
+msgid "Audio Streams"
+msgstr ""
+
+#: usr/share/big-video-converter/ui/video_info_dialog.py
+msgid "General Information"
+msgstr ""
+
+#: usr/share/big-video-converter/ui/video_info_dialog.py
+msgid "File Name"
+msgstr ""
+
+#: usr/share/big-video-converter/ui/video_info_dialog.py
+msgid "Copy file name"
+msgstr ""
+
+#: usr/share/big-video-converter/ui/video_info_dialog.py
+msgid "Location"
+msgstr ""
+
+#: usr/share/big-video-converter/ui/video_info_dialog.py
+msgid "File Size"
+msgstr ""
+
+#: usr/share/big-video-converter/ui/video_info_dialog.py
+msgid "Copy file size"
+msgstr ""
+
+#: usr/share/big-video-converter/ui/video_info_dialog.py
+msgid "Duration"
+msgstr ""
+
+#: usr/share/big-video-converter/ui/video_info_dialog.py
+msgid "Copy duration"
+msgstr ""
+
+#: usr/share/big-video-converter/ui/video_info_dialog.py
+msgid "Format"
+msgstr ""
+
+#: usr/share/big-video-converter/ui/video_info_dialog.py
+msgid "Copy format"
+msgstr ""
+
+#: usr/share/big-video-converter/ui/video_info_dialog.py
+msgid "Bitrate"
+msgstr ""
+
+#: usr/share/big-video-converter/ui/video_info_dialog.py
+msgid "Copy bitrate"
+msgstr ""
+
+#: usr/share/big-video-converter/ui/video_info_dialog.py
+msgid "Codec"
+msgstr ""
+
+#: usr/share/big-video-converter/ui/video_info_dialog.py
+msgid "Copy codec"
+msgstr ""
+
+#: usr/share/big-video-converter/ui/video_info_dialog.py
+msgid "Copy resolution"
+msgstr ""
+
+#: usr/share/big-video-converter/ui/video_info_dialog.py
+msgid "Copy frame rate"
+msgstr ""
+
+#: usr/share/big-video-converter/ui/video_info_dialog.py
+msgid "Pixel Format"
+msgstr ""
+
+#: usr/share/big-video-converter/ui/video_info_dialog.py
+msgid "Copy pixel format"
+msgstr ""
+
+#: usr/share/big-video-converter/ui/video_info_dialog.py
+msgid "Language"
+msgstr ""
+
+#: usr/share/big-video-converter/ui/video_info_dialog.py
+msgid "Copy language code"
+msgstr ""
+
+#: usr/share/big-video-converter/ui/video_info_dialog.py
+#, python-brace-format
+msgid "Audio track {number}"
+msgstr ""
+
+#: usr/share/big-video-converter/ui/video_info_dialog.py
+#, python-brace-format
+msgid "Subtitle {number}"
+msgstr ""
+
+#: usr/share/big-video-converter/ui/video_info_dialog.py
+msgid "Sample Rate"
+msgstr ""
+
+#: usr/share/big-video-converter/ui/video_info_dialog.py
+msgid "Copy sample rate"
+msgstr ""
+
+#: usr/share/big-video-converter/ui/video_info_dialog.py
+msgid "CD Quality"
+msgstr ""
+
+#: usr/share/big-video-converter/ui/video_info_dialog.py
+msgid "Hi-Res Audio"
+msgstr ""
+
+#: usr/share/big-video-converter/ui/video_info_dialog.py
+msgid "(Mono)"
+msgstr ""
+
+#: usr/share/big-video-converter/ui/video_info_dialog.py
+msgid "(Stereo)"
+msgstr ""
+
+#: usr/share/big-video-converter/ui/video_info_dialog.py
+msgid "(5.1 Surround)"
+msgstr ""
+
+#: usr/share/big-video-converter/ui/video_info_dialog.py
+msgid "(7.1 Surround)"
+msgstr ""
+
+#: usr/share/big-video-converter/ui/video_info_dialog.py
+msgid "Channels"
+msgstr ""
+
+#: usr/share/big-video-converter/ui/video_info_dialog.py
+msgid "Copy channels"
+msgstr ""
+
+#: usr/share/big-video-converter/ui/video_info_dialog.py
+msgid "Copy value"
+msgstr ""
+
+#: usr/share/big-video-converter/ui/video_info_dialog.py
+msgid "Format Details"
+msgstr ""
+
+#: usr/share/big-video-converter/ui/video_info_dialog.py
+msgid "Bitrate (bps)"
+msgstr ""
+
+#: usr/share/big-video-converter/ui/video_info_dialog.py
+msgid "Detection Score"
+msgstr ""
+
+#: usr/share/big-video-converter/ui/video_info_dialog.py
+msgid "Metadata"
+msgstr ""
+
+#: usr/share/big-video-converter/ui/video_info_dialog.py
+msgid "Error retrieving file information"
+msgstr ""
+
+#: usr/share/big-video-converter/ui/video_info_dialog.py
+msgid "Retry"
+msgstr ""
+
+#: usr/share/big-video-converter/ui/video_processing.py
+msgid "The video metadata could not be read"
+msgstr ""
+
+#: usr/share/big-video-converter/ui/video_processing.py
+#, python-brace-format
+msgid "Error getting video info: {error}"
+msgstr ""
+
+#: usr/share/big-video-converter/ui/video_processing.py
+msgid "Error: No video stream found"
+msgstr ""
+
+#: usr/share/big-video-converter/ui/video_processing.py
+msgid "Error: Failed to load video file. Please check the file format and try again."
+msgstr ""
+
+#: usr/share/big-video-converter/ui/welcome_dialog.py
+msgid "Welcome to Big Video Converter"
+msgstr ""
+
+#: usr/share/big-video-converter/ui/welcome_dialog.py
+msgid "Convert Video Formats"
+msgstr ""
+
+#: usr/share/big-video-converter/ui/welcome_dialog.py
+msgid ""
+"MP4, MKV, AVI, WebM and many more\n"
+"with hardware acceleration support"
+msgstr ""
+
+#: usr/share/big-video-converter/ui/welcome_dialog.py
+msgid "Trim and Cut Videos"
+msgstr ""
+
+#: usr/share/big-video-converter/ui/welcome_dialog.py
+msgid ""
+"Select specific segments to keep\n"
+"and create new videos with only those parts"
+msgstr ""
+
+#: usr/share/big-video-converter/ui/welcome_dialog.py
+msgid "Video Color Adjustments"
+msgstr ""
+
+#: usr/share/big-video-converter/ui/welcome_dialog.py
+msgid ""
+"Control brightness, saturation, and hue\n"
+"to enhance your videos"
+msgstr ""
+
+#: usr/share/big-video-converter/ui/welcome_dialog.py
+msgid "Fast Copy Mode"
+msgstr ""
+
+#: usr/share/big-video-converter/ui/welcome_dialog.py
+msgid ""
+"Change container format without re-encoding\n"
+"for ultra-fast processing with no quality loss"
+msgstr ""
+
+#: usr/share/big-video-converter/ui/welcome_dialog.py
+msgid "Crop Videos"
+msgstr ""
+
+#: usr/share/big-video-converter/ui/welcome_dialog.py
+msgid ""
+"Remove unwanted areas from edges\n"
+"to focus on what matters"
+msgstr ""
+
+#: usr/share/big-video-converter/ui/welcome_dialog.py
+msgid "Audio Control"
+msgstr ""
+
+#: usr/share/big-video-converter/ui/welcome_dialog.py
+msgid ""
+"Extract, copy, or re-encode audio\n"
+"with multiple codec options"
+msgstr ""
+
+#: usr/share/big-video-converter/ui/welcome_dialog.py
+msgid "Subtitle Management"
+msgstr ""
+
+#: usr/share/big-video-converter/ui/welcome_dialog.py
+msgid ""
+"Extract subtitles to SRT files\n"
+"or keep them embedded in video"
+msgstr ""
+
+#: usr/share/big-video-converter/ui/welcome_dialog.py
+msgid "Batch Processing"
+msgstr ""
+
+#: usr/share/big-video-converter/ui/welcome_dialog.py
+msgid ""
+"Convert multiple videos at once\n"
+"with queue management"
+msgstr ""
+
+#: usr/share/big-video-converter/ui/welcome_dialog.py
+msgid "Show Dialog on Startup"
+msgstr ""
+
+#: usr/share/big-video-converter/ui/welcome_dialog.py
+msgid "Let's Start"
+msgstr ""
+
+#: usr/share/nautilus-python/extensions/big_video_converter_extension.py
+msgid "Convert Video"
+msgstr ""
+
+#: usr/share/nautilus-python/extensions/big_video_converter_extension.py
+#, python-brace-format
+msgid "Convert {0} Video"
+msgid_plural "Convert {0} Videos"
+msgstr[0] ""
+msgstr[1] ""
+
+#: usr/share/nautilus-python/extensions/big_video_converter_extension.py
+msgid "No valid local files selected"
+msgstr ""
+
+#: usr/share/nautilus-python/extensions/big_video_converter_extension.py
+msgid "Could not get the path for the selected video files."
+msgstr ""
+
+#: usr/share/nautilus-python/extensions/big_video_converter_extension.py
+msgid "Application Launch Error"
+msgstr ""
+
+#: usr/share/nautilus-python/extensions/big_video_converter_extension.py
+#, python-brace-format
+msgid "Failed to start Big Video Converter: {0}"
 msgstr ""

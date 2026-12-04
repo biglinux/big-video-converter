@@ -139,7 +139,7 @@ The application expects this installation structure:
 - `utils/ffmpeg_path.py` resolves which ffmpeg/ffprobe to use (override env var → AppImage bundle → jellyfin-ffmpeg → install prefix → PATH) and the GUI exports it as `ffmpeg_executable` so the script uses the same binary
 
 ### Files televisions can open (decided in the bash script)
-- Output wider than 1920 px with H.264 switches to H.265 only when `uhd_h265=1` (the GUI's "Switch 4K H.264 output to H.265 automatically" switch, setting `uhd-h265`, off by default). TVs decode UHD only in HEVC/VP9/AV1; H.264 4K plays on PCs alone
+- Output wider than 1920 px with H.264 switches to H.265 only when `uhd_h265=1` (the GUI's "Switch 4K H.264 Output to H.265 Automatically" switch, setting `uhd-h265`, off by default). TVs decode UHD only in HEVC/VP9/AV1; H.264 4K plays on PCs alone
 - An HDR source (PQ/HLG, `is_hdr`) going to an 8-bit encoder is tone mapped (`zscale`+`tonemap`) and tagged bt709 — never truncated with the bt2020/PQ tags left on, which produced "HDR10 in 8 bits" files that TVs refused. Tone mapping forces Stage 2 (software decode)
 - The H.264 level is computed from output size and frame rate (`h264_level_for`); it was a fixed 4.1 in libx264/VAAPI/QSV, i.e. a 1080p limit stamped on 4K streams
 - HEVC in MP4/MOV is tagged `hvc1`

@@ -10,6 +10,7 @@ import gi
 from constants import NOISE_MODELS
 
 from ui.contextual_controls import bind_details_to_switch
+from ui.illustrated_card import card_box, illustrated_row
 from ui.signal_connections import SignalConnections
 
 gi.require_version("Gtk", "4.0")
@@ -17,21 +18,6 @@ gi.require_version("Adw", "1")
 from gi.repository import Adw, Gtk
 
 _ = gettext.gettext
-
-_ILLUSTRATIONS_DIR = os.path.join(
-    os.path.dirname(os.path.dirname(os.path.abspath(__file__))),
-    "icons",
-    "illustrations",
-)
-
-
-def _svg(filename: str, size: int = 92) -> Gtk.Picture:
-    path = os.path.join(_ILLUSTRATIONS_DIR, filename)
-    pic = Gtk.Picture.new_for_filename(path)
-    pic.set_size_request(size, int(size * 80 / 120))
-    pic.set_can_shrink(True)
-    pic.set_content_fit(Gtk.ContentFit.CONTAIN)
-    return pic
 
 
 def _section_header(title: str, margin_top: int = 0) -> Gtk.Label:
@@ -41,50 +27,6 @@ def _section_header(title: str, margin_top: int = 0) -> Gtk.Label:
     lbl.set_margin_top(margin_top)
     lbl.set_margin_bottom(8)
     return lbl
-
-
-def _card_box() -> Gtk.Box:
-    box = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=0)
-    box.add_css_class("card")
-    box.set_margin_bottom(12)
-    return box
-
-
-def _card_header(svg_file: str, title: str, desc: str, control: Gtk.Widget) -> Gtk.Box:
-    """Reusable top row: [SVG | title+desc | control]."""
-    row = Gtk.Box(orientation=Gtk.Orientation.HORIZONTAL, spacing=16)
-    row.set_margin_top(16)
-    row.set_margin_bottom(12)
-    row.set_margin_start(16)
-    row.set_margin_end(16)
-
-    pic = _svg(svg_file)
-    pic.set_valign(Gtk.Align.CENTER)
-    row.append(pic)
-
-    text = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=4)
-    text.set_hexpand(True)
-    text.set_valign(Gtk.Align.CENTER)
-
-    t = Gtk.Label(label=title)
-    t.add_css_class("heading")
-    t.set_halign(Gtk.Align.START)
-    t.set_wrap(True)
-    text.append(t)
-
-    d = Gtk.Label(label=desc)
-    d.set_wrap(True)
-    d.set_xalign(0)
-    d.add_css_class("dim-label")
-    text.append(d)
-
-    row.append(text)
-
-    control.set_valign(Gtk.Align.CENTER)
-    control.update_property([Gtk.AccessibleProperty.LABEL], [title])
-    row.append(control)
-
-    return row
 
 
 def _slider_row(label: str, adj: Gtk.Adjustment, format_func=None) -> Gtk.Box:
@@ -194,9 +136,9 @@ def show_noise_dialog(parent_window, app) -> bool:
     nr_switch = Gtk.Switch(valign=Gtk.Align.CENTER)
     nr_switch.set_active(app.noise_reduction_switch.get_active())
 
-    card1 = _card_box()
+    card1 = card_box()
     card1.append(
-        _card_header(
+        illustrated_row(
             "noise_reduction.svg",
             _("Remove Background Noise"),
             _(
@@ -204,6 +146,7 @@ def show_noise_dialog(parent_window, app) -> bool:
                 "Strength controls how aggressively noise is removed."
             ),
             nr_switch,
+            margin_bottom=12,
         )
     )
 
@@ -259,13 +202,20 @@ def show_noise_dialog(parent_window, app) -> bool:
         valign=Gtk.Align.CENTER,
     )
     settings.append(
-        Gtk.Label(label=_("Cleaning quality"), xalign=0, css_classes=["heading"])
+        Gtk.Label(
+            label=gettext.pgettext("noise filter quality", "Quality"),
+            xalign=0,
+            css_classes=["heading"],
+        )
     )
     # DeepFilterNet3 and DPDFNet-2, named by what the choice changes.
     model_group = Adw.ToggleGroup(homogeneous=True, hexpand=True)
-    for label in (_("Faster"), _("Better, slower")):
+    for label in (gettext.pgettext("noise filter quality", "Light"), _("High quality")):
         model_group.add(Adw.Toggle(label=label))
-    model_group.update_property([Gtk.AccessibleProperty.LABEL], [_("Cleaning quality")])
+    model_group.update_property(
+        [Gtk.AccessibleProperty.LABEL],
+        [gettext.pgettext("noise filter quality", "Quality")],
+    )
     model_group.set_active(app.noise_model_row.get_selected())
     settings.append(model_group)
 
@@ -303,7 +253,7 @@ def show_noise_dialog(parent_window, app) -> bool:
             page._apply_audio_filters()
 
     voice_label = Gtk.Label(
-        label=_("Audio only when a voice is detected"),
+        label=_("Only Voices"),
         xalign=0,
         wrap=True,
         hexpand=True,
@@ -400,9 +350,9 @@ def show_noise_dialog(parent_window, app) -> bool:
     gate_switch = Gtk.Switch(valign=Gtk.Align.CENTER)
     gate_switch.set_active(app.gate_switch.get_active())
 
-    card2 = _card_box()
+    card2 = card_box()
     card2.append(
-        _card_header(
+        illustrated_row(
             "noise_gate.svg",
             _("Silence Low Sounds"),
             _(
@@ -410,6 +360,7 @@ def show_noise_dialog(parent_window, app) -> bool:
                 "faint hum or room noise between speech."
             ),
             gate_switch,
+            margin_bottom=12,
         )
     )
 
@@ -456,9 +407,9 @@ def show_noise_dialog(parent_window, app) -> bool:
     hpf_switch = Gtk.Switch(valign=Gtk.Align.CENTER)
     hpf_switch.set_active(app.hpf_row.get_active())
 
-    card3 = _card_box()
+    card3 = card_box()
     card3.append(
-        _card_header(
+        illustrated_row(
             "hpf_rumble.svg",
             _("Remove Low Rumble"),
             _(
@@ -466,6 +417,7 @@ def show_noise_dialog(parent_window, app) -> bool:
                 "or handling vibrations."
             ),
             hpf_switch,
+            margin_bottom=12,
         )
     )
 
@@ -511,9 +463,9 @@ def show_noise_dialog(parent_window, app) -> bool:
     norm_switch = Gtk.Switch(valign=Gtk.Align.CENTER)
     norm_switch.set_active(app.normalize_row.get_active())
 
-    card4 = _card_box()
+    card4 = card_box()
     card4.append(
-        _card_header(
+        illustrated_row(
             "uniform_volume.svg",
             _("Uniform Volume"),
             _(
@@ -521,6 +473,7 @@ def show_noise_dialog(parent_window, app) -> bool:
                 "following TV and streaming standards."
             ),
             norm_switch,
+            margin_bottom=12,
         )
     )
     content.append(card4)
@@ -541,9 +494,9 @@ def show_noise_dialog(parent_window, app) -> bool:
     comp_switch = Gtk.Switch(valign=Gtk.Align.CENTER)
     comp_switch.set_active(app.compressor_switch.get_active())
 
-    card6 = _card_box()
+    card6 = card_box()
     card6.append(
-        _card_header(
+        illustrated_row(
             "compressor.svg",
             _("Compressor"),
             _(
@@ -551,6 +504,7 @@ def show_noise_dialog(parent_window, app) -> bool:
                 "making the overall volume more consistent."
             ),
             comp_switch,
+            margin_bottom=12,
         )
     )
 
@@ -596,9 +550,9 @@ def show_noise_dialog(parent_window, app) -> bool:
     eq_switch = Gtk.Switch(valign=Gtk.Align.CENTER)
     eq_switch.set_active(app.eq_switch.get_active())
 
-    card7 = _card_box()
+    card7 = card_box()
     card7.append(
-        _card_header(
+        illustrated_row(
             "equalizer.svg",
             _("Equalizer"),
             _(
@@ -606,6 +560,7 @@ def show_noise_dialog(parent_window, app) -> bool:
                 "or apply ready-made presets like Podcast or De-esser."
             ),
             eq_switch,
+            margin_bottom=12,
         )
     )
 

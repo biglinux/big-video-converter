@@ -151,7 +151,9 @@ def test_file_view_reads_hue_and_refuses_writes():
             saved.append(key)
 
     view = SettingsOverride(Store(), {"preview-hue": 0.5})
-    assert get_ffmpeg_filter_string(view) == "hue=h=90.000"
+    # mpv's hue 50, a quarter turn, matches FFmpeg's hue turned the other way
+    # (frames compared with mpv 0.42 in tests/test_picture_filters.py).
+    assert get_ffmpeg_filter_string(view) == "hue=h=-90.000:s=1.0000"
     with pytest.raises(AttributeError):
         view.save_setting("preview-hue", 0)
     assert saved == []

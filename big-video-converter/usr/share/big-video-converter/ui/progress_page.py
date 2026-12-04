@@ -235,7 +235,7 @@ class ProgressPage:
         self.back_button.set_visible(False)
         self.header_bar.pack_start(self.back_button)
 
-        self.title_label = Gtk.Label(label=_("Conversion progress"))
+        self.title_label = Gtk.Label(label=_("Conversion Progress"))
         self.title_label.add_css_class("heading")
         self.title_label.set_ellipsize(Pango.EllipsizeMode.END)
         # The result heading replaces the progress title once the queue settles.
@@ -243,7 +243,7 @@ class ProgressPage:
         self.header_title.append(self.title_label)
         self.header_bar.set_title_widget(self.header_title)
 
-        self.cancel_all_button = Gtk.Button(label=_("Cancel all"))
+        self.cancel_all_button = Gtk.Button(label=_("Cancel All"))
         self.cancel_all_button.add_css_class("bvc-secondary")
         self.cancel_all_button.add_css_class("bvc-danger")
         self.cancel_all_button.connect("clicked", self._on_cancel_all_clicked)
@@ -360,19 +360,19 @@ class ProgressPage:
         buttons = Gtk.Box(orientation=Gtk.Orientation.HORIZONTAL, spacing=8)
         buttons.set_halign(Gtk.Align.CENTER)
         buttons.set_margin_top(10)
-        self.primary_button = Gtk.Button(label=_("Convert more videos"))
+        self.primary_button = Gtk.Button(label=_("Convert More Videos"))
         self.primary_button.add_css_class("suggested-action")
         self.primary_button.connect("clicked", self._on_back_clicked)
         buttons.append(self.primary_button)
         actions = Gtk.Box(orientation=Gtk.Orientation.HORIZONTAL, spacing=8)
         self.open_button = Gtk.Button(
             child=Adw.ButtonContent(
-                label=_("Open video"), icon_name="media-playback-start-symbolic"
+                label=_("Open Video"), icon_name="media-playback-start-symbolic"
             )
         )
         self.folder_button = Gtk.Button(
             child=Adw.ButtonContent(
-                label=_("Show in folder"), icon_name="folder-open-symbolic"
+                label=_("Show in Folder"), icon_name="folder-open-symbolic"
             )
         )
         for button in (self.open_button, self.folder_button):
@@ -504,7 +504,7 @@ class ProgressPage:
             heading = _("Queue finished with issues")
             detail = self._result_summary(counts)
         else:
-            heading = _("Conversion progress")
+            heading = _("Conversion Progress")
             detail = _("No conversion results are available")
         return kind, heading, detail
 
@@ -568,7 +568,7 @@ class ProgressPage:
                 ngettext("Converting video", "Converting videos", total)
             )
         elif not total:
-            self.title_label.set_text(_("Conversion progress"))
+            self.title_label.set_text(_("Conversion Progress"))
 
     def add_conversion(self, command_title, input_file: str, process):
         """Start tracking a conversion for a file"""
@@ -601,6 +601,13 @@ class ProgressPage:
 
         self._update_overall_progress()
         return row
+
+    def note_pending(self, file_path, text: str) -> bool:
+        """Say what a job does before its conversion starts."""
+        row = self.queue_items.get(file_path)
+        if row is not None and row.status == "pending":
+            row.status_label.set_text(text)
+        return GLib.SOURCE_REMOVE
 
     def finish_pending(
         self,
@@ -801,7 +808,7 @@ class ProgressPage:
         self.result_reason.set_visible(bool(reasons))
 
         self.primary_button.set_label(
-            _("Convert more videos") if kind == "success" else _("Back to queue")
+            _("Convert More Videos") if kind == "success" else _("Back to Queue")
         )
 
         outputs = [path for row in successful for path in (row.output_paths or [])]
@@ -809,7 +816,7 @@ class ProgressPage:
         single = len(successful) == 1 and len(outputs) == 1
         self.open_button.set_visible(single)
         folder_content = self.folder_button.get_child()
-        folder_content.set_label(_("Show in folder") if single else _("Open folder"))
+        folder_content.set_label(_("Show in Folder") if single else _("Open Folder"))
         self.folder_button.set_visible(bool(outputs) and len(folders) == 1)
         self.result_actions.set_visible(
             self.open_button.get_visible() or self.folder_button.get_visible()
@@ -842,8 +849,8 @@ class ProgressPage:
                 "items. This action cannot be undone."
             )
         )
-        dialog.add_response("cancel", _("Keep converting"))
-        dialog.add_response("confirm", _("Cancel all"))
+        dialog.add_response("cancel", _("Keep Converting"))
+        dialog.add_response("confirm", _("Cancel All"))
         dialog.set_response_appearance("confirm", Adw.ResponseAppearance.DESTRUCTIVE)
         dialog.set_default_response("cancel")
         dialog.set_close_response("cancel")

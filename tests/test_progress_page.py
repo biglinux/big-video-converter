@@ -245,7 +245,7 @@ class ProgressPageTests(unittest.TestCase):
         self.assertEqual(self.page.result_heading.get_text(), "Conversion complete")
         self.assertTrue(self.page.result_badge.has_css_class("success"))
         self.assertFalse(self.page.title_label.get_visible())
-        self.assertEqual(self.page.primary_button.get_label(), "Convert more videos")
+        self.assertEqual(self.page.primary_button.get_label(), "Convert More Videos")
         self.assertEqual(
             self.page.completion_notification(),
             ("Conversion complete", "1 video converted successfully"),
@@ -292,10 +292,10 @@ class ProgressPageTests(unittest.TestCase):
         )
         self.assertTrue(self.page.open_button.get_visible())
         self.assertEqual(
-            self.page.folder_button.get_child().get_label(), "Show in folder"
+            self.page.folder_button.get_child().get_label(), "Show in Folder"
         )
         self.assertTrue(row.open_button.get_visible())
-        self.assertEqual(row.open_button.get_tooltip_text(), "Open video")
+        self.assertEqual(row.open_button.get_tooltip_text(), "Open Video")
 
     def test_primary_action_takes_focus_and_returns(self):
         window = Adw.Window()
@@ -318,7 +318,7 @@ class ProgressPageTests(unittest.TestCase):
         self.assertEqual(self.page.result_stats.get_text(), "2 conversions failed")
         self.assertFalse(self.page.result_sizes.get_visible())
         self.assertTrue(self.page.result_badge.has_css_class("failed"))
-        self.assertEqual(self.page.primary_button.get_label(), "Back to queue")
+        self.assertEqual(self.page.primary_button.get_label(), "Back to Queue")
 
     def test_failure_summary_uses_friendly_reasons_only(self):
         raw = (
@@ -346,7 +346,7 @@ class ProgressPageTests(unittest.TestCase):
             self.assertNotIn("code 2", text)
         self.assertEqual(row.status_label.get_tooltip_text(), raw)
         self.assertFalse(row.status_label.has_css_class("bvc-status-error"))
-        self.assertEqual(self.page.primary_button.get_label(), "Back to queue")
+        self.assertEqual(self.page.primary_button.get_label(), "Back to Queue")
 
     def test_mixed_summary_has_one_result_line(self):
         self.settle(["completed", "completed", "failed"])
