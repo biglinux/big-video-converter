@@ -459,6 +459,9 @@ class VideoConverterApp(
         if getattr(self, "_quitting", False):
             return
         self._quitting = True
+        # A job still being read or queued will not be queued now.
+        for command_line in list(self._open_command_lines):
+            self._answer_job(command_line, 2)
         if getattr(self, "window", None) is not None and self.window.get_realized():
             self._save_window_state()
         self.settings_store.flush()
@@ -722,6 +725,16 @@ class VideoConverterApp(
         if added and getattr(self, "window", None):
             self.window.present()
 
+    def _answer_job(self, command_line, status: int) -> None:
+        """End a player's --job process with ``status``."""
+        self._open_command_lines.discard(command_line)
+        command_line.set_exit_status(status)
+        # GLib exits 0 for a first instance whose window opened; main()
+        # returns this instead.
+        if status and not command_line.get_is_remote():
+            self.job_exit_status = status
+        command_line.done()
+
     def _receive_job(self, command_line, job_path: str) -> None:
         """Read the job off the main loop, then queue it or refuse it.
 
@@ -731,6 +744,8 @@ class VideoConverterApp(
         self._open_command_lines.add(command_line)
 
         def finish(status: int, message: str | None = None) -> bool:
+            if command_line not in self._open_command_lines:
+                return GLib.SOURCE_REMOVE  # refused when the converter closed
             if message:
                 # Text from the job can hold a lone surrogate, which UTF-8 cannot
                 # carry, or a NUL, which would end the line early.
@@ -742,13 +757,7 @@ class VideoConverterApp(
                 self.show_error_dialog(
                     _("The Settings Sent by the Player Could Not Be Used"), message
                 )
-            command_line.set_exit_status(status)
-            # GLib exits 0 for a first instance whose window opened; main()
-            # returns this instead.
-            if status and not command_line.get_is_remote():
-                self.job_exit_status = status
-            command_line.done()
-            self._open_command_lines.discard(command_line)
+            self._answer_job(command_line, status)
             return GLib.SOURCE_REMOVE
 
         def queued(source: str, edits: dict) -> None:

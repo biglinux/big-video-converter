@@ -660,6 +660,45 @@ def test_job_answers_when_its_edits_fail(app, media, monkeypatch, tmp_path):
     app.job_exit_status = 0
 
 
+def test_closing_refuses_a_pending_job(media, monkeypatch, tmp_path, tmp_path_factory):
+    import json
+
+    import conftest
+    import main
+
+    # A converter of its own: closing ends the application.
+    monkeypatch.setattr(main, "APP_ID", "br.com.biglinux.converter.ClosingTests")
+    session = conftest.app.__wrapped__(tmp_path_factory)
+    closing = next(session)
+    job_path = tmp_path / "job.json"
+    job = {
+        "version": 1,
+        "source": {
+            "path": str(media["video"]),
+            "size": media["video"].stat().st_size,
+            "duration": 3.0,
+        },
+        "ranges": [],
+        "ranges_mode": "keep",
+        "adjust": {},
+    }
+    job_path.write_text(json.dumps(job), encoding="utf-8")
+    intake = []
+    monkeypatch.setattr(closing, "activate", lambda: None)
+    monkeypatch.setattr(
+        closing, "add_paths_to_queue", lambda *args, **kwargs: intake.append(args)
+    )
+    line = _job_line(job_path)
+    try:
+        closing.do_command_line(line)
+        pump_until(lambda: intake)
+        closing.quit()
+        assert line.get_exit_status() == 2 and closing.job_exit_status == 2
+        assert not closing._open_command_lines and job_path.exists()
+    finally:
+        next(session, None)
+
+
 def test_bad_player_cuts_refused_with_dialog(app, monkeypatch):
     from gi.repository import Gio
 
