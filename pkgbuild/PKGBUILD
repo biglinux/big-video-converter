@@ -25,6 +25,12 @@ url="https://github.com/biglinux/$pkgname"
 # makepkg sources this file by its absolute path, namcap by its bare name.
 _recipe_dir=${BASH_SOURCE[0]%/*}
 [[ ${_recipe_dir} == /* ]] || _recipe_dir=${PWD}
+# makepkg -p ./PKGBUILD sources .../pkgbuild/./PKGBUILD, and -p "$PWD//PKGBUILD"
+# leaves a slash behind.
+while [[ ${_recipe_dir} == */ || ${_recipe_dir} == */. ]]; do
+    _recipe_dir=${_recipe_dir%.}
+    _recipe_dir=${_recipe_dir%/}
+done
 _checkout=${_recipe_dir%/*}
 if [ -e "${_checkout}/.git" ] && [ -d "${_checkout}/${pkgname}/usr" ]; then
     source=()
