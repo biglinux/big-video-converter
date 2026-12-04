@@ -1042,10 +1042,12 @@ def test_audio_delay_moves_sound_per_cut(tmp_path, run_cli, delay, segments):
     )
     assert result.returncode == 0, result.stdout + result.stderr
     flashes, beeps = _flashes_and_beeps(str(out))
-    # Both events of the source, in each cut when cut; the final black_end
-    # and silence_end mark where the file ends.
-    for flash, beep in zip(flashes[:2], beeps[:2], strict=True):
-        assert beep - flash == pytest.approx(float(delay), abs=0.06)
+    # Both events of the source, at 1 s and 4 s, or 0.5 s into each cut; a
+    # final black_end and silence_end mark where the file ends.
+    expected = [0.5, 2.0] if segments else [1.0, 4.0]
+    assert flashes[:2] == pytest.approx(expected, abs=0.06), flashes
+    moved = [flash + float(delay) for flash in expected]
+    assert beeps[:2] == pytest.approx(moved, abs=0.06), beeps
     if segments:
         assert _audio_seconds(out) == pytest.approx(2.96, abs=0.05)
     elif float(delay) > 0:
