@@ -5,8 +5,9 @@ see big-gtk-kit's ``src/surface.rs``.
 
 GDK's Wayland popup takes its parent surface with ``g_value_dup_object`` and
 nothing ever drops that reference, so a window that showed one popover, menu or
-tooltip kept its ``GdkWaylandToplevel`` after it closed (GTK 4.22.4, still so on
-``main``). Limited to those versions, so a GTK that fixes it is left alone.
+tooltip kept its ``GdkWaylandToplevel`` after it closed (GTK 4.22 through
+4.25.0, still so on ``main``). Limited to the releases in ``_FAULTY_GTK``, so a
+GTK that drops the reference itself is not unreferenced twice.
 """
 
 import ctypes
@@ -27,12 +28,22 @@ _capsule = ctypes.pythonapi.PyCapsule_GetPointer
 _capsule.argtypes = [ctypes.py_object, ctypes.c_char_p]
 _capsule.restype = ctypes.c_void_p
 _installed = False
+# Each GTK 4 minor series and its last micro release that keeps the parent,
+# as big-gtk-kit's ``FAULTY_GTK`` lists them.
+_FAULTY_GTK = ((22, 5), (23, 4), (24, 2), (25, 0))
+
+
+def _faulty_gtk():
+    minor, micro = Gtk.get_minor_version(), Gtk.get_micro_version()
+    return Gtk.get_major_version() == 4 and any(
+        minor == series and micro <= last for series, last in _FAULTY_GTK
+    )
 
 
 def install():
     """Release the parent surface every Wayland popup keeps."""
     global _installed
-    if _installed or Gtk.check_version(4, 22, 5) is None:
+    if _installed or not _faulty_gtk():
         return
     _installed = True
     init_class(Gtk.Widget.__gtype__)
@@ -64,6 +75,10 @@ def _watch(native):
         _gobject.g_object_unref(_capsule(parent.__gpointer__, None))
         return GLib.SOURCE_REMOVE
 
-    # Weak notifications come at dispose, before GDK unlinks the popup from
-    # the parent, so the release waits for the main loop.
-    surface.weak_ref(lambda *_args: GLib.idle_add(release))
+    def disposed(*_args):
+        # Weak notifications come at dispose, before GDK unlinks the popup from
+        # the parent, so the release waits for the main loop. PyGObject refuses
+        # a weak notify that returns a value, and the source id is one.
+        GLib.idle_add(release)
+
+    surface.weak_ref(disposed)
