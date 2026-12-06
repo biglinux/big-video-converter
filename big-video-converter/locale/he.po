@@ -830,11 +830,11 @@ msgstr "הקטעים להסרה מכסים את כל הסרטון: לא יישא
 
 #: usr/share/big-video-converter/engine/job_options.py
 msgid "The length of the video is unknown, so its pauses cannot be removed."
-msgstr ""
+msgstr "אורך הסרטון אינו ידוע, ולכן אי אפשר להסיר את ההפסקות שבו."
 
 #: usr/share/big-video-converter/engine/job_options.py
 msgid "The parts to keep are all pauses: nothing would be left."
-msgstr ""
+msgstr "כל החלקים שנשמרים הם הפסקות: לא יישאר דבר."
 
 #: usr/share/big-video-converter/engine/pauses.py
 msgid "Update dpdfnet-native to find pauses."
@@ -843,70 +843,70 @@ msgstr "יש לעדכן את dpdfnet-native כדי לאתר הפסקות."
 #: usr/share/big-video-converter/engine/pauses.py
 #, python-brace-format
 msgid "Removing pauses needs the {package} package."
-msgstr ""
+msgstr "הסרת הפסקות דורשת את החבילה {package}."
 
 #: usr/share/big-video-converter/engine/player_job.py
 #, python-brace-format
 msgid "The edits sent by the player could not be read: {detail}"
-msgstr ""
+msgstr "לא ניתן לקרוא את העריכות שנשלחו מהנגן: {detail}"
 
 #: usr/share/big-video-converter/engine/player_job.py
 #, python-brace-format
 msgid "The job file from the player could not be opened: {reason}"
-msgstr ""
+msgstr "לא ניתן לפתוח את קובץ המשימה מהנגן: {reason}"
 
 #: usr/share/big-video-converter/engine/player_job.py
 msgid "The player saved these edits in a newer format. Update Big Video Converter, then save the video in the player again."
-msgstr ""
+msgstr "הנגן שמר את העריכות האלה בתבנית חדשה יותר. יש לעדכן את Big Video Converter, ואז לשמור שוב את הסרטון בנגן."
 
 #: usr/share/big-video-converter/engine/player_job.py
 msgid "The parts to remove cover the whole video: nothing would be left."
-msgstr ""
+msgstr "החלקים להסרה מכסים את הסרטון כולו: לא יישאר דבר."
 
 #: usr/share/big-video-converter/engine/player_job.py
 #, python-brace-format
 msgid "The video “{path}” could not be opened: {reason}"
-msgstr ""
+msgstr "לא ניתן לפתוח את הסרטון ״{path}״: {reason}"
 
 #: usr/share/big-video-converter/engine/player_job.py
 #, python-brace-format
 msgid "“{path}” is not a video file."
-msgstr ""
+msgstr "״{path}״ אינו קובץ וידאו."
 
 #: usr/share/big-video-converter/engine/player_job.py
 #, python-brace-format
 msgid "The video “{path}” changed after the player saved the edits. Open it in the player and save it again."
-msgstr ""
+msgstr "הסרטון ״{path}״ השתנה אחרי שהנגן שמר את העריכות. יש לפתוח אותו בנגן ולשמור אותו שוב."
 
 #: usr/share/big-video-converter/engine/player_job.py
 #, python-brace-format
 msgid "The video “{path}” could not be read."
-msgstr ""
+msgstr "לא ניתן לקרוא את הסרטון ״{path}״."
 
 #: usr/share/big-video-converter/engine/player_job.py
 #, python-brace-format
 msgid "“{path}” has no picture."
-msgstr ""
+msgstr "ל־״{path}״ אין תמונה."
 
 #: usr/share/big-video-converter/engine/player_job.py
 #, python-brace-format
 msgid "The picture size of “{path}” could not be read."
-msgstr ""
+msgstr "לא ניתן לקרוא את גודל התמונה של ״{path}״."
 
 #: usr/share/big-video-converter/engine/player_job.py
 #, python-brace-format
 msgid "The crop does not fit inside the picture of “{path}”. Open it in the player and save it again."
-msgstr ""
+msgstr "החיתוך חורג מגבולות התמונה של ״{path}״. יש לפתוח אותו בנגן ולשמור אותו שוב."
 
 #: usr/share/big-video-converter/engine/player_job.py
 #, python-brace-format
 msgid "“{path}” has no sound, so its pauses cannot be found."
-msgstr ""
+msgstr "ל־״{path}״ אין קול, ולכן אי אפשר לאתר בו הפסקות."
 
 #: usr/share/big-video-converter/engine/player_job.py
 #, python-brace-format
 msgid "Removing pauses needs the {package} package. Install it, then save the video in the player again."
-msgstr ""
+msgstr "הסרת הפסקות דורשת את החבילה {package}. יש להתקין אותה, ואז לשמור שוב את הסרטון בנגן."
 
 #: usr/share/big-video-converter/engine/presets.py
 msgid "Copy video"
@@ -1484,23 +1484,23 @@ msgstr "אי אפשר להשתמש בהגדרות שנשלחו מהנגן"
 
 #: usr/share/big-video-converter/main.py
 msgid "The video could not be added to the queue."
-msgstr ""
+msgstr "לא ניתן להוסיף את הסרטון לתור."
 
 #: usr/share/big-video-converter/main.py
 msgid "The edits sent by the player could not be applied."
-msgstr ""
+msgstr "לא ניתן להחיל את העריכות שנשלחו מהנגן."
 
 #: usr/share/big-video-converter/main.py
 msgid "The job file could not be read."
-msgstr ""
+msgstr "לא ניתן לקרוא את קובץ המשימה."
 
 #: usr/share/big-video-converter/main.py
 msgid "New videos can be added when the current conversions finish. Save the video in the player again then."
-msgstr ""
+msgstr "אפשר להוסיף סרטונים חדשים כשההמרות הנוכחיות יסתיימו. אז יש לשמור שוב את הסרטון בנגן."
 
 #: usr/share/big-video-converter/main.py
 msgid "A job file carries its video and edits alone."
-msgstr ""
+msgstr "קובץ משימה כולל בעצמו את הסרטון ואת העריכות שלו."
 
 #: usr/share/big-video-converter/main.py
 msgid "Dependencies Not Found"
@@ -2386,7 +2386,7 @@ msgstr "לא ניתן למדוד את ההפסקות."
 
 #: usr/share/big-video-converter/ui/conversion_start.py
 msgid "The Pauses Cannot Be Removed"
-msgstr ""
+msgstr "אי אפשר להסיר את ההפסקות"
 
 #: usr/share/big-video-converter/ui/conversion_start.py
 msgid "The Crop Cannot Be Applied"

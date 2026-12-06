@@ -828,11 +828,11 @@ msgstr "I segmenti da rimuovere coprono l’intero video: non rimarrebbe nulla."
 
 #: usr/share/big-video-converter/engine/job_options.py
 msgid "The length of the video is unknown, so its pauses cannot be removed."
-msgstr ""
+msgstr "La durata del video è sconosciuta, quindi le sue pause non possono essere rimosse."
 
 #: usr/share/big-video-converter/engine/job_options.py
 msgid "The parts to keep are all pauses: nothing would be left."
-msgstr ""
+msgstr "Le parti da mantenere sono tutte pause: non resterebbe nulla."
 
 #: usr/share/big-video-converter/engine/pauses.py
 msgid "Update dpdfnet-native to find pauses."
@@ -841,70 +841,70 @@ msgstr "Aggiorna dpdfnet-native per trovare le pause."
 #: usr/share/big-video-converter/engine/pauses.py
 #, python-brace-format
 msgid "Removing pauses needs the {package} package."
-msgstr ""
+msgstr "Per rimuovere le pause serve il pacchetto {package}."
 
 #: usr/share/big-video-converter/engine/player_job.py
 #, python-brace-format
 msgid "The edits sent by the player could not be read: {detail}"
-msgstr ""
+msgstr "Impossibile leggere le modifiche inviate dal lettore: {detail}"
 
 #: usr/share/big-video-converter/engine/player_job.py
 #, python-brace-format
 msgid "The job file from the player could not be opened: {reason}"
-msgstr ""
+msgstr "Impossibile aprire il file di lavoro proveniente dal lettore: {reason}"
 
 #: usr/share/big-video-converter/engine/player_job.py
 msgid "The player saved these edits in a newer format. Update Big Video Converter, then save the video in the player again."
-msgstr ""
+msgstr "Il lettore ha salvato queste modifiche in un formato più recente. Aggiorna Big Video Converter, quindi salva di nuovo il video nel lettore."
 
 #: usr/share/big-video-converter/engine/player_job.py
 msgid "The parts to remove cover the whole video: nothing would be left."
-msgstr ""
+msgstr "Le parti da rimuovere coprono l’intero video: non resterebbe nulla."
 
 #: usr/share/big-video-converter/engine/player_job.py
 #, python-brace-format
 msgid "The video “{path}” could not be opened: {reason}"
-msgstr ""
+msgstr "Impossibile aprire il video «{path}»: {reason}"
 
 #: usr/share/big-video-converter/engine/player_job.py
 #, python-brace-format
 msgid "“{path}” is not a video file."
-msgstr ""
+msgstr "«{path}» non è un file video."
 
 #: usr/share/big-video-converter/engine/player_job.py
 #, python-brace-format
 msgid "The video “{path}” changed after the player saved the edits. Open it in the player and save it again."
-msgstr ""
+msgstr "Il video «{path}» è cambiato dopo che il lettore ha salvato le modifiche. Aprilo nel lettore e salvalo di nuovo."
 
 #: usr/share/big-video-converter/engine/player_job.py
 #, python-brace-format
 msgid "The video “{path}” could not be read."
-msgstr ""
+msgstr "Impossibile leggere il video «{path}»."
 
 #: usr/share/big-video-converter/engine/player_job.py
 #, python-brace-format
 msgid "“{path}” has no picture."
-msgstr ""
+msgstr "«{path}» non contiene immagini."
 
 #: usr/share/big-video-converter/engine/player_job.py
 #, python-brace-format
 msgid "The picture size of “{path}” could not be read."
-msgstr ""
+msgstr "Impossibile leggere le dimensioni dell’immagine di «{path}»."
 
 #: usr/share/big-video-converter/engine/player_job.py
 #, python-brace-format
 msgid "The crop does not fit inside the picture of “{path}”. Open it in the player and save it again."
-msgstr ""
+msgstr "Il ritaglio non rientra nell’immagine di «{path}». Aprilo nel lettore e salvalo di nuovo."
 
 #: usr/share/big-video-converter/engine/player_job.py
 #, python-brace-format
 msgid "“{path}” has no sound, so its pauses cannot be found."
-msgstr ""
+msgstr "«{path}» non ha audio, quindi non è possibile trovare le sue pause."
 
 #: usr/share/big-video-converter/engine/player_job.py
 #, python-brace-format
 msgid "Removing pauses needs the {package} package. Install it, then save the video in the player again."
-msgstr ""
+msgstr "Per rimuovere le pause serve il pacchetto {package}. Installalo, quindi salva di nuovo il video nel lettore."
 
 #: usr/share/big-video-converter/engine/presets.py
 msgid "Copy video"
@@ -1452,23 +1452,23 @@ msgstr "Impossibile usare le impostazioni inviate dal lettore"
 
 #: usr/share/big-video-converter/main.py
 msgid "The video could not be added to the queue."
-msgstr ""
+msgstr "Impossibile aggiungere il video alla coda."
 
 #: usr/share/big-video-converter/main.py
 msgid "The edits sent by the player could not be applied."
-msgstr ""
+msgstr "Impossibile applicare le modifiche inviate dal lettore."
 
 #: usr/share/big-video-converter/main.py
 msgid "The job file could not be read."
-msgstr ""
+msgstr "Impossibile leggere il file di lavoro."
 
 #: usr/share/big-video-converter/main.py
 msgid "New videos can be added when the current conversions finish. Save the video in the player again then."
-msgstr ""
+msgstr "Potrai aggiungere nuovi video al termine delle conversioni in corso. A quel punto salva di nuovo il video nel lettore."
 
 #: usr/share/big-video-converter/main.py
 msgid "A job file carries its video and edits alone."
-msgstr ""
+msgstr "Un file di lavoro contiene già il proprio video e le proprie modifiche: va usato da solo."
 
 #: usr/share/big-video-converter/main.py
 msgid "Dependencies Not Found"
@@ -2354,7 +2354,7 @@ msgstr "Impossibile misurare le pause."
 
 #: usr/share/big-video-converter/ui/conversion_start.py
 msgid "The Pauses Cannot Be Removed"
-msgstr ""
+msgstr "Impossibile rimuovere le pause"
 
 #: usr/share/big-video-converter/ui/conversion_start.py
 msgid "The Crop Cannot Be Applied"

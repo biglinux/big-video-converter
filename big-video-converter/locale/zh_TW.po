@@ -828,11 +828,11 @@ msgstr "要刪除的片段涵蓋整部影片：將不剩任何內容。"
 
 #: usr/share/big-video-converter/engine/job_options.py
 msgid "The length of the video is unknown, so its pauses cannot be removed."
-msgstr ""
+msgstr "影片長度不明，因此無法移除其中的停頓。"
 
 #: usr/share/big-video-converter/engine/job_options.py
 msgid "The parts to keep are all pauses: nothing would be left."
-msgstr ""
+msgstr "要保留的部分全是停頓：將什麼都不剩。"
 
 #: usr/share/big-video-converter/engine/pauses.py
 msgid "Update dpdfnet-native to find pauses."
@@ -841,70 +841,70 @@ msgstr "請更新 dpdfnet-native 以尋找停頓。"
 #: usr/share/big-video-converter/engine/pauses.py
 #, python-brace-format
 msgid "Removing pauses needs the {package} package."
-msgstr ""
+msgstr "移除停頓需要 {package} 套件。"
 
 #: usr/share/big-video-converter/engine/player_job.py
 #, python-brace-format
 msgid "The edits sent by the player could not be read: {detail}"
-msgstr ""
+msgstr "無法讀取播放器傳送的編輯：{detail}"
 
 #: usr/share/big-video-converter/engine/player_job.py
 #, python-brace-format
 msgid "The job file from the player could not be opened: {reason}"
-msgstr ""
+msgstr "無法開啟來自播放器的工作檔案：{reason}"
 
 #: usr/share/big-video-converter/engine/player_job.py
 msgid "The player saved these edits in a newer format. Update Big Video Converter, then save the video in the player again."
-msgstr ""
+msgstr "播放器以較新的格式儲存了這些編輯。請更新 Big Video Converter，然後在播放器中再次儲存影片。"
 
 #: usr/share/big-video-converter/engine/player_job.py
 msgid "The parts to remove cover the whole video: nothing would be left."
-msgstr ""
+msgstr "要移除的部分涵蓋了整部影片：將什麼都不剩。"
 
 #: usr/share/big-video-converter/engine/player_job.py
 #, python-brace-format
 msgid "The video “{path}” could not be opened: {reason}"
-msgstr ""
+msgstr "無法開啟影片「{path}」：{reason}"
 
 #: usr/share/big-video-converter/engine/player_job.py
 #, python-brace-format
 msgid "“{path}” is not a video file."
-msgstr ""
+msgstr "「{path}」不是影片檔案。"
 
 #: usr/share/big-video-converter/engine/player_job.py
 #, python-brace-format
 msgid "The video “{path}” changed after the player saved the edits. Open it in the player and save it again."
-msgstr ""
+msgstr "播放器儲存編輯後，影片「{path}」有所變更。請在播放器中開啟它並再次儲存。"
 
 #: usr/share/big-video-converter/engine/player_job.py
 #, python-brace-format
 msgid "The video “{path}” could not be read."
-msgstr ""
+msgstr "無法讀取影片「{path}」。"
 
 #: usr/share/big-video-converter/engine/player_job.py
 #, python-brace-format
 msgid "“{path}” has no picture."
-msgstr ""
+msgstr "「{path}」沒有畫面。"
 
 #: usr/share/big-video-converter/engine/player_job.py
 #, python-brace-format
 msgid "The picture size of “{path}” could not be read."
-msgstr ""
+msgstr "無法讀取「{path}」的畫面尺寸。"
 
 #: usr/share/big-video-converter/engine/player_job.py
 #, python-brace-format
 msgid "The crop does not fit inside the picture of “{path}”. Open it in the player and save it again."
-msgstr ""
+msgstr "裁剪範圍超出「{path}」的畫面。請在播放器中開啟它並再次儲存。"
 
 #: usr/share/big-video-converter/engine/player_job.py
 #, python-brace-format
 msgid "“{path}” has no sound, so its pauses cannot be found."
-msgstr ""
+msgstr "「{path}」沒有聲音，因此無法尋找其中的停頓。"
 
 #: usr/share/big-video-converter/engine/player_job.py
 #, python-brace-format
 msgid "Removing pauses needs the {package} package. Install it, then save the video in the player again."
-msgstr ""
+msgstr "移除停頓需要 {package} 套件。請安裝後，在播放器中再次儲存影片。"
 
 #: usr/share/big-video-converter/engine/presets.py
 msgid "Copy video"
@@ -1437,23 +1437,23 @@ msgstr "無法使用播放器發送的設定"
 
 #: usr/share/big-video-converter/main.py
 msgid "The video could not be added to the queue."
-msgstr ""
+msgstr "無法將影片加入佇列。"
 
 #: usr/share/big-video-converter/main.py
 msgid "The edits sent by the player could not be applied."
-msgstr ""
+msgstr "無法套用播放器傳送的編輯。"
 
 #: usr/share/big-video-converter/main.py
 msgid "The job file could not be read."
-msgstr ""
+msgstr "無法讀取工作檔案。"
 
 #: usr/share/big-video-converter/main.py
 msgid "New videos can be added when the current conversions finish. Save the video in the player again then."
-msgstr ""
+msgstr "目前的轉換完成後才能加入新影片。屆時請在播放器中再次儲存影片。"
 
 #: usr/share/big-video-converter/main.py
 msgid "A job file carries its video and edits alone."
-msgstr ""
+msgstr "工作檔案本身就包含其影片與編輯。"
 
 #: usr/share/big-video-converter/main.py
 msgid "Dependencies Not Found"
@@ -2341,7 +2341,7 @@ msgstr "無法測量停頓。"
 
 #: usr/share/big-video-converter/ui/conversion_start.py
 msgid "The Pauses Cannot Be Removed"
-msgstr ""
+msgstr "無法移除停頓"
 
 #: usr/share/big-video-converter/ui/conversion_start.py
 msgid "The Crop Cannot Be Applied"

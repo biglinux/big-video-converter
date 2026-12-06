@@ -828,11 +828,11 @@ msgstr "삭제할 구간이 동영상 전체를 덮어 남는 부분이 없습�
 
 #: usr/share/big-video-converter/engine/job_options.py
 msgid "The length of the video is unknown, so its pauses cannot be removed."
-msgstr ""
+msgstr "동영상 길이를 알 수 없어 공백을 제거할 수 없습니다."
 
 #: usr/share/big-video-converter/engine/job_options.py
 msgid "The parts to keep are all pauses: nothing would be left."
-msgstr ""
+msgstr "남길 부분이 모두 공백이라 아무것도 남지 않습니다."
 
 #: usr/share/big-video-converter/engine/pauses.py
 msgid "Update dpdfnet-native to find pauses."
@@ -841,70 +841,70 @@ msgstr "공백을 찾으려면 dpdfnet-native를 업데이트하세요."
 #: usr/share/big-video-converter/engine/pauses.py
 #, python-brace-format
 msgid "Removing pauses needs the {package} package."
-msgstr ""
+msgstr "공백을 제거하려면 {package} 패키지가 필요합니다."
 
 #: usr/share/big-video-converter/engine/player_job.py
 #, python-brace-format
 msgid "The edits sent by the player could not be read: {detail}"
-msgstr ""
+msgstr "플레이어가 보낸 편집 내용을 읽을 수 없습니다: {detail}"
 
 #: usr/share/big-video-converter/engine/player_job.py
 #, python-brace-format
 msgid "The job file from the player could not be opened: {reason}"
-msgstr ""
+msgstr "플레이어에서 온 작업 파일을 열 수 없습니다: {reason}"
 
 #: usr/share/big-video-converter/engine/player_job.py
 msgid "The player saved these edits in a newer format. Update Big Video Converter, then save the video in the player again."
-msgstr ""
+msgstr "플레이어가 이 편집 내용을 더 새로운 형식으로 저장했습니다. Big Video Converter를 업데이트한 다음 플레이어에서 동영상을 다시 저장하세요."
 
 #: usr/share/big-video-converter/engine/player_job.py
 msgid "The parts to remove cover the whole video: nothing would be left."
-msgstr ""
+msgstr "제거할 부분이 동영상 전체를 덮고 있어 아무것도 남지 않습니다."
 
 #: usr/share/big-video-converter/engine/player_job.py
 #, python-brace-format
 msgid "The video “{path}” could not be opened: {reason}"
-msgstr ""
+msgstr "동영상 “{path}”을(를) 열 수 없습니다: {reason}"
 
 #: usr/share/big-video-converter/engine/player_job.py
 #, python-brace-format
 msgid "“{path}” is not a video file."
-msgstr ""
+msgstr "“{path}”은(는) 동영상 파일이 아닙니다."
 
 #: usr/share/big-video-converter/engine/player_job.py
 #, python-brace-format
 msgid "The video “{path}” changed after the player saved the edits. Open it in the player and save it again."
-msgstr ""
+msgstr "플레이어가 편집 내용을 저장한 뒤 동영상 “{path}”이(가) 바뀌었습니다. 플레이어에서 열어 다시 저장하세요."
 
 #: usr/share/big-video-converter/engine/player_job.py
 #, python-brace-format
 msgid "The video “{path}” could not be read."
-msgstr ""
+msgstr "동영상 “{path}”을(를) 읽을 수 없습니다."
 
 #: usr/share/big-video-converter/engine/player_job.py
 #, python-brace-format
 msgid "“{path}” has no picture."
-msgstr ""
+msgstr "“{path}”에는 영상이 없습니다."
 
 #: usr/share/big-video-converter/engine/player_job.py
 #, python-brace-format
 msgid "The picture size of “{path}” could not be read."
-msgstr ""
+msgstr "“{path}”의 화면 크기를 읽을 수 없습니다."
 
 #: usr/share/big-video-converter/engine/player_job.py
 #, python-brace-format
 msgid "The crop does not fit inside the picture of “{path}”. Open it in the player and save it again."
-msgstr ""
+msgstr "자르기 영역이 “{path}”의 화면 안에 맞지 않습니다. 플레이어에서 열어 다시 저장하세요."
 
 #: usr/share/big-video-converter/engine/player_job.py
 #, python-brace-format
 msgid "“{path}” has no sound, so its pauses cannot be found."
-msgstr ""
+msgstr "“{path}”에는 소리가 없어 공백을 찾을 수 없습니다."
 
 #: usr/share/big-video-converter/engine/player_job.py
 #, python-brace-format
 msgid "Removing pauses needs the {package} package. Install it, then save the video in the player again."
-msgstr ""
+msgstr "공백을 제거하려면 {package} 패키지가 필요합니다. 패키지를 설치한 다음 플레이어에서 동영상을 다시 저장하세요."
 
 #: usr/share/big-video-converter/engine/presets.py
 msgid "Copy video"
@@ -1437,23 +1437,23 @@ msgstr "플레이어에서 보낸 설정을 사용할 수 없습니다"
 
 #: usr/share/big-video-converter/main.py
 msgid "The video could not be added to the queue."
-msgstr ""
+msgstr "동영상을 대기열에 추가할 수 없습니다."
 
 #: usr/share/big-video-converter/main.py
 msgid "The edits sent by the player could not be applied."
-msgstr ""
+msgstr "플레이어가 보낸 편집 내용을 적용할 수 없습니다."
 
 #: usr/share/big-video-converter/main.py
 msgid "The job file could not be read."
-msgstr ""
+msgstr "작업 파일을 읽을 수 없습니다."
 
 #: usr/share/big-video-converter/main.py
 msgid "New videos can be added when the current conversions finish. Save the video in the player again then."
-msgstr ""
+msgstr "현재 변환이 끝나면 새 동영상을 추가할 수 있습니다. 그때 플레이어에서 동영상을 다시 저장하세요."
 
 #: usr/share/big-video-converter/main.py
 msgid "A job file carries its video and edits alone."
-msgstr ""
+msgstr "작업 파일은 그 자체로 동영상과 편집 내용을 담고 있습니다."
 
 #: usr/share/big-video-converter/main.py
 msgid "Dependencies Not Found"
@@ -2339,7 +2339,7 @@ msgstr "공백을 측정하지 못했습니다."
 
 #: usr/share/big-video-converter/ui/conversion_start.py
 msgid "The Pauses Cannot Be Removed"
-msgstr ""
+msgstr "공백을 제거할 수 없습니다"
 
 #: usr/share/big-video-converter/ui/conversion_start.py
 msgid "The Crop Cannot Be Applied"
