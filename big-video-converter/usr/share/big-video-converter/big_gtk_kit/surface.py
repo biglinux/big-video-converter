@@ -5,9 +5,9 @@ see big-gtk-kit's ``src/surface.rs``.
 
 GDK's Wayland popup takes its parent surface with ``g_value_dup_object`` and
 nothing ever drops that reference, so a window that showed one popover, menu or
-tooltip kept its ``GdkWaylandToplevel`` after it closed (GTK 4.22 through
-4.25.0, still so on ``main``). Limited to the releases in ``_FAULTY_GTK``, so a
-GTK that drops the reference itself is not unreferenced twice.
+tooltip kept its ``GdkWaylandToplevel`` after it closed (GTK 4.0 through
+4.25.0, still so on ``main``). Limited to those releases, so a GTK that drops
+the reference itself is not unreferenced twice.
 """
 
 import ctypes
@@ -29,13 +29,17 @@ _capsule.argtypes = [ctypes.py_object, ctypes.c_char_p]
 _capsule.restype = ctypes.c_void_p
 _installed = False
 # Each GTK 4 minor series and its last micro release that keeps the parent,
-# as big-gtk-kit's ``FAULTY_GTK`` lists them.
+# as big-gtk-kit's ``FAULTY_GTK`` lists them. The kit requires GTK 4.22; every
+# earlier series takes the same reference and keeps it.
 _FAULTY_GTK = ((22, 5), (23, 4), (24, 2), (25, 0))
+_FIRST_KIT_SERIES = 22
 
 
 def _faulty_gtk():
     minor, micro = Gtk.get_minor_version(), Gtk.get_micro_version()
-    return Gtk.get_major_version() == 4 and any(
+    if Gtk.get_major_version() != 4:
+        return False
+    return minor < _FIRST_KIT_SERIES or any(
         minor == series and micro <= last for series, last in _FAULTY_GTK
     )
 
