@@ -829,11 +829,11 @@ msgstr "Poistettavat segmentit kattavat koko videon: mitään ei jäisi jäljell
 
 #: usr/share/big-video-converter/engine/job_options.py
 msgid "The length of the video is unknown, so its pauses cannot be removed."
-msgstr ""
+msgstr "Videon pituus ei ole tiedossa, joten sen taukoja ei voi poistaa."
 
 #: usr/share/big-video-converter/engine/job_options.py
 msgid "The parts to keep are all pauses: nothing would be left."
-msgstr ""
+msgstr "Säilytettävät osat ovat kaikki taukoja: mitään ei jäisi jäljelle."
 
 #: usr/share/big-video-converter/engine/pauses.py
 msgid "Update dpdfnet-native to find pauses."
@@ -842,70 +842,70 @@ msgstr "Päivitä dpdfnet-native taukojen etsimistä varten."
 #: usr/share/big-video-converter/engine/pauses.py
 #, python-brace-format
 msgid "Removing pauses needs the {package} package."
-msgstr ""
+msgstr "Taukojen poistaminen vaatii paketin {package}."
 
 #: usr/share/big-video-converter/engine/player_job.py
 #, python-brace-format
 msgid "The edits sent by the player could not be read: {detail}"
-msgstr ""
+msgstr "Soittimen lähettämiä muokkauksia ei voitu lukea: {detail}"
 
 #: usr/share/big-video-converter/engine/player_job.py
 #, python-brace-format
 msgid "The job file from the player could not be opened: {reason}"
-msgstr ""
+msgstr "Soittimen työtiedostoa ei voitu avata: {reason}"
 
 #: usr/share/big-video-converter/engine/player_job.py
 msgid "The player saved these edits in a newer format. Update Big Video Converter, then save the video in the player again."
-msgstr ""
+msgstr "Soitin tallensi nämä muokkaukset uudemmassa muodossa. Päivitä Big Video Converter ja tallenna video sitten uudelleen soittimessa."
 
 #: usr/share/big-video-converter/engine/player_job.py
 msgid "The parts to remove cover the whole video: nothing would be left."
-msgstr ""
+msgstr "Poistettavat osat kattavat koko videon: mitään ei jäisi jäljelle."
 
 #: usr/share/big-video-converter/engine/player_job.py
 #, python-brace-format
 msgid "The video “{path}” could not be opened: {reason}"
-msgstr ""
+msgstr "Videota ”{path}” ei voitu avata: {reason}"
 
 #: usr/share/big-video-converter/engine/player_job.py
 #, python-brace-format
 msgid "“{path}” is not a video file."
-msgstr ""
+msgstr "”{path}” ei ole videotiedosto."
 
 #: usr/share/big-video-converter/engine/player_job.py
 #, python-brace-format
 msgid "The video “{path}” changed after the player saved the edits. Open it in the player and save it again."
-msgstr ""
+msgstr "Video ”{path}” muuttui sen jälkeen, kun soitin tallensi muokkaukset. Avaa se soittimessa ja tallenna uudelleen."
 
 #: usr/share/big-video-converter/engine/player_job.py
 #, python-brace-format
 msgid "The video “{path}” could not be read."
-msgstr ""
+msgstr "Videota ”{path}” ei voitu lukea."
 
 #: usr/share/big-video-converter/engine/player_job.py
 #, python-brace-format
 msgid "“{path}” has no picture."
-msgstr ""
+msgstr "Tiedostossa ”{path}” ei ole kuvaa."
 
 #: usr/share/big-video-converter/engine/player_job.py
 #, python-brace-format
 msgid "The picture size of “{path}” could not be read."
-msgstr ""
+msgstr "Tiedoston ”{path}” kuvakokoa ei voitu lukea."
 
 #: usr/share/big-video-converter/engine/player_job.py
 #, python-brace-format
 msgid "The crop does not fit inside the picture of “{path}”. Open it in the player and save it again."
-msgstr ""
+msgstr "Rajaus ei mahdu tiedoston ”{path}” kuvaan. Avaa se soittimessa ja tallenna uudelleen."
 
 #: usr/share/big-video-converter/engine/player_job.py
 #, python-brace-format
 msgid "“{path}” has no sound, so its pauses cannot be found."
-msgstr ""
+msgstr "Tiedostossa ”{path}” ei ole ääntä, joten sen taukoja ei voi löytää."
 
 #: usr/share/big-video-converter/engine/player_job.py
 #, python-brace-format
 msgid "Removing pauses needs the {package} package. Install it, then save the video in the player again."
-msgstr ""
+msgstr "Taukojen poistaminen vaatii paketin {package}. Asenna se ja tallenna video sitten uudelleen soittimessa."
 
 #: usr/share/big-video-converter/engine/presets.py
 msgid "Copy video"
@@ -1453,23 +1453,23 @@ msgstr "Soittimen lähettämiä asetuksia ei voitu käyttää"
 
 #: usr/share/big-video-converter/main.py
 msgid "The video could not be added to the queue."
-msgstr ""
+msgstr "Videota ei voitu lisätä jonoon."
 
 #: usr/share/big-video-converter/main.py
 msgid "The edits sent by the player could not be applied."
-msgstr ""
+msgstr "Soittimen lähettämiä muokkauksia ei voitu ottaa käyttöön."
 
 #: usr/share/big-video-converter/main.py
 msgid "The job file could not be read."
-msgstr ""
+msgstr "Työtiedostoa ei voitu lukea."
 
 #: usr/share/big-video-converter/main.py
 msgid "New videos can be added when the current conversions finish. Save the video in the player again then."
-msgstr ""
+msgstr "Uusia videoita voi lisätä, kun nykyiset muunnokset ovat valmiita. Tallenna video silloin uudelleen soittimessa."
 
 #: usr/share/big-video-converter/main.py
 msgid "A job file carries its video and edits alone."
-msgstr ""
+msgstr "Työtiedosto sisältää itse videonsa ja muokkauksensa, ilman muita tietoja."
 
 #: usr/share/big-video-converter/main.py
 msgid "Dependencies Not Found"
@@ -2357,7 +2357,7 @@ msgstr "Taukoja ei voitu mitata."
 
 #: usr/share/big-video-converter/ui/conversion_start.py
 msgid "The Pauses Cannot Be Removed"
-msgstr ""
+msgstr "Taukoja ei voi poistaa"
 
 #: usr/share/big-video-converter/ui/conversion_start.py
 msgid "The Crop Cannot Be Applied"

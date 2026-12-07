@@ -827,11 +827,11 @@ msgstr "Kaldırılacak bölümler videonun tamamını kapsıyor: geriye hiçbir 
 
 #: usr/share/big-video-converter/engine/job_options.py
 msgid "The length of the video is unknown, so its pauses cannot be removed."
-msgstr ""
+msgstr "Videonun süresi bilinmediğinden duraklamaları kaldırılamıyor."
 
 #: usr/share/big-video-converter/engine/job_options.py
 msgid "The parts to keep are all pauses: nothing would be left."
-msgstr ""
+msgstr "Korunacak bölümlerin tamamı duraklama: geriye hiçbir şey kalmaz."
 
 #: usr/share/big-video-converter/engine/pauses.py
 msgid "Update dpdfnet-native to find pauses."
@@ -840,70 +840,70 @@ msgstr "Duraklamaları bulmak için dpdfnet-native paketini güncelleyin."
 #: usr/share/big-video-converter/engine/pauses.py
 #, python-brace-format
 msgid "Removing pauses needs the {package} package."
-msgstr ""
+msgstr "Duraklamaları kaldırmak için {package} paketi gerekir."
 
 #: usr/share/big-video-converter/engine/player_job.py
 #, python-brace-format
 msgid "The edits sent by the player could not be read: {detail}"
-msgstr ""
+msgstr "Oynatıcının gönderdiği düzenlemeler okunamadı: {detail}"
 
 #: usr/share/big-video-converter/engine/player_job.py
 #, python-brace-format
 msgid "The job file from the player could not be opened: {reason}"
-msgstr ""
+msgstr "Oynatıcıdan gelen iş dosyası açılamadı: {reason}"
 
 #: usr/share/big-video-converter/engine/player_job.py
 msgid "The player saved these edits in a newer format. Update Big Video Converter, then save the video in the player again."
-msgstr ""
+msgstr "Oynatıcı bu düzenlemeleri daha yeni bir biçimde kaydetti. Big Video Converter uygulamasını güncelleyin, ardından videoyu oynatıcıda yeniden kaydedin."
 
 #: usr/share/big-video-converter/engine/player_job.py
 msgid "The parts to remove cover the whole video: nothing would be left."
-msgstr ""
+msgstr "Kaldırılacak bölümler videonun tamamını kapsıyor: geriye hiçbir şey kalmaz."
 
 #: usr/share/big-video-converter/engine/player_job.py
 #, python-brace-format
 msgid "The video “{path}” could not be opened: {reason}"
-msgstr ""
+msgstr "“{path}” videosu açılamadı: {reason}"
 
 #: usr/share/big-video-converter/engine/player_job.py
 #, python-brace-format
 msgid "“{path}” is not a video file."
-msgstr ""
+msgstr "“{path}” bir video dosyası değil."
 
 #: usr/share/big-video-converter/engine/player_job.py
 #, python-brace-format
 msgid "The video “{path}” changed after the player saved the edits. Open it in the player and save it again."
-msgstr ""
+msgstr "“{path}” videosu, oynatıcı düzenlemeleri kaydettikten sonra değişti. Videoyu oynatıcıda açıp yeniden kaydedin."
 
 #: usr/share/big-video-converter/engine/player_job.py
 #, python-brace-format
 msgid "The video “{path}” could not be read."
-msgstr ""
+msgstr "“{path}” videosu okunamadı."
 
 #: usr/share/big-video-converter/engine/player_job.py
 #, python-brace-format
 msgid "“{path}” has no picture."
-msgstr ""
+msgstr "“{path}” görüntü içermiyor."
 
 #: usr/share/big-video-converter/engine/player_job.py
 #, python-brace-format
 msgid "The picture size of “{path}” could not be read."
-msgstr ""
+msgstr "“{path}” dosyasının görüntü boyutu okunamadı."
 
 #: usr/share/big-video-converter/engine/player_job.py
 #, python-brace-format
 msgid "The crop does not fit inside the picture of “{path}”. Open it in the player and save it again."
-msgstr ""
+msgstr "Kırpma, “{path}” dosyasının görüntüsüne sığmıyor. Videoyu oynatıcıda açıp yeniden kaydedin."
 
 #: usr/share/big-video-converter/engine/player_job.py
 #, python-brace-format
 msgid "“{path}” has no sound, so its pauses cannot be found."
-msgstr ""
+msgstr "“{path}” ses içermediğinden duraklamaları bulunamıyor."
 
 #: usr/share/big-video-converter/engine/player_job.py
 #, python-brace-format
 msgid "Removing pauses needs the {package} package. Install it, then save the video in the player again."
-msgstr ""
+msgstr "Duraklamaları kaldırmak için {package} paketi gerekir. Paketi kurun, ardından videoyu oynatıcıda yeniden kaydedin."
 
 #: usr/share/big-video-converter/engine/presets.py
 msgid "Copy video"
@@ -1436,23 +1436,23 @@ msgstr "Oynatıcının gönderdiği ayarlar kullanılamadı"
 
 #: usr/share/big-video-converter/main.py
 msgid "The video could not be added to the queue."
-msgstr ""
+msgstr "Video kuyruğa eklenemedi."
 
 #: usr/share/big-video-converter/main.py
 msgid "The edits sent by the player could not be applied."
-msgstr ""
+msgstr "Oynatıcının gönderdiği düzenlemeler uygulanamadı."
 
 #: usr/share/big-video-converter/main.py
 msgid "The job file could not be read."
-msgstr ""
+msgstr "İş dosyası okunamadı."
 
 #: usr/share/big-video-converter/main.py
 msgid "New videos can be added when the current conversions finish. Save the video in the player again then."
-msgstr ""
+msgstr "Geçerli dönüştürmeler bittiğinde yeni videolar eklenebilir. O zaman videoyu oynatıcıda yeniden kaydedin."
 
 #: usr/share/big-video-converter/main.py
 msgid "A job file carries its video and edits alone."
-msgstr ""
+msgstr "Bir iş dosyası, videosunu ve düzenlemelerini kendisi taşır; başka bir şeyle birlikte kullanılamaz."
 
 #: usr/share/big-video-converter/main.py
 msgid "Dependencies Not Found"
@@ -2338,7 +2338,7 @@ msgstr "Duraklamalar ölçülemedi."
 
 #: usr/share/big-video-converter/ui/conversion_start.py
 msgid "The Pauses Cannot Be Removed"
-msgstr ""
+msgstr "Duraklamalar kaldırılamıyor"
 
 #: usr/share/big-video-converter/ui/conversion_start.py
 msgid "The Crop Cannot Be Applied"

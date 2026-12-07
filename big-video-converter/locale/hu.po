@@ -828,11 +828,11 @@ msgstr "Az eltávolítandó szakaszok a teljes videót lefedik: semmi sem maradn
 
 #: usr/share/big-video-converter/engine/job_options.py
 msgid "The length of the video is unknown, so its pauses cannot be removed."
-msgstr ""
+msgstr "A videó hossza ismeretlen, ezért a szünetei nem távolíthatók el."
 
 #: usr/share/big-video-converter/engine/job_options.py
 msgid "The parts to keep are all pauses: nothing would be left."
-msgstr ""
+msgstr "A megtartandó részek mind szünetek: semmi sem maradna."
 
 #: usr/share/big-video-converter/engine/pauses.py
 msgid "Update dpdfnet-native to find pauses."
@@ -841,70 +841,70 @@ msgstr "Frissítse a dpdfnet-native csomagot a szünetek kereséséhez."
 #: usr/share/big-video-converter/engine/pauses.py
 #, python-brace-format
 msgid "Removing pauses needs the {package} package."
-msgstr ""
+msgstr "A szünetek eltávolításához a(z) {package} csomag szükséges."
 
 #: usr/share/big-video-converter/engine/player_job.py
 #, python-brace-format
 msgid "The edits sent by the player could not be read: {detail}"
-msgstr ""
+msgstr "A lejátszó által küldött szerkesztések nem olvashatók: {detail}"
 
 #: usr/share/big-video-converter/engine/player_job.py
 #, python-brace-format
 msgid "The job file from the player could not be opened: {reason}"
-msgstr ""
+msgstr "A lejátszótól kapott feladatfájl nem nyitható meg: {reason}"
 
 #: usr/share/big-video-converter/engine/player_job.py
 msgid "The player saved these edits in a newer format. Update Big Video Converter, then save the video in the player again."
-msgstr ""
+msgstr "A lejátszó újabb formátumban mentette ezeket a szerkesztéseket. Frissítse a Big Video Convertert, majd mentse újra a videót a lejátszóban."
 
 #: usr/share/big-video-converter/engine/player_job.py
 msgid "The parts to remove cover the whole video: nothing would be left."
-msgstr ""
+msgstr "Az eltávolítandó részek lefedik a teljes videót: semmi sem maradna."
 
 #: usr/share/big-video-converter/engine/player_job.py
 #, python-brace-format
 msgid "The video “{path}” could not be opened: {reason}"
-msgstr ""
+msgstr "A(z) „{path}” videó nem nyitható meg: {reason}"
 
 #: usr/share/big-video-converter/engine/player_job.py
 #, python-brace-format
 msgid "“{path}” is not a video file."
-msgstr ""
+msgstr "A(z) „{path}” nem videófájl."
 
 #: usr/share/big-video-converter/engine/player_job.py
 #, python-brace-format
 msgid "The video “{path}” changed after the player saved the edits. Open it in the player and save it again."
-msgstr ""
+msgstr "A(z) „{path}” videó megváltozott, miután a lejátszó mentette a szerkesztéseket. Nyissa meg a lejátszóban, és mentse újra."
 
 #: usr/share/big-video-converter/engine/player_job.py
 #, python-brace-format
 msgid "The video “{path}” could not be read."
-msgstr ""
+msgstr "A(z) „{path}” videó nem olvasható."
 
 #: usr/share/big-video-converter/engine/player_job.py
 #, python-brace-format
 msgid "“{path}” has no picture."
-msgstr ""
+msgstr "A(z) „{path}” fájlban nincs kép."
 
 #: usr/share/big-video-converter/engine/player_job.py
 #, python-brace-format
 msgid "The picture size of “{path}” could not be read."
-msgstr ""
+msgstr "A(z) „{path}” képmérete nem olvasható."
 
 #: usr/share/big-video-converter/engine/player_job.py
 #, python-brace-format
 msgid "The crop does not fit inside the picture of “{path}”. Open it in the player and save it again."
-msgstr ""
+msgstr "A körülvágás nem fér el a(z) „{path}” képén belül. Nyissa meg a lejátszóban, és mentse újra."
 
 #: usr/share/big-video-converter/engine/player_job.py
 #, python-brace-format
 msgid "“{path}” has no sound, so its pauses cannot be found."
-msgstr ""
+msgstr "A(z) „{path}” fájlban nincs hang, így nem lehet benne szüneteket keresni."
 
 #: usr/share/big-video-converter/engine/player_job.py
 #, python-brace-format
 msgid "Removing pauses needs the {package} package. Install it, then save the video in the player again."
-msgstr ""
+msgstr "A szünetek eltávolításához a(z) {package} csomag szükséges. Telepítse, majd mentse újra a videót a lejátszóban."
 
 #: usr/share/big-video-converter/engine/presets.py
 msgid "Copy video"
@@ -1450,23 +1450,23 @@ msgstr "A lejátszó által küldött beállítások nem használhatók"
 
 #: usr/share/big-video-converter/main.py
 msgid "The video could not be added to the queue."
-msgstr ""
+msgstr "A videót nem sikerült hozzáadni a várólistához."
 
 #: usr/share/big-video-converter/main.py
 msgid "The edits sent by the player could not be applied."
-msgstr ""
+msgstr "A lejátszó által küldött szerkesztéseket nem sikerült alkalmazni."
 
 #: usr/share/big-video-converter/main.py
 msgid "The job file could not be read."
-msgstr ""
+msgstr "A feladatfájl nem olvasható."
 
 #: usr/share/big-video-converter/main.py
 msgid "New videos can be added when the current conversions finish. Save the video in the player again then."
-msgstr ""
+msgstr "Új videókat akkor adhat hozzá, ha a jelenlegi átalakítások befejeződtek. Akkor mentse újra a videót a lejátszóban."
 
 #: usr/share/big-video-converter/main.py
 msgid "A job file carries its video and edits alone."
-msgstr ""
+msgstr "A feladatfájl önmagában tartalmazza a videót és a szerkesztéseket."
 
 #: usr/share/big-video-converter/main.py
 msgid "Dependencies Not Found"
@@ -2352,7 +2352,7 @@ msgstr "A szüneteket nem sikerült megmérni."
 
 #: usr/share/big-video-converter/ui/conversion_start.py
 msgid "The Pauses Cannot Be Removed"
-msgstr ""
+msgstr "A szünetek nem távolíthatók el"
 
 #: usr/share/big-video-converter/ui/conversion_start.py
 msgid "The Crop Cannot Be Applied"

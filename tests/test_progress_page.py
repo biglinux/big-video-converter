@@ -25,6 +25,7 @@ from ui.progress_page import (
     TimeLeft,
     format_clock,
     format_duration,
+    format_size,
     format_time_left,
 )
 
@@ -282,13 +283,13 @@ class ProgressPageTests(unittest.TestCase):
         pump_until(lambda: row.output_size == 7000)
 
         self.assertEqual(row.filename_label.get_text(), "holiday_1.mp4")
-        self.assertEqual(row.size_label.get_text(), GLib.format_size(7000))
+        self.assertEqual(row.size_label.get_text(), format_size(7000))
         self.assertRegex(
             self.page.result_stats.get_text(), r"^1 video converted · \d+s$"
         )
         self.assertEqual(
             self.page.result_sizes.get_text(),
-            f"{GLib.format_size(10000)} → {GLib.format_size(7000)} (−30%)",
+            f"{format_size(10000)} → {format_size(7000)} (−30%)",
         )
         self.assertTrue(self.page.open_button.get_visible())
         self.assertEqual(
